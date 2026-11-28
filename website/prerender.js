@@ -27,6 +27,12 @@ async function prerenderRoutes() {
         // Inject the HTML into the template
         let html = template.replace('<!--app-html-->', result.html || '');
 
+        const markdown = route === '/' ? '/index.md' : `${route}.md`;
+        html = html.replace(
+            '</head>',
+            `\t\t<link rel="alternate" type="text/markdown" href="${markdown}">\n\t\t<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">\n\t</head>`
+        );
+
         // Determine output path
         const outputPath =
             route === '/'

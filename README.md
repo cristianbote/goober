@@ -36,6 +36,14 @@ It's a pun on the tagline.
 * [PodRocket](https://podrocket.logrocket.com/) by [LogRocket](https://logrocket.com/) 👉 https://podrocket.logrocket.com/goober
 * [ngParty](https://www.ngparty.cz/) 👉 https://www.youtube.com/watch?v=XKFvOBDPeB0
 
+# For AI agents
+
+Coding agents can read goober's docs as plain text and install a skill:
+
+* Index: https://goober.rocks/llms.txt
+* Everything in one file: https://goober.rocks/llms-full.txt
+* Skill: `npx skills add cristianbote/goober`
+
 # Table of contents
 
 -   [Usage](#usage)

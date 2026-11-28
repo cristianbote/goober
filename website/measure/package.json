@@ -1,0 +1,20 @@
+{
+    "name": "goober-measure",
+    "private": true,
+    "type": "module",
+    "description": "Reproduces the size and SSR numbers on the landing page. Run: npm i && npm run size && npm run bench",
+    "scripts": {
+        "size": "node size.mjs",
+        "bench": "node bench.cjs"
+    },
+    "dependencies": {
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1",
+        "benchmark": "^2.1.4",
+        "esbuild": "0.28.2",
+        "goober": "2.2.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "styled-components": "6.7.0"
+    }
+}

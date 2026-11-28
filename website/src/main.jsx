@@ -12,12 +12,12 @@ export async function prerender(data) {
     // Pass the URL to preact-iso's prerender function
     const result = await ssr(<App />, { url: data.url || '/' });
     const css = extractCss();
-    
+
     // Inject CSS into the result
     if (css) {
         result.html = `<style id="_goober">${css}</style>${result.html}`;
     }
-    
+
     return result;
 }
 

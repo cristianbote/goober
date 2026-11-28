@@ -5,3 +5,4 @@ sandbox
 coverage
 .cache
 benchmarks/results
+.pr-media
