@@ -55,7 +55,7 @@ const Spinner = styled('div')`
 `;
 ```
 
--   Extend a component: `styled(Button)\`padding: 1em;\``. Reference one inside another with`\${Icon} { color: red; }`.
+-   Extend a component with `styled(Button)` and a template. Reference one component inside another with an interpolation such as `${Icon} { color: red; }`.
 -   Change the rendered tag with the `as` prop.
 -   Style your own component: it must accept and apply `className`.
 -   Refs: pass the framework's forwardRef as the second argument: `styled('h1', React.forwardRef)`.
@@ -96,7 +96,7 @@ Render into another node (shadow roots, iframes) by binding a target: `const css
 
 ## TypeScript
 
-Types ship with the package. Props: `styled('div')<{ size: number }>\`...\``. Theme: augment`DefaultTheme`with`declare module 'goober' { export interface DefaultTheme { ... } }`.
+Types ship with the package. Props: put the generic after the tag, as in `styled('div')<{ size: number }>` followed by the template. Theme: augment `DefaultTheme` with `declare module 'goober' { export interface DefaultTheme { ... } }`.
 
 ## Not supported (do not generate these)
 

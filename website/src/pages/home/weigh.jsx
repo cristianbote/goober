@@ -10,6 +10,8 @@ const measured = new Date(data.measuredOn + 'T00:00:00Z').toLocaleDateString('en
     day: 'numeric'
 });
 
+const version = (name) => data.size.find((s) => s.name === name).version;
+
 const Panels = styled('div')`
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -179,31 +181,29 @@ export const Weigh = () => {
                     shape, a fraction of the bytes. Measured {measured}.
                 </Lede>
                 <Panels id="weigh-panels">
-                    <>
-                        <Bars
-                            title="Bundle size"
-                            hint="min + gzip, smaller is better"
-                            rows={data.size.map((s) => ({
-                                name: s.name,
-                                amount: s.bytes,
-                                label: s.bytes.toLocaleString('en-US') + ' B'
-                            }))}
-                        />
-                        <Bars
-                            title="Server rendering"
-                            hint="renderToString, ops/sec, bigger is better"
-                            rows={data.ssr.map((s) => ({
-                                name: s.name,
-                                amount: s.opsPerSec,
-                                label: Math.round(s.opsPerSec / 1000) + 'k'
-                            }))}
-                        />
-                    </>
+                    <Bars
+                        title="Bundle size"
+                        hint="min + gzip, smaller is better"
+                        rows={data.size.map((s) => ({
+                            name: s.name,
+                            amount: s.bytes,
+                            label: s.bytes.toLocaleString('en-US') + ' B'
+                        }))}
+                    />
+                    <Bars
+                        title="Server rendering"
+                        hint="renderToString, ops/sec, bigger is better"
+                        rows={data.ssr.map((s) => ({
+                            name: s.name,
+                            amount: s.opsPerSec,
+                            label: Math.round(s.opsPerSec / 1000) + 'k'
+                        }))}
+                    />
                 </Panels>
                 <Note>
-                    goober 2.2.0 against {data.size[1].version} and styled-components{' '}
-                    {data.size[2].version}. Bundled with esbuild, react left external. The SSR
-                    figure is the average of two runs on one laptop. Run it yourself from{' '}
+                    goober 2.2.0 against {version('emotion')} and styled-components{' '}
+                    {version('styled-components')}. Bundled with esbuild, react left external. The
+                    SSR figure is the average of two runs on one laptop. Run it yourself from{' '}
                     <a href="https://github.com/cristianbote/goober/tree/master/website/measure">
                         website/measure
                     </a>

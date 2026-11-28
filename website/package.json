@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "npm run build:client && npm run build:server && npm run prerender && npm run postbuild && npm run build:agent",
+		"build": "npm run build:client && npm run build:server && npm run prerender && npm run build:agent",
 		"build:client": "vite build",
 		"build:server": "vite build --mode ssr",
 		"preview": "vite preview",

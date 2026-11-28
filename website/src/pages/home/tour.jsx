@@ -1,5 +1,5 @@
 import { styled } from 'goober';
-import { useState, useRef } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { Container, Section, SectionTitle, Lede } from '../../components/ui';
 import { CodeBlock } from '../../components/code';
 
@@ -162,7 +162,6 @@ const Pane = styled('div')`
 
 export const Tour = () => {
     const [active, setActive] = useState(0);
-    const refs = useRef([]);
 
     const onKey = (e) => {
         const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -173,7 +172,7 @@ export const Tour = () => {
         else return;
         e.preventDefault();
         setActive(next);
-        refs.current[next]?.focus();
+        document.getElementById('tab-' + tabs[next].id)?.focus();
     };
 
     const tab = tabs[active];
@@ -196,7 +195,6 @@ export const Tour = () => {
                                 aria-selected={i === active}
                                 aria-controls="tour-pane"
                                 tabIndex={i === active ? 0 : -1}
-                                ref={(el) => (refs.current[i] = el)}
                                 onClick={() => setActive(i)}
                             >
                                 {t.label}

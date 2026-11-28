@@ -52,6 +52,7 @@ const absolutize = (md) =>
 
 const size = Object.fromEntries(data.size.map((s) => [s.name, s.bytes]));
 const ssr = Object.fromEntries(data.ssr.map((s) => [s.name, s.opsPerSec]));
+const version = (name) => data.size.find((s) => s.name === name).version;
 const kb = (n) => (n / 1024).toFixed(1);
 const num = (n) => n.toLocaleString('en-US');
 
@@ -132,8 +133,8 @@ Measured ${data.measuredOn}. ${data.method}
 | Library | min + gzip | SSR renderToString |
 | --- | --- | --- |
 | goober 2.2.0 | ${num(size.goober)} B | ${num(Math.round(ssr.goober))} ops/sec |
-| ${data.size[1].version} | ${num(size.emotion)} B | ${num(Math.round(ssr.emotion))} ops/sec |
-| styled-components ${data.size[2].version} | ${num(size['styled-components'])} B | ${num(
+| ${version('emotion')} | ${num(size.emotion)} B | ${num(Math.round(ssr.emotion))} ops/sec |
+| styled-components ${version('styled-components')} | ${num(size['styled-components'])} B | ${num(
     Math.round(ssr['styled-components'])
 )} ops/sec |
 

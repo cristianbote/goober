@@ -35,13 +35,18 @@ const Button = styled('button')\`
 const output = `.${demoClass} {
     background: royalblue;
     color: white;
+    border: 0;
+    padding: 0.7em 1.2em;
+    border-radius: 8px;
+    font: 600 1rem var(--font-body);
+    cursor: pointer;
 }
 .${demoClass}:hover {
     background: crimson;
 }`;
 
 const goober = data.size.find((s) => s.name === 'goober').bytes;
-export const kb = (bytes) => (bytes / 1024).toFixed(1);
+const kb = (bytes) => (bytes / 1024).toFixed(1);
 
 const Wrap = styled('section')`
     padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 9vw, 7rem);
@@ -228,7 +233,7 @@ export const Hero = () => (
                         <span>rendered by goober, right here</span>
                     </Result>
                     <Out>
-                        <Code code={output} label="Generated css" />
+                        <Code code={output} label="Generated css, formatted" />
                     </Out>
                 </Card>
             </Grid>
