@@ -26,6 +26,21 @@ export const spawn = (world, seed) => {
     world.quiet = 0;
 };
 
+// A click in world coordinates. Everything hops a little, peanuts near the click are shoved away from it.
+export const poke = (world, x, y) => {
+    for (const p of world.bodies) {
+        const dx = p.x - x;
+        const dy = p.y - y;
+        const d = Math.hypot(dx, dy) || 1;
+        const near = Math.max(0, 1 - d / 200);
+        const push = 380 * near * near;
+        p.vx += (dx / d) * push + (Math.random() - 0.5) * 140;
+        p.vy = Math.max(p.vy + (dy / d) * push - (320 + 260 * near), -820);
+        p.va += (Math.random() - 0.5) * 14;
+    }
+    world.quiet = 0;
+};
+
 const bound = (p) => {
     const { w, h, r, corner: c } = WORLD;
     const m = r + PAD;

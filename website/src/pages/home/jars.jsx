@@ -1,7 +1,7 @@
 import { styled } from 'goober';
 import { useEffect, useRef } from 'preact/hooks';
 import { Slab, Inner, Title, Lede } from '../../components/ui';
-import { WORLD, PEANUT_PATH, makeWorld, spawn, step, draw } from '../../lib/peanuts';
+import { WORLD, PEANUT_PATH, makeWorld, spawn, poke, step, draw } from '../../lib/peanuts';
 import data from '../../data/measurements.json';
 
 const BYTES_PER_PEANUT = 100;
@@ -37,6 +37,9 @@ const Cell = styled('figure')`
     margin: 0;
 
     canvas {
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
         width: 100%;
         height: auto;
         aspect-ratio: ${WORLD.w + 6} / ${WORLD.h + WORLD.head + 6};
@@ -145,6 +148,36 @@ const Jar = ({ name, bytes }) => {
             raf = requestAnimationFrame(frame);
         };
 
+        const wake = () => {
+            if (live || calm) return;
+            live = true;
+            finished = false;
+            doneAt = 0;
+            last = 0;
+            acc = 0;
+            raf = requestAnimationFrame(frame);
+        };
+
+        const shake = (x, y) => {
+            if (calm) return;
+            poke(world, x, y);
+            wake();
+        };
+        const onPointer = (e) => {
+            const r = canvas.getBoundingClientRect();
+            shake(
+                ((e.clientX - r.left) / r.width) * W0 - 3,
+                ((e.clientY - r.top) / r.height) * H0 - 3 - WORLD.head
+            );
+        };
+        const onKey = (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            shake(WORLD.w / 2, WORLD.h);
+        };
+        canvas.addEventListener('pointerdown', onPointer);
+        canvas.addEventListener('keydown', onKey);
+
         const io = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -169,12 +202,19 @@ const Jar = ({ name, bytes }) => {
             io.disconnect();
             cancelAnimationFrame(raf);
             window.removeEventListener('resize', onResize);
+            canvas.removeEventListener('pointerdown', onPointer);
+            canvas.removeEventListener('keydown', onKey);
         };
     }, []);
 
     return (
         <Cell>
-            <canvas ref={ref} role="img" aria-label={`${count} peanuts in a jar, for ${name}`} />
+            <canvas
+                ref={ref}
+                role="button"
+                tabIndex={0}
+                aria-label={`${count} peanuts in a jar, for ${name}. Activate to shake them.`}
+            />
             <figcaption>
                 <b>{name}</b>
                 <span>{bytes.toLocaleString('en-US')} B</span>
@@ -289,7 +329,8 @@ export const Peanuts = () => {
                         <Title>Pay in peanuts.</Title>
                         <Lede>
                             One peanut is {BYTES_PER_PEANUT} bytes. Each jar holds the gzipped cost
-                            of one <code>styled</code> button. goober fits in a handful.
+                            of one <code>styled</code> button. goober fits in a handful. Click a jar
+                            to shake it.
                         </Lede>
                         <Race>
                             <h3>And it renders faster</h3>
