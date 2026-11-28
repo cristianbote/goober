@@ -134,6 +134,10 @@ export const GlobalStyles = createGlobalStyles`
 		max-width: 100%;
 	}
 
+	[data-off='true'] * {
+		animation-play-state: paused !important;
+	}
+
 	.sr-only {
 		position: absolute;
 		width: 1px;

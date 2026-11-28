@@ -110,9 +110,17 @@ const Frame = styled('div')`
     box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px oklch(0 0 0 / 0.7);
     overflow: hidden;
 
+    /* A ring drawn with box-shadow. An outline here is repainted, with the whole frame,
+       on every keystroke because its descendants change. */
     &:has(textarea:focus-visible) {
-        outline: 2px solid var(--teal);
-        outline-offset: 4px;
+        box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px oklch(0 0 0 / 0.7),
+            0 0 0 4px var(--bg), 0 0 0 6px var(--teal);
+    }
+    @media (forced-colors: active) {
+        &:has(textarea:focus-visible) {
+            outline: 2px solid CanvasText;
+            outline-offset: 4px;
+        }
     }
 
     @media (max-width: 52rem) {
@@ -237,8 +245,8 @@ const Stage = styled('div')`
 
 export const Play = () => {
     const [active, setActive] = useState('peanut');
-    const [cls, setCls] = useState('');
     const area = useRef();
+    const label = useRef();
     const host = useRef();
     const apply = useRef(() => {});
 
@@ -258,7 +266,7 @@ export const Play = () => {
             const text = area.current.value;
             extractCss(shadow);
             button.className = scoped(text);
-            setCls(button.className);
+            label.current.firstChild.data = button.className;
         };
         apply.current = () => {
             if (!frame) frame = requestAnimationFrame(run);
@@ -327,7 +335,7 @@ export const Play = () => {
                         <div class="view" ref={host} />
                         <div class="meta">
                             <span>
-                                Class <code>{cls || '...'}</code>, generated at runtime.
+                                Class <code ref={label}>...</code>, generated at runtime.
                             </span>
                             <span>This preview runs the same rules through css().</span>
                         </div>
