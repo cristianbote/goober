@@ -127,6 +127,9 @@ const Tab = styled('button')`
     &:active {
         transform: scale(0.97);
     }
+    &:focus-visible {
+        outline-offset: -2px;
+    }
     &[aria-selected='true'] {
         background: var(--surface-2);
         color: var(--text);
