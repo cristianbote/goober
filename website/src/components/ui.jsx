@@ -9,50 +9,98 @@ export const Container = styled('div')`
     padding-inline: var(--gutter);
 `;
 
+const tones = {
+    coral: ['var(--coral)', 'var(--ink)', 'var(--ink)'],
+    teal: ['var(--teal)', 'var(--ink)', 'var(--ink)'],
+    violet: ['var(--violet)', 'var(--ink)', 'var(--ink)'],
+    cream: ['var(--cream)', 'var(--ink)', 'var(--coral)']
+};
+
+export const Slab = styled('section')(({ $tone = 'coral' }) => {
+    const [bg, fg, focus] = tones[$tone];
+    return `
+    position: relative;
+    margin-inline: var(--gutter);
+    padding: clamp(2.25rem, 6vw, 5rem) clamp(1.25rem, 4vw, 4rem);
+    border-radius: var(--slab-r);
+    background: ${bg};
+    color: ${fg};
+    --focus: ${focus};
+
+    :focus-visible {
+        outline-color: ${focus};
+    }
+    ::selection {
+        background: ${fg};
+        color: ${bg};
+    }
+`;
+});
+
+export const Inner = styled('div')`
+    width: 100%;
+    max-width: var(--page);
+    margin-inline: auto;
+`;
+
 const buttonBase = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.25rem;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 1rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.0625rem;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
 
     &:active {
-        transform: scale(0.97);
+        transform: scale(0.96);
     }
 `;
 
-export const Button = styled('a')(({ $variant }) =>
-    $variant === 'ghost'
-        ? `
+export const Button = styled('a')(({ $variant }) => {
+    if ($variant === 'ink') {
+        return `
     ${buttonBase}
-    box-shadow: 0 0 0 1px var(--line-strong);
+    background: var(--ink);
+    color: var(--cream);
     @media (hover: hover) {
         &:hover {
-            background: var(--surface-2);
+            background: #000;
         }
     }
-`
-        : `
+`;
+    }
+    if ($variant === 'line') {
+        return `
     ${buttonBase}
-    background: var(--accent);
-    color: var(--on-accent);
+    box-shadow: inset 0 0 0 2px currentColor;
     @media (hover: hover) {
         &:hover {
-            background: var(--accent-strong);
+            background: oklch(1 0 0 / 0.1);
         }
     }
-`
-);
+`;
+    }
+    return `
+    ${buttonBase}
+    background: var(--cream);
+    color: var(--ink);
+    @media (hover: hover) {
+        &:hover {
+            background: #fff6e2;
+        }
+    }
+`;
+});
 
 const Swap = styled('span')`
     position: relative;
@@ -79,7 +127,6 @@ const Swap = styled('span')`
         opacity: 1;
         filter: none;
         transform: none;
-        color: var(--accent-strong);
     }
 `;
 
@@ -90,27 +137,28 @@ const CopyBtn = styled('button')(
     align-items: center;
     gap: 0.5rem;
     flex: none;
-    height: ${$compact ? '2rem' : '2.25rem'};
+    height: ${$compact ? '2rem' : '2.5rem'};
     min-width: ${$compact ? '2rem' : 'auto'};
-    padding: ${$compact ? '0 0.4rem' : '0 0.75rem'};
+    padding: ${$compact ? '0 0.4rem' : '0 0.9rem'};
     justify-content: center;
     border: 0;
-    border-radius: 8px;
+    border-radius: 999px;
     background: transparent;
-    color: var(--muted);
+    color: inherit;
+    opacity: 0.8;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
 
     &:active {
-        transform: scale(0.95);
+        transform: scale(0.94);
     }
     @media (hover: hover) {
         &:hover {
-            background: oklch(1 0 0 / 0.08);
-            color: var(--text);
+            background: oklch(0.5 0 0 / 0.18);
+            opacity: 1;
         }
     }
 `
@@ -159,19 +207,20 @@ export const CopyButton = ({ text, label = 'Copy', compact = false }) => {
     );
 };
 
-const Command = styled('div')`
+const Command = styled('div')(
+    ({ $tone }) => `
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     width: 100%;
-    max-width: 30rem;
-    min-height: 3rem;
-    padding: 0.375rem 0.5rem 0.375rem 1.125rem;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px oklch(0 0 0 / 0.4);
+    max-width: 24rem;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.5rem 0.25rem 1.25rem;
+    border-radius: 999px;
+    background: ${$tone === 'dark' ? 'var(--ink)' : 'var(--surface-2)'};
+    color: ${$tone === 'dark' ? 'var(--cream)' : 'var(--text)'};
+    box-shadow: inset 0 0 0 1px var(--line-strong);
     font-family: var(--font-mono);
     font-size: 0.9375rem;
 
@@ -182,14 +231,15 @@ const Command = styled('div')`
     }
     b {
         font-weight: 500;
-        color: var(--faint);
+        opacity: 0.6;
         user-select: none;
         margin-right: 0.75em;
     }
-`;
+`
+);
 
-export const InstallCommand = ({ command = 'npm i goober' }) => (
-    <Command>
+export const InstallCommand = ({ command = 'npm i goober', tone }) => (
+    <Command $tone={tone}>
         <code>
             <b aria-hidden="true">$</b>
             {command}
@@ -198,31 +248,25 @@ export const InstallCommand = ({ command = 'npm i goober' }) => (
     </Command>
 );
 
-export const SectionTitle = styled('h2')`
+export const Title = styled('h2')`
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2.5rem, 6vw, 4.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.005em;
-    text-transform: uppercase;
+    font-size: clamp(2.5rem, 6.4vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
 `;
 
 export const Lede = styled('p')`
-    max-width: 38rem;
+    max-width: 36rem;
     margin-top: 1.25rem;
-    color: var(--muted);
     font-size: 1.1875rem;
     line-height: 1.55;
 
+
     code {
-        padding: 0.1em 0.35em;
-        border-radius: 4px;
-        background: var(--surface-2);
-        color: var(--text);
+        padding: 0.1em 0.4em;
+        border-radius: 6px;
+        background: oklch(1 0 0 / 0.28);
         font-size: 0.88em;
     }
-`;
-
-export const Section = styled('section')`
-    padding-block: clamp(4.5rem, 10vw, 8rem);
 `;

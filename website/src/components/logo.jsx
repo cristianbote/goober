@@ -1,0 +1,161 @@
+import { styled, keyframes } from 'goober';
+import { useEffect } from 'preact/hooks';
+import { LOGO } from './logo-data';
+
+const bob = keyframes`
+    from {
+        translate: 0 0;
+    }
+    to {
+        translate: 0 -5px;
+    }
+`;
+
+const boing = keyframes`
+    0% {
+        scale: 1 1;
+    }
+    25% {
+        scale: 1.22 0.78;
+    }
+    50% {
+        scale: 0.9 1.12;
+    }
+    75% {
+        scale: 1.05 0.96;
+    }
+    100% {
+        scale: 1 1;
+    }
+`;
+
+const Wrap = styled('div')`
+    svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .float,
+    .letter {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+    }
+
+    .letter {
+        cursor: pointer;
+        transition: transform 380ms var(--ease-out);
+        transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .letter.boing {
+        animation: ${boing} 520ms var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-live='true'] .float {
+            animation: ${bob} 2.6s ease-in-out infinite alternate;
+            animation-delay: calc(var(--i) * -0.55s);
+        }
+    }
+`;
+
+const Glyphs = ({ live }) =>
+    LOGO.letters.map((l, i) => (
+        <g transform={`translate(${l.x} 0)`}>
+            <g class="float" style={`--i:${i}`}>
+                <g class="letter" data-letter={live ? i : undefined}>
+                    <g transform={`scale(${LOGO.scale})`} fill={l.color}>
+                        {l.paths.map((p) => (
+                            <path d={p.d} transform={`translate(${p.x},${p.y})`} />
+                        ))}
+                    </g>
+                </g>
+            </g>
+        </g>
+    ));
+
+export const Logo = ({ height = 32, label = 'goober' }) => (
+    <svg
+        viewBox={`0 0 ${LOGO.width} ${LOGO.height}`}
+        height={height}
+        width={(height * LOGO.width) / LOGO.height}
+        role="img"
+        aria-label={label}
+        style="overflow:visible"
+    >
+        <Glyphs />
+    </svg>
+);
+
+export const LiveLogo = ({ id = 'live-logo' }) => {
+    useEffect(() => {
+        const root = document.getElementById(id);
+        if (!root) return;
+        const letters = [...root.querySelectorAll('[data-letter]')];
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let frame = 0;
+        let point = null;
+
+        const apply = () => {
+            frame = 0;
+            letters.forEach((el) => {
+                if (!point) {
+                    el.style.removeProperty('--ty');
+                    el.style.removeProperty('--rot');
+                    return;
+                }
+                const r = el.getBoundingClientRect();
+                const dx = point.x - (r.left + r.width / 2);
+                const dy = point.y - (r.top + r.height / 2);
+                const reach = 340;
+                const d = Math.hypot(dx, dy);
+                const k = Math.max(0, 1 - d / reach);
+                const rot = Math.max(-1, Math.min(1, dx / 220)) * 14 * k;
+                el.style.setProperty('--ty', `${(-18 * k).toFixed(1)}px`);
+                el.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+            });
+        };
+
+        const move = (e) => {
+            if (e.pointerType === 'touch') return;
+            point = { x: e.clientX, y: e.clientY };
+            if (!frame) frame = requestAnimationFrame(apply);
+        };
+        const leave = () => {
+            point = null;
+            if (!frame) frame = requestAnimationFrame(apply);
+        };
+        const pop = (e) => {
+            const el = e.target.closest('[data-letter]');
+            if (!el) return;
+            el.classList.remove('boing');
+            void el.getBoundingClientRect();
+            el.classList.add('boing');
+        };
+        const done = (e) => e.target.classList.remove('boing');
+
+        if (!calm) {
+            window.addEventListener('pointermove', move, { passive: true });
+            document.documentElement.addEventListener('pointerleave', leave);
+        }
+        root.addEventListener('click', pop);
+        root.addEventListener('animationend', done);
+        return () => {
+            window.removeEventListener('pointermove', move);
+            document.documentElement.removeEventListener('pointerleave', leave);
+            root.removeEventListener('click', pop);
+            root.removeEventListener('animationend', done);
+            cancelAnimationFrame(frame);
+        };
+    }, []);
+
+    return (
+        <Wrap id={id} data-live="true">
+            <svg viewBox={`0 0 ${LOGO.width} ${LOGO.height}`} aria-hidden="true">
+                <Glyphs live />
+            </svg>
+        </Wrap>
+    );
+};

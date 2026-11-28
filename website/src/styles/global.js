@@ -2,11 +2,11 @@ import { createGlobalStyles } from 'goober/global';
 
 export const GlobalStyles = createGlobalStyles`
 	@font-face {
-		font-family: 'Big Shoulders Display';
+		font-family: 'Bricolage Grotesque';
 		font-style: normal;
 		font-weight: 800;
 		font-display: swap;
-		src: url('/fonts/big-shoulders-display-800-latin.woff2') format('woff2');
+		src: url('/fonts/bricolage-grotesque-800-latin.woff2') format('woff2');
 	}
 
 	@font-face {
@@ -28,34 +28,41 @@ export const GlobalStyles = createGlobalStyles`
 	:root {
 		color-scheme: dark;
 
-		--bg: oklch(0.155 0.006 70);
-		--surface: oklch(0.2 0.007 70);
-		--surface-2: oklch(0.245 0.008 70);
-		--line: oklch(1 0 0 / 0.09);
-		--line-strong: oklch(1 0 0 / 0.17);
-		--text: oklch(0.95 0.01 85);
-		--muted: oklch(0.76 0.012 80);
-		--faint: oklch(0.67 0.012 80);
-		--accent: oklch(0.7 0.19 42);
-		--accent-strong: oklch(0.76 0.17 45);
-		--on-accent: oklch(0.16 0.02 40);
+		--bg: #141014;
+		--surface: #1e181e;
+		--surface-2: #292129;
+		--line: oklch(1 0 0 / 0.1);
+		--line-strong: oklch(1 0 0 / 0.2);
+		--text: #f3ead9;
+		--muted: #bfb3a6;
+		--faint: #a89c91;
 
-		--syn-keyword: oklch(0.76 0.12 305);
-		--syn-string: oklch(0.83 0.1 90);
-		--syn-fn: oklch(0.8 0.1 200);
-		--syn-prop: oklch(0.8 0.1 200);
-		--syn-selector: oklch(0.76 0.14 42);
+		--coral: #ed553b;
+		--salmon: #f17964;
+		--teal: #30a5b0;
+		--teal-deep: #0894a1;
+		--violet: #8c76ff;
+		--cream: #f5e6c8;
+		--shell: #e9c58a;
+		--ink: #1a1110;
 
-		--font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+		--syn-keyword: #b9a8ff;
+		--syn-string: #f3cf8a;
+		--syn-fn: #6fd0d9;
+		--syn-prop: #6fd0d9;
+		--syn-selector: #ff8d76;
+
+		--font-display: 'Bricolage Grotesque', 'Arial Rounded MT Bold', system-ui, sans-serif;
 		--font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 		--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
 		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 		--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-		--page: 72rem;
-		--gutter: clamp(1.25rem, 4vw, 2.5rem);
-		--nav-h: 4rem;
+		--page: 74rem;
+		--gutter: clamp(1rem, 3.5vw, 2.5rem);
+		--nav-h: 4.25rem;
+		--slab-r: clamp(1.5rem, 3vw, 2.25rem);
 	}
 
 	*,
@@ -80,6 +87,7 @@ export const GlobalStyles = createGlobalStyles`
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
+		overflow-x: hidden;
 	}
 
 	#app {
@@ -116,25 +124,39 @@ export const GlobalStyles = createGlobalStyles`
 	}
 
 	pre,
-	code {
+	code,
+	textarea {
 		font-family: var(--font-mono);
 	}
 
 	img,
-	svg {
+	svg,
+	canvas {
 		display: block;
 		max-width: 100%;
 	}
 
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
 	::selection {
-		background: var(--accent);
-		color: var(--on-accent);
+		background: var(--coral);
+		color: var(--ink);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--accent-strong);
+		outline: 3px solid var(--focus, var(--violet));
 		outline-offset: 3px;
-		border-radius: 4px;
+		border-radius: 6px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

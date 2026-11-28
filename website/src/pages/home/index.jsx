@@ -1,6 +1,7 @@
 import { Hero } from './hero';
-import { Weigh } from './weigh';
-import { Tour } from './tour';
+import { Peanuts } from './jars';
+import { Play } from './play';
+import { Api } from './api';
 import { Agents } from './agents';
 import { Shave, Closer } from './banners';
 
@@ -8,8 +9,10 @@ export default function Home() {
     return (
         <main>
             <Hero />
-            <Weigh />
-            <Tour />
+            <Peanuts />
+            <Play />
+            <Api />
+            <div style="height:var(--gutter)" />
             <Agents />
             <Shave />
             <Closer />

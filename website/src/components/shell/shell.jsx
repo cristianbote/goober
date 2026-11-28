@@ -1,6 +1,7 @@
 import { styled } from 'goober';
 import { Container } from '../ui';
-import { GitHubIcon, PeanutMark } from '../icons';
+import { GitHubIcon } from '../icons';
+import { Logo, LiveLogo } from '../logo';
 
 const Bar = styled('header')`
     position: sticky;
@@ -20,24 +21,18 @@ const Row = styled('div')`
 const Brand = styled('a')`
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.75rem;
-    line-height: 1;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--ease-out);
 
-    svg {
-        color: var(--accent);
+    &:active {
+        transform: scale(0.96);
     }
 `;
 
 const Links = styled('nav')`
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.125rem;
 `;
 
 const NavLink = styled('a')(
@@ -46,20 +41,20 @@ const NavLink = styled('a')(
     align-items: center;
     gap: 0.5rem;
     height: 2.5rem;
-    padding: 0 0.75rem;
-    border-radius: 8px;
+    padding: 0 0.875rem;
+    border-radius: 999px;
     color: var(--muted);
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 600;
     -webkit-tap-highlight-color: transparent;
     transition: color 160ms ease, background-color 160ms ease;
 
-    ${$minor ? '@media (max-width: 40rem) { display: none; }' : ''}
+    ${$minor ? '@media (max-width: 46rem) { display: none; }' : ''}
 
     @media (hover: hover) {
         &:hover {
             color: var(--text);
-            background: oklch(1 0 0 / 0.06);
+            background: oklch(1 0 0 / 0.07);
         }
     }
 `
@@ -70,15 +65,17 @@ export const Nav = () => (
         <Container>
             <Row>
                 <Brand href="/" aria-label="goober home">
-                    <PeanutMark />
-                    goober
+                    <Logo height={30} />
                 </Brand>
                 <Links aria-label="Primary">
                     <NavLink $minor href="/#weigh">
-                        Weigh-in
+                        Peanuts
+                    </NavLink>
+                    <NavLink $minor href="/#play">
+                        Play
                     </NavLink>
                     <NavLink $minor href="/#agents">
-                        For agents
+                        Agents
                     </NavLink>
                     <NavLink href="https://goober.js.org/">Docs</NavLink>
                     <NavLink href="https://github.com/cristianbote/goober" aria-label="GitHub">
@@ -101,14 +98,14 @@ const Foot = styled('footer')`
 
 const FootGrid = styled('div')`
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     gap: 2.5rem;
 
     h3 {
         margin-bottom: 0.75rem;
         color: var(--text);
         font-size: 0.9375rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     ul {
         display: grid;
@@ -121,37 +118,20 @@ const FootGrid = styled('div')`
         transition: color 160ms ease;
     }
     @media (hover: hover) {
-        a:hover {
+        ul a:hover {
             color: var(--text);
         }
-    }
-`;
-
-const Wordmark = styled('p')`
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.5rem;
-    text-transform: uppercase;
-
-    svg {
-        color: var(--accent);
     }
 `;
 
 export const Footer = () => (
     <Foot>
         <Container>
+            <div style="width:min(100%,60rem);margin:0 auto clamp(2.5rem,6vw,4.5rem)">
+                <LiveLogo id="foot-logo" />
+            </div>
             <FootGrid>
                 <div>
-                    <Wordmark>
-                        <PeanutMark size={22} />
-                        goober
-                    </Wordmark>
                     <p>css-in-js at the cost of peanuts.</p>
                     <p style="margin-top:0.5rem">Maintained with love by a bunch of good people.</p>
                 </div>

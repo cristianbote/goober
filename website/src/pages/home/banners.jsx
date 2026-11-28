@@ -1,64 +1,72 @@
 import { styled } from 'goober';
-import { Container, Button, InstallCommand, SectionTitle } from '../../components/ui';
+import { Container, Button, InstallCommand, Title } from '../../components/ui';
 import { ArrowIcon } from '../../components/icons';
 
-const Strip = styled('section')`
-    border-block: 1px dashed var(--line-strong);
-    padding-block: 2rem;
+const Wrap = styled('section')`
+    padding-block: clamp(3rem, 7vw, 5.5rem);
 `;
 
-const StripRow = styled('div')`
+const Ticket = styled('div')`
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 1rem 2.5rem;
+    gap: 1.25rem 2rem;
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 1.5rem;
+    background: var(--cream);
+    color: var(--ink);
+    transform: rotate(-1.2deg);
+
+    @media (max-width: 44rem) {
+        grid-template-columns: minmax(0, 1fr);
+        transform: none;
+    }
 
     h2 {
         font-family: var(--font-display);
         font-weight: 800;
-        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
         line-height: 1;
-        text-transform: uppercase;
+        letter-spacing: -0.025em;
     }
     p {
-        color: var(--muted);
+        margin-top: 0.5rem;
         max-width: 34rem;
     }
     strong {
-        color: var(--text);
-        font-weight: 600;
-    }
-
-    @media (max-width: 52rem) {
-        grid-template-columns: minmax(0, 1fr);
+        font-weight: 800;
     }
 `;
 
 export const Shave = () => (
-    <Strip>
+    <Wrap>
         <Container>
-            <StripRow>
-                <h2>The Great Shave Off</h2>
-                <p>
-                    Remove bytes from goober's minified, gzipped output and get paid{' '}
-                    <strong>$1 for every byte</strong>.
-                </p>
-                <Button $variant="ghost" href="/the-great-shave-off">
+            <Ticket>
+                <div>
+                    <h2>The Great Shave Off</h2>
+                    <p>
+                        Remove bytes from goober's minified, gzipped output and get paid{' '}
+                        <strong>$1 for every byte</strong>.
+                    </p>
+                </div>
+                <Button $variant="ink" href="/the-great-shave-off">
                     Join the challenge
                     <ArrowIcon />
                 </Button>
-            </StripRow>
+            </Ticket>
         </Container>
-    </Strip>
+    </Wrap>
 );
 
 const Close = styled('section')`
-    padding-block: clamp(4.5rem, 10vw, 8rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem);
 `;
 
 const CloseRow = styled('div')`
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
     align-items: end;
     gap: 2rem 4rem;
 
@@ -77,7 +85,7 @@ export const Closer = () => (
     <Close>
         <Container>
             <CloseRow>
-                <SectionTitle>Take goober for a spin.</SectionTitle>
+                <Title>Take goober for a spin.</Title>
                 <Stack>
                     <InstallCommand />
                     <Button href="https://goober.js.org/">

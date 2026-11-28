@@ -1,242 +1,258 @@
-import { styled, css, keyframes } from 'goober';
+import { styled, keyframes } from 'goober';
+import { useState } from 'preact/hooks';
 import { Container, Button, InstallCommand } from '../../components/ui';
+import { LiveLogo } from '../../components/logo';
 import { ArrowIcon } from '../../components/icons';
-import { Code } from '../../components/code';
 import data from '../../data/measurements.json';
-
-const demoRules = (tag) => tag`
-    background: royalblue;
-    color: white;
-    border: 0;
-    padding: 0.7em 1.2em;
-    border-radius: 8px;
-    font: 600 1rem var(--font-body);
-    cursor: pointer;
-
-    &:hover {
-        background: crimson;
-    }
-`;
-
-const DemoButton = demoRules(styled('button'));
-const demoClass = demoRules(css);
-
-const source = `import { styled } from 'goober';
-
-const Button = styled('button')\`
-    background: royalblue;
-    color: white;
-
-    &:hover {
-        background: crimson;
-    }
-\`;`;
-
-const output = `.${demoClass} {
-    background: royalblue;
-    color: white;
-    border: 0;
-    padding: 0.7em 1.2em;
-    border-radius: 8px;
-    font: 600 1rem var(--font-body);
-    cursor: pointer;
-}
-.${demoClass}:hover {
-    background: crimson;
-}`;
 
 const goober = data.size.find((s) => s.name === 'goober').bytes;
 const kb = (bytes) => (bytes / 1024).toFixed(1);
 
-const Wrap = styled('section')`
-    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 9vw, 7rem);
-`;
-
-const Grid = styled('div')`
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: center;
-
-    @media (max-width: 58rem) {
-        grid-template-columns: minmax(0, 1fr);
-    }
-`;
-
-const riseIn = keyframes`
+const rise = keyframes`
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
     }
 `;
 
-const rise = `
-    animation: ${riseIn} 560ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
+const Wrap = styled('section')`
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+`;
+
+const LogoBox = styled('div')`
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    animation: ${rise} 700ms var(--ease-out) both;
 
     @media (prefers-reduced-motion: reduce) {
         animation: none;
     }
 `;
 
-const Title = styled('h1')`
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3.5rem, 10.5vw, 6rem);
-    line-height: 0.9;
-    letter-spacing: -0.005em;
-    text-transform: uppercase;
-    ${rise}
+const Row = styled('div')`
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    animation: ${rise} 700ms var(--ease-out) 140ms both;
 
-    em {
-        font-style: normal;
-        color: var(--accent);
+    @media (max-width: 52rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 `;
 
-const Sub = styled('p')`
-    max-width: 30rem;
-    margin-top: 1.5rem;
-    color: var(--muted);
-    font-size: 1.25rem;
-    line-height: 1.5;
-    --d: 70ms;
-    ${rise}
+const Tagline = styled('p')`
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 
+    span {
+        padding-bottom: 0.14em;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpath d='M0 5q3.5-5 7 0t7 0 7 0 7 0' fill='none' stroke='%23ed553b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+            repeat-x 0 100% / 28px 10px;
+    }
+`;
+
+const Side = styled('div')`
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+
+    p {
+        max-width: 28rem;
+        color: var(--muted);
+        font-size: 1.1875rem;
+        line-height: 1.5;
+    }
     strong {
         color: var(--text);
         font-weight: 600;
     }
 `;
 
-const Actions = styled('div')`
-    display: grid;
-    gap: 0.875rem;
-    margin-top: 2rem;
-    --d: 140ms;
-    ${rise}
-`;
-
-const ButtonRow = styled('div')`
+const Buttons = styled('div')`
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
 `;
 
-const Fine = styled('p')`
-    margin-top: 1.25rem;
-    color: var(--faint);
-    font-size: 0.9375rem;
-    --d: 200ms;
-    ${rise}
+const scroll = keyframes`
+    to {
+        transform: translateX(-50%);
+    }
 `;
 
-const Card = styled('div')`
+const Marquee = styled('div')`
     position: relative;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px oklch(0 0 0 / 0.4),
-        0 24px 48px -16px oklch(0 0 0 / 0.6);
-    --d: 120ms;
-    ${rise}
-`;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    border-block: 1px solid var(--line);
+    overflow: hidden;
 
-const Bar = styled('div')`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 2.75rem;
-    padding: 0 1.5rem;
-    border-bottom: 1px solid var(--line);
-    color: var(--faint);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-`;
-
-const Stamp = styled('div')`
-    position: absolute;
-    top: -0.875rem;
-    right: 1.25rem;
-    padding: 0.3rem 0.65rem;
-    border: 1.5px solid var(--accent);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--accent-strong);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transform: rotate(-3deg);
-`;
-
-const Result = styled('div')`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.125rem 1.5rem;
-    border-top: 1px solid var(--line);
-    background: var(--surface-2);
-
-    span {
-        color: var(--faint);
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
+    .belt {
+        display: flex;
+        width: max-content;
+        animation: ${scroll} 38s linear infinite;
+    }
+    &:hover .belt,
+    &[data-paused='true'] .belt {
+        animation-play-state: paused;
+    }
+    .toggle {
+        position: absolute;
+        top: 50%;
+        right: var(--gutter);
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-top: -1.25rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--surface-2);
+        color: var(--text);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: 0 0 0 1px var(--line-strong);
+        transition: transform 160ms var(--ease-out);
+    }
+    .toggle:active {
+        transform: scale(0.92);
+    }
+    ul {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 2rem;
+        margin: 0;
+        padding: 1rem 1rem 1rem 0;
+        list-style: none;
+    }
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 2rem;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+    }
+    li::after {
+        content: '';
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--line-strong);
+    }
+    li:nth-child(5n + 1) {
+        color: var(--coral);
+    }
+    li:nth-child(5n + 2) {
+        color: var(--teal);
+    }
+    li:nth-child(5n + 3) {
+        color: var(--violet);
+    }
+    li:nth-child(5n + 4) {
+        color: var(--salmon);
+    }
+    li:nth-child(5n) {
+        color: var(--cream);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .belt {
+            animation: none;
+        }
     }
 `;
 
-const Out = styled('div')`
-    border-top: 1px solid var(--line);
-    border-radius: 0 0 13px 13px;
-    background: var(--bg);
+const words = [
+    'styled',
+    'css',
+    'keyframes',
+    'extractCss',
+    'createGlobalStyles',
+    'setup',
+    'shouldForwardProp',
+    'targets',
+    `${kb(goober)} KB`
+];
 
-    pre {
-        color: var(--muted);
-    }
-`;
-
-export const Hero = () => (
-    <Wrap>
-        <Container>
-            <Grid>
-                <div>
-                    <Title>
-                        CSS-in-JS at the cost of <em>peanuts.</em>
-                    </Title>
-                    <Sub>
-                        goober is the <strong>styled</strong> API in {kb(goober)} KB gzipped. The
-                        same <strong>styled</strong>, <strong>css</strong>,{' '}
-                        <strong>keyframes</strong> and server rendering, without the bundle bill.
-                    </Sub>
-                    <Actions>
+export const Hero = () => {
+    const [paused, setPaused] = useState(false);
+    return (
+        <Wrap>
+            <Container>
+                <h1 class="sr-only">goober, css-in-js at the cost of peanuts</h1>
+                <LogoBox>
+                    <LiveLogo />
+                </LogoBox>
+                <Row>
+                    <Tagline>
+                        css-in-js at the cost of <span>peanuts</span>.
+                    </Tagline>
+                    <Side>
+                        <p>
+                            The <strong>styled</strong> API in {kb(goober)} KB gzipped. Works with
+                            React, Preact, Fre and plain JavaScript.
+                        </p>
                         <InstallCommand />
-                        <ButtonRow>
+                        <Buttons>
                             <Button href="https://goober.js.org/">
                                 Read the docs
                                 <ArrowIcon />
                             </Button>
-                            <Button $variant="ghost" href="/#weigh">
-                                See the weigh-in
+                            <Button $variant="line" href="#play">
+                                Try it live
                             </Button>
-                        </ButtonRow>
-                    </Actions>
-                    <Fine>Works with React, Preact, Fre and plain JavaScript.</Fine>
+                        </Buttons>
+                    </Side>
+                </Row>
+            </Container>
+            <Marquee data-paused={paused}>
+                <button
+                    type="button"
+                    class="toggle"
+                    aria-pressed={paused}
+                    aria-label="Pause the scrolling list"
+                    onClick={() => setPaused(!paused)}
+                >
+                    <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        {paused ? (
+                            <path d="M3 1.5v11l9-5.5z" />
+                        ) : (
+                            <path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" />
+                        )}
+                    </svg>
+                </button>
+                <div class="belt" aria-hidden="true">
+                    <ul>
+                        {words.map((w) => (
+                            <li>{w}</li>
+                        ))}
+                    </ul>
+                    <ul>
+                        {words.map((w) => (
+                            <li>{w}</li>
+                        ))}
+                    </ul>
                 </div>
-                <Card>
-                    <Stamp>Net wt {goober.toLocaleString('en-US')} B</Stamp>
-                    <Bar>Button.jsx</Bar>
-                    <Code code={source} label="goober example" />
-                    <Result>
-                        <DemoButton type="button">Click me</DemoButton>
-                        <span>rendered by goober, right here</span>
-                    </Result>
-                    <Out>
-                        <Code code={output} label="Generated css, formatted" />
-                    </Out>
-                </Card>
-            </Grid>
-        </Container>
-    </Wrap>
-);
+            </Marquee>
+        </Wrap>
+    );
+};

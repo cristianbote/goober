@@ -1,5 +1,5 @@
 import { styled } from 'goober';
-import { Container, Section, SectionTitle, Lede, CopyButton } from '../../components/ui';
+import { Slab, Inner, Title, Lede, CopyButton } from '../../components/ui';
 
 const prompt = 'Add goober to this project. Read https://goober.rocks/llms.txt first.';
 const skill = 'npx skills add cristianbote/goober';
@@ -17,8 +17,8 @@ const files = [
 const Grid = styled('div')`
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
     align-items: start;
 
     @media (max-width: 58rem) {
@@ -28,15 +28,17 @@ const Grid = styled('div')`
 
 const Steps = styled('ol')`
     display: grid;
-    gap: 1.75rem;
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
 
     h3 {
-        margin-bottom: 0.625rem;
-        font-size: 1.0625rem;
-        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.375rem;
+        letter-spacing: -0.015em;
     }
 `;
 
@@ -45,18 +47,15 @@ const Snippet = styled('div')`
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.75rem 0.5rem 0.75rem 1rem;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px oklch(0 0 0 / 0.4);
+    padding: 0.75rem 0.5rem 0.75rem 1.125rem;
+    border-radius: 1rem;
+    background: var(--cream);
+    color: var(--ink);
 
     pre {
         margin: 0;
         padding-top: 0.2rem;
         min-width: 0;
-        overflow-x: auto;
-        color: var(--text);
         font-size: 0.875rem;
         line-height: 1.65;
         white-space: pre-wrap;
@@ -64,20 +63,19 @@ const Snippet = styled('div')`
     }
 `;
 
-const Index = styled('div')`
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px oklch(0 0 0 / 0.4),
-        0 24px 48px -16px oklch(0 0 0 / 0.5);
+const Receipt = styled('div')`
+    border-radius: 1.25rem;
+    background: var(--ink);
+    color: var(--text);
+    overflow: hidden;
 
     h3 {
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid var(--line);
-        color: var(--faint);
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        font-weight: 500;
+        padding: 1.125rem 1.5rem;
+        border-bottom: 2px dashed var(--line-strong);
+        color: var(--cream);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.25rem;
     }
 `;
 
@@ -90,12 +88,11 @@ const FileRow = styled('a')`
 
     &:last-child {
         border-bottom: 0;
-        border-radius: 0 0 13px 13px;
     }
     code {
-        color: var(--accent-strong);
-        font-size: 0.9375rem;
-        font-weight: 500;
+        color: var(--teal);
+        font-size: 1rem;
+        font-weight: 600;
     }
     span {
         color: var(--muted);
@@ -104,7 +101,7 @@ const FileRow = styled('a')`
     }
     @media (hover: hover) {
         &:hover {
-            background: var(--surface-2);
+            background: var(--surface);
         }
     }
 `;
@@ -117,9 +114,9 @@ const Block = ({ text, label }) => (
 );
 
 export const Agents = () => (
-    <Section id="agents" style="padding-top:0">
-        <Container>
-            <SectionTitle>Your agent can use goober too.</SectionTitle>
+    <Slab $tone="teal" id="agents">
+        <Inner>
+            <Title>Your agent can use goober too.</Title>
             <Lede>
                 Coding agents guess at css-in-js APIs and forget to call <code>setup</code>. Give
                 them the docs as plain text, a skill, and a note in your project instructions.
@@ -139,16 +136,16 @@ export const Agents = () => (
                         <Block text={agentsMd} label="Copy the AGENTS.md snippet" />
                     </li>
                 </Steps>
-                <Index>
-                    <h3>goober.rocks</h3>
+                <Receipt>
+                    <h3>goober.rocks, for agents</h3>
                     {files.map((f) => (
                         <FileRow href={f.path}>
                             <code>{f.path}</code>
                             <span>{f.note}</span>
                         </FileRow>
                     ))}
-                </Index>
+                </Receipt>
             </Grid>
-        </Container>
-    </Section>
+        </Inner>
+    </Slab>
 );

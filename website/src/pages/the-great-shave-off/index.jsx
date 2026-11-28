@@ -1,5 +1,5 @@
 import { styled } from 'goober';
-import { Container, Section, SectionTitle } from '../../components/ui';
+import { Container, Title } from '../../components/ui';
 
 const Body = styled('div')`
     max-width: 40rem;
@@ -13,9 +13,9 @@ const Body = styled('div')`
         font-weight: 600;
     }
     a {
-        color: var(--accent-strong);
+        color: var(--coral);
         text-decoration: underline;
-        text-decoration-color: oklch(0.7 0.19 42 / 0.4);
+        text-decoration-color: oklch(0.7 0.19 30 / 0.4);
         text-underline-offset: 0.2em;
     }
     h2 {
@@ -25,7 +25,6 @@ const Body = styled('div')`
         font-weight: 800;
         font-size: 2rem;
         line-height: 1;
-        text-transform: uppercase;
     }
     ol {
         display: grid;
@@ -44,7 +43,7 @@ const Body = styled('div')`
         padding: 1rem 1.25rem;
         border-radius: 10px;
         background: var(--surface);
-        box-shadow: 0 0 0 1px var(--line-strong);
+        box-shadow: inset 0 0 0 1px var(--line-strong);
         color: var(--text);
         font-size: 0.875rem;
     }
@@ -53,9 +52,9 @@ const Body = styled('div')`
 export default function TheGreatShaveOff() {
     return (
         <main>
-            <Section style="padding-top:clamp(3.5rem,8vw,6rem)">
+            <section style="padding-block:clamp(3rem,8vw,6rem) clamp(4rem,9vw,7rem)">
                 <Container>
-                    <SectionTitle as="h1">The Great Shave Off</SectionTitle>
+                    <Title as="h1">The Great Shave Off</Title>
                     <Body>
                         <p>
                             goober is all about keeping it small while offering the same
@@ -102,7 +101,7 @@ export default function TheGreatShaveOff() {
                         </p>
                     </Body>
                 </Container>
-            </Section>
+            </section>
         </main>
     );
 }

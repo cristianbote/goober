@@ -1,14 +1,14 @@
-import { Container, Section, SectionTitle, Button } from '../components/ui';
+import { Container, Title, Button } from '../components/ui';
 
 const NotFound = () => (
     <main>
-        <Section>
+        <section style="padding-block:clamp(3rem,8vw,6rem) clamp(4rem,9vw,7rem)">
             <Container>
-                <SectionTitle as="h1">404. Nothing in this crate.</SectionTitle>
+                <Title as="h1">404. Nothing in this jar.</Title>
                 <p style="margin:1.25rem 0 2rem;color:var(--muted)">That page is gone.</p>
                 <Button href="/">Back home</Button>
             </Container>
-        </Section>
+        </section>
     </main>
 );
 
