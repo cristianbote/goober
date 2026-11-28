@@ -2,7 +2,10 @@
 export const PEANUT_PATH =
     'M8.7 12C7.6 11.2 7 10.2 7 8.4a5 5 0 0 1 10 0c0 1.8-.6 2.8-1.7 3.6 1.1.8 1.7 1.8 1.7 3.6a5 5 0 0 1-10 0c0-1.8.6-2.8 1.7-3.6Z';
 
-export const WORLD = { w: 150, h: 380, head: 70, r: 10 };
+export const WORLD = { w: 150, h: 380, head: 70, r: 10, corner: 26 };
+
+// Collision radius against the glass. A little bigger than the peanut so it never touches the line.
+const PAD = 2.5;
 
 const G = 1500;
 const DT = 1 / 60;
@@ -23,6 +26,46 @@ export const spawn = (world, seed) => {
     world.quiet = 0;
 };
 
+const bound = (p) => {
+    const { w, h, r, corner: c } = WORLD;
+    const m = r + PAD;
+    if (p.x < m) {
+        p.x = m;
+        p.vx = Math.abs(p.vx) * 0.3;
+    }
+    if (p.x > w - m) {
+        p.x = w - m;
+        p.vx = -Math.abs(p.vx) * 0.3;
+    }
+    if (p.y > h - m) {
+        p.y = h - m;
+        p.vy = -Math.abs(p.vy) * 0.2;
+        p.vx *= 0.85;
+        p.va *= 0.8;
+    }
+    // Rounded bottom corners: stay inside the arc the glass is drawn with.
+    if (p.y > h - c) {
+        const cx = p.x < c ? c : p.x > w - c ? w - c : null;
+        if (cx !== null) {
+            const dx = p.x - cx;
+            const dy = p.y - (h - c);
+            const d = Math.hypot(dx, dy);
+            const max = c - m + 4;
+            if (d > max) {
+                const nx = dx / d;
+                const ny = dy / d;
+                p.x = cx + nx * max;
+                p.y = h - c + ny * max;
+                const out = p.vx * nx + p.vy * ny;
+                if (out > 0) {
+                    p.vx -= out * nx * 1.3;
+                    p.vy -= out * ny * 1.3;
+                }
+            }
+        }
+    }
+};
+
 export const step = (world) => {
     const { w, h, r } = WORLD;
     const b = world.bodies;
@@ -35,20 +78,7 @@ export const step = (world) => {
         p.x += p.vx * DT;
         p.y += p.vy * DT;
         p.a += p.va * DT;
-        if (p.x < r) {
-            p.x = r;
-            p.vx = Math.abs(p.vx) * 0.3;
-        }
-        if (p.x > w - r) {
-            p.x = w - r;
-            p.vx = -Math.abs(p.vx) * 0.3;
-        }
-        if (p.y > h - r) {
-            p.y = h - r;
-            p.vy = -Math.abs(p.vy) * 0.2;
-            p.vx *= 0.85;
-            p.va *= 0.8;
-        }
+        bound(p);
     }
 
     for (let pass = 0; pass < 3; pass++) {
@@ -85,6 +115,7 @@ export const step = (world) => {
     }
 
     for (const p of b) {
+        bound(p);
         p.vx *= 0.995;
         p.va *= 0.97;
         moved += Math.abs(p.x - p.px) + Math.abs(p.y - p.py);
@@ -131,7 +162,7 @@ export const draw = (ctx, world, px, theme) => {
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    const c = 26;
+    const c = WORLD.corner;
     ctx.beginPath();
     ctx.moveTo(-1.5, 0);
     ctx.lineTo(-1.5, h - c);

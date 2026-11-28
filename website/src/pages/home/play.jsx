@@ -110,6 +110,11 @@ const Frame = styled('div')`
     box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px oklch(0 0 0 / 0.7);
     overflow: hidden;
 
+    &:has(textarea:focus-visible) {
+        outline: 2px solid var(--teal);
+        outline-offset: 4px;
+    }
+
     @media (max-width: 52rem) {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -120,10 +125,6 @@ const Editor = styled('div')`
     grid-template-rows: auto auto 1fr auto;
     min-width: 0;
     border-right: 1px solid var(--line);
-
-    &:focus-within {
-        box-shadow: inset 0 0 0 2px var(--teal);
-    }
 
     @media (max-width: 52rem) {
         border-right: 0;
@@ -200,6 +201,10 @@ const Area = styled('textarea')`
     line-height: 1.7;
     tab-size: 4;
     scrollbar-width: thin;
+
+    &:focus-visible {
+        outline: none;
+    }
 `;
 
 const Stage = styled('div')`
