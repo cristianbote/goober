@@ -121,6 +121,10 @@ const Editor = styled('div')`
     min-width: 0;
     border-right: 1px solid var(--line);
 
+    &:focus-within {
+        box-shadow: inset 0 0 0 2px var(--teal);
+    }
+
     @media (max-width: 52rem) {
         border-right: 0;
         border-bottom: 1px solid var(--line);
@@ -188,7 +192,6 @@ const Area = styled('textarea')`
     min-height: 19rem;
     padding: 0 1.5rem;
     border: 0;
-    outline: 0;
     resize: none;
     background: transparent;
     color: var(--text);
@@ -197,10 +200,6 @@ const Area = styled('textarea')`
     line-height: 1.7;
     tab-size: 4;
     scrollbar-width: thin;
-
-    &:focus-visible {
-        outline: 0;
-    }
 `;
 
 const Stage = styled('div')`
@@ -236,7 +235,7 @@ export const Play = () => {
     const [applied, setApplied] = useState(presets[0].css);
 
     useEffect(() => {
-        const id = setTimeout(() => setApplied(text), 90);
+        const id = setTimeout(() => setApplied(text), 250);
         return () => clearTimeout(id);
     }, [text]);
 

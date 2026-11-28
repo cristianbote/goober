@@ -26,9 +26,11 @@ export const spawn = (world, seed) => {
 export const step = (world) => {
     const { w, h, r } = WORLD;
     const b = world.bodies;
-    let energy = 0;
+    let moved = 0;
 
     for (const p of b) {
+        p.px = p.x;
+        p.py = p.y;
         p.vy += G * DT;
         p.x += p.vx * DT;
         p.y += p.vy * DT;
@@ -85,14 +87,13 @@ export const step = (world) => {
     for (const p of b) {
         p.vx *= 0.995;
         p.va *= 0.97;
-        energy += Math.abs(p.vx) + Math.abs(p.vy);
+        moved += Math.abs(p.x - p.px) + Math.abs(p.y - p.py);
     }
-    world.quiet = energy / Math.max(1, b.length) < 14 ? world.quiet + 1 : 0;
+    world.quiet = moved / Math.max(1, b.length) < 0.12 ? world.quiet + 1 : 0;
 };
 
 export const draw = (ctx, world, px, theme) => {
     const { w, h, head, r } = WORLD;
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.save();
     ctx.scale(px, px);
     ctx.translate(0, head);

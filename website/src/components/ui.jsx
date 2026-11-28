@@ -262,7 +262,6 @@ export const Lede = styled('p')`
     font-size: 1.1875rem;
     line-height: 1.55;
 
-
     code {
         padding: 0.1em 0.4em;
         border-radius: 6px;

@@ -1,7 +1,7 @@
 import { styled } from 'goober';
 import { useEffect, useRef } from 'preact/hooks';
 import { Slab, Inner, Title, Lede } from '../../components/ui';
-import { WORLD, makeWorld, spawn, step, draw } from '../../lib/peanuts';
+import { WORLD, PEANUT_PATH, makeWorld, spawn, step, draw } from '../../lib/peanuts';
 import data from '../../data/measurements.json';
 
 const BYTES_PER_PEANUT = 100;
@@ -82,6 +82,8 @@ const Jar = ({ name, bytes }) => {
         let acc = 0;
         let since = 0;
         let live = false;
+        let finished = false;
+        let doneAt = 0;
         const W0 = WORLD.w + 6;
         const H0 = WORLD.h + WORLD.head + 6;
 
@@ -95,6 +97,8 @@ const Jar = ({ name, bytes }) => {
         let px = fit();
 
         const render = () => {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.save();
             ctx.translate(3 * px, 3 * px);
             draw(ctx, world, px, theme);
@@ -115,19 +119,24 @@ const Jar = ({ name, bytes }) => {
                 step(world);
             }
             render();
-            if (spawned < count || world.quiet < 45) raf = requestAnimationFrame(frame);
-            else live = false;
+            if (spawned >= count && !doneAt) doneAt = t;
+            if (spawned < count || (world.quiet < 30 && t - doneAt < 5000)) {
+                raf = requestAnimationFrame(frame);
+            } else {
+                live = false;
+                finished = true;
+            }
         };
 
         const start = () => {
-            if (live) return;
+            if (live || finished) return;
             live = true;
             if (calm) {
                 for (let i = 0; i < count; i++) {
                     spawn(world, i + 1);
-                    for (let k = 0; k < 14; k++) step(world);
+                    for (let k = 0; k < 4; k++) step(world);
                 }
-                for (let k = 0; k < 240; k++) step(world);
+                for (let k = 0; k < 150; k++) step(world);
                 render();
                 live = false;
                 return;
@@ -140,10 +149,12 @@ const Jar = ({ name, bytes }) => {
             ([entry]) => {
                 if (entry.isIntersecting) {
                     start();
-                    io.disconnect();
+                } else if (live) {
+                    cancelAnimationFrame(raf);
+                    live = false;
                 }
             },
-            { threshold: 0.4 }
+            { threshold: 0.2 }
         );
         io.observe(canvas);
 
@@ -261,7 +272,7 @@ const Peanut = () => (
         aria-hidden="true"
     >
         <g transform="rotate(90 12 12)">
-            <path d="M8.7 12C7.6 11.2 7 10.2 7 8.4a5 5 0 0 1 10 0c0 1.8-.6 2.8-1.7 3.6 1.1.8 1.7 1.8 1.7 3.6a5 5 0 0 1-10 0c0-1.8.6-2.8 1.7-3.6Z" />
+            <path d={PEANUT_PATH} />
         </g>
     </svg>
 );
@@ -283,8 +294,8 @@ export const Peanuts = () => {
                         <Race>
                             <h3>And it renders faster</h3>
                             <p>
-                                One lap is one <code>renderToString</code>. Speed is drawn to scale,
-                                the clock is not.
+                                One lap is one <code>renderToString</code>. Laps per second are
+                                drawn to scale.
                             </p>
                             <Lanes>
                                 {data.ssr.map((s) => (
@@ -316,9 +327,10 @@ export const Peanuts = () => {
                     </div>
                 </Grid>
                 <p style="margin-top:2rem;max-width:48rem;font-size:0.875rem;line-height:1.6">
-                    Measured {measured}: goober 2.2.0, {version('emotion')}, styled-components{' '}
-                    {version('styled-components')}. esbuild, minified, gzip level 9, react external.
-                    SSR is the mean of two runs on one laptop. Reproduce it from{' '}
+                    Measured {measured}: {version('goober')}, {version('emotion')},
+                    styled-components {version('styled-components')}. esbuild, minified, gzip level
+                    9, react external. SSR is the median of five runs on one laptop. Reproduce it
+                    from{' '}
                     <a
                         style="text-decoration:underline;text-underline-offset:0.2em"
                         href="https://github.com/cristianbote/goober/tree/master/website/measure"

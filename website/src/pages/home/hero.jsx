@@ -172,6 +172,9 @@ const Marquee = styled('div')`
         .belt {
             animation: none;
         }
+        .toggle {
+            display: none;
+        }
     }
 `;
 

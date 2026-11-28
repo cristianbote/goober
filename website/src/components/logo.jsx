@@ -49,8 +49,10 @@ const Wrap = styled('div')`
         -webkit-tap-highlight-color: transparent;
     }
 
-    .letter.boing {
-        animation: ${boing} 520ms var(--ease-out);
+    @media (prefers-reduced-motion: no-preference) {
+        .letter.boing {
+            animation: ${boing} 520ms var(--ease-out);
+        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -97,6 +99,9 @@ export const LiveLogo = ({ id = 'live-logo' }) => {
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let frame = 0;
         let point = null;
+        let visible = true;
+        const watch = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+        watch.observe(root);
 
         const apply = () => {
             frame = 0;
@@ -119,7 +124,7 @@ export const LiveLogo = ({ id = 'live-logo' }) => {
         };
 
         const move = (e) => {
-            if (e.pointerType === 'touch') return;
+            if (e.pointerType === 'touch' || !visible) return;
             point = { x: e.clientX, y: e.clientY };
             if (!frame) frame = requestAnimationFrame(apply);
         };
@@ -148,6 +153,7 @@ export const LiveLogo = ({ id = 'live-logo' }) => {
             root.removeEventListener('click', pop);
             root.removeEventListener('animationend', done);
             cancelAnimationFrame(frame);
+            watch.disconnect();
         };
     }, []);
 

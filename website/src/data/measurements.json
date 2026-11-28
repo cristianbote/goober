@@ -21,30 +21,39 @@
     "ssr": [
         {
             "name": "goober",
-            "opsPerSec": 213541
+            "opsPerSec": 209814
         },
         {
             "name": "emotion",
-            "opsPerSec": 88669
+            "opsPerSec": 93083
         },
         {
             "name": "styled-components",
-            "opsPerSec": 32450
+            "opsPerSec": 32192
         }
     ],
     "ssrRuns": {
         "goober": [
-            213425,
-            213657
+            211858,
+            207755,
+            209814,
+            209315,
+            211567
         ],
         "emotion": [
-            83827,
-            93511
+            94628,
+            59101,
+            95459,
+            93083,
+            73038
         ],
         "styled-components": [
-            32643,
-            32257
+            31581,
+            32192,
+            32478,
+            32175,
+            33054
         ]
     },
-    "ssrNote": "opsPerSec is the mean of ssrRuns."
+    "ssrNote": "opsPerSec is the median of ssrRuns (5 runs, one laptop, 2026-11-28)."
 }

@@ -40,7 +40,6 @@ export const GlobalStyles = createGlobalStyles`
 		--coral: #ed553b;
 		--salmon: #f17964;
 		--teal: #30a5b0;
-		--teal-deep: #0894a1;
 		--violet: #8c76ff;
 		--cream: #f5e6c8;
 		--shell: #e9c58a;
@@ -57,7 +56,6 @@ export const GlobalStyles = createGlobalStyles`
 		--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
 		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-		--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
 		--page: 74rem;
 		--gutter: clamp(1rem, 3.5vw, 2.5rem);
