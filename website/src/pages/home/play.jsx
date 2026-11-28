@@ -1,5 +1,5 @@
-import { styled, css } from 'goober';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { styled, css, extractCss } from 'goober';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { Container, Title, Lede } from '../../components/ui';
 
 const presets = [
@@ -187,7 +187,8 @@ const Chip = styled('button')`
     }
 `;
 
-const Area = styled('textarea')`
+// A plain class instead of a styled component so the textarea can take a ref
+const areaClass = css`
     display: block;
     width: 100%;
     min-height: 19rem;
@@ -236,21 +237,45 @@ const Stage = styled('div')`
 
 export const Play = () => {
     const [active, setActive] = useState('peanut');
-    const [text, setText] = useState(presets[0].css);
-    const [applied, setApplied] = useState(presets[0].css);
+    const [cls, setCls] = useState('');
+    const area = useRef();
+    const host = useRef();
+    const apply = useRef(() => {});
 
+    // The preview lives in its own shadow root with its own goober sheet. Editing then never
+    // touches the page stylesheet, so each keystroke restyles one button instead of the page.
     useEffect(() => {
-        const id = setTimeout(() => setApplied(text), 250);
-        return () => clearTimeout(id);
-    }, [text]);
+        const shadow = host.current.attachShadow({ mode: 'open' });
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Click me';
+        shadow.appendChild(button);
+        const scoped = css.bind({ target: shadow });
+        let frame = 0;
 
-    const cls = useMemo(() => css(applied), [applied]);
-    const rows = Math.max(12, text.split('\n').length + 1);
+        const run = () => {
+            frame = 0;
+            const text = area.current.value;
+            extractCss(shadow);
+            button.className = scoped(text);
+            setCls(button.className);
+        };
+        apply.current = () => {
+            if (!frame) frame = requestAnimationFrame(run);
+        };
+        run();
+        return () => cancelAnimationFrame(frame);
+    }, []);
+
+    const fit = () => {
+        area.current.rows = Math.max(12, area.current.value.split('\n').length + 1);
+    };
 
     const pick = (p) => {
         setActive(p.id);
-        setText(p.css);
-        setApplied(p.css);
+        area.current.value = p.css;
+        fit();
+        apply.current();
     };
 
     return (
@@ -282,29 +307,27 @@ export const Play = () => {
                             <span class="k">const</span> Button = <span class="f">styled</span>(
                             <span class="s">'button'</span>)`
                         </div>
-                        <Area
+                        <textarea
+                            class={areaClass}
+                            ref={area}
                             aria-label="CSS for the button"
                             spellcheck={false}
-                            rows={rows}
-                            value={text}
-                            onInput={(e) => {
-                                setText(e.currentTarget.value);
+                            rows={16}
+                            onInput={() => {
                                 setActive('');
+                                fit();
+                                apply.current();
                             }}
                         >
                             {presets[0].css}
-                        </Area>
+                        </textarea>
                         <div class="code end">`;</div>
                     </Editor>
                     <Stage>
-                        <div class="view">
-                            <button type="button" class={cls}>
-                                Click me
-                            </button>
-                        </div>
+                        <div class="view" ref={host} />
                         <div class="meta">
                             <span>
-                                Class <code>{cls}</code>, generated at runtime.
+                                Class <code>{cls || '...'}</code>, generated at runtime.
                             </span>
                             <span>This preview runs the same rules through css().</span>
                         </div>
