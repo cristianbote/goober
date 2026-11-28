@@ -123,13 +123,15 @@ export const step = (world) => {
     world.quiet = moved / Math.max(1, b.length) < 0.12 ? world.quiet + 1 : 0;
 };
 
+let path;
+
 export const draw = (ctx, world, px, theme) => {
     const { w, h, head, r } = WORLD;
     ctx.save();
     ctx.scale(px, px);
     ctx.translate(0, head);
 
-    const path = new Path2D(PEANUT_PATH);
+    path = path || new Path2D(PEANUT_PATH);
     const sc = (r * 2.1) / 17.2;
     ctx.lineJoin = 'round';
     for (const p of world.bodies) {
