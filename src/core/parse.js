@@ -30,12 +30,10 @@ export let parse = (obj, selector) => {
             blocks += parse(
                 val,
                 selector
-                    ? // Go over the selector and replace the matching multiple selectors if any
-                      selector.replace(/(?:[^,(]|\([^)]*\))+/g, (sel) =>
-                          // Return the current selector with the key matching multiple selectors if any
-                          key.replace(/(?:[^,(]|\([^)]*\))+/g, (k) =>
-                              // If the current `k`(key) has a nested selector replace it
-                              /&/.test(k) ? k.replace(/&/g, sel) : sel ? sel + ' ' + k : k
+                    ? // Scope each child selector against each nonempty parent match.
+                      selector.replace(/(?:[^,(]|\([^)]*\))+/g, (parent) =>
+                          key.replace(/(?:[^,(]|\([^)]*\))+/g, (child) =>
+                              /&/.test(child) ? child.replace(/&/g, parent) : parent + ' ' + child
                           )
                       )
                     : key
