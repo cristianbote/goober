@@ -3,21 +3,26 @@ let ssr = {
 };
 
 /**
- * Returns the _commit_ target
+ * Returns the text node or server-side collector that receives generated CSS.
  * @param {Object} [target]
- * @returns {HTMLStyleElement|{data: ''}}
+ * @returns {Text|{data: string}}
  */
 export let getSheet = (target) => {
-    let el;
-    return typeof window == 'object' && typeof document == 'object'
-        ? ((el =
-              // Querying the existing target for a previously defined <style> tag
-              // We're doing a querySelector because the <head> element doesn't implemented the getElementById api
-              (target ? target.querySelector('#_goober') : window._goober) ||
-              ((el = document.createElement('style')), (el.id = '_goober'), el)),
-          el.firstChild || (el.textContent = ' '),
-          (el.nonce = window.__nonce__),
-          el.parentNode || (target || document.head).appendChild(el),
-          el.firstChild)
-        : target || ssr;
+    if (typeof window == 'object' && typeof document == 'object') {
+        // A target can be a regular element or a shadow root.
+        let element = target && target.querySelector('#_goober');
+        if (!target) element = window._goober;
+
+        if (!element) {
+            element = document.createElement('style');
+            element.id = '_goober';
+        }
+
+        if (!element.firstChild) element.textContent = ' ';
+        element.nonce = window.__nonce__;
+        if (!element.parentNode) (target || document.head).appendChild(element);
+        return element.firstChild;
+    }
+
+    return target || ssr;
 };
