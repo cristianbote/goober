@@ -7,19 +7,21 @@ let newRule = /([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g;
  */
 export let astish = (val) => {
     let tree = [{}];
-    let block, left;
 
-    while ((block = newRule.exec(val.replace(/\/\*[^]*?\*\/|  +/g, '')))) {
-        if (block[3]) {
-            left = block[3].replace(/\n+/g, ' ').trim();
-            tree.unshift((tree[0][left] = tree[0][left] || {}));
-        } else if (block[1]) {
-            tree[0][block[1]] = block[2].replace(/\n+/g, ' ').trim();
+    val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
+        let text = selector || value;
+        if (text) {
+            text = text.replace(/\n+/g, ' ').trim();
+            if (prop) {
+                tree[0][prop] = text;
+            } else {
+                tree.unshift((tree[0][text] = tree[0][text] || {}));
+            }
         } else {
-            // Remove the current entry
+            // A closing brace returns to the parent block.
             tree.shift();
         }
-    }
+    });
 
     return tree[0];
 };
