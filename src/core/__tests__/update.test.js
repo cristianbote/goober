@@ -61,4 +61,12 @@ describe('update', () => {
 
         expect(t.data).toEqual('html, body { background-color: black; }');
     });
+
+    it('regression: global style after the sheet was extracted', () => {
+        const t = { data: '' };
+
+        update('body{background:black;}', t, undefined, 'body{background:black;}');
+
+        expect(t.data).toEqual('body{background:black;}');
+    });
 });
