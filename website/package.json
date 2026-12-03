@@ -17,7 +17,7 @@
 		"extends": "preact"
 	},
 	"dependencies": {
-		"goober": "^2.1.18",
+		"goober": "^2.2.0",
 		"preact": "^10.28.2",
 		"preact-iso": "^2.11.1"
 	},
