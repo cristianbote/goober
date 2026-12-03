@@ -8,9 +8,10 @@
  * @returns {String}
  */
 function toHash(str) {
-    let i = 0,
-        out = 11;
-    while (i < str.length) out = (101 * out + str.charCodeAt(i++)) >>> 0;
+    let out = 11;
+    for (let i = 0; i < str.length; i++) {
+        out = (101 * out + str.charCodeAt(i)) >>> 0;
+    }
     return 'go' + out;
 }
 
