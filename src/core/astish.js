@@ -11,7 +11,7 @@ export let astish = (val) => {
     val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
         let text = selector || value;
         if (text) {
-            text = text.replace(/\n+/g, ' ').trim();
+            text = text.trim().replace(/\n+/g, ' ');
             if (prop) {
                 tree[0][prop] = text;
             } else {
