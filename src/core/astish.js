@@ -1,11 +1,10 @@
-let newRule = /([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g;
-
 /**
  * Convert a css style string into a object
  * @param {String} val
  * @returns {Object}
  */
 export let astish = (val) => {
+    const newRule = /([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g;
     let tree = [{}];
 
     val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
