@@ -39,7 +39,7 @@ let styled = function (tag, forwardRef) {
 
             _props.className =
                 // Define the new className
-                css.apply(_ctx, _args) + (_previousClassName ? ' ' + _previousClassName : '');
+                css.call(_ctx, ..._args) + (_previousClassName ? ' ' + _previousClassName : '');
 
             // If the forwardRef fun is defined we have the ref
             if (forwardRef) {
