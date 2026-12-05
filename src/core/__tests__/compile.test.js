@@ -54,6 +54,16 @@ describe('compile', () => {
             );
         });
 
+        it('keeps selectors inside an interpolated object unscoped', () => {
+            const rules = () => ({
+                '&:hover': { color: 'red' },
+                '@media print': { '.note': { margin: 0 } }
+            });
+            expect(template`${rules}`({})).toEqual(
+                '&:hover{color:red;}@media print{.note{margin:0;}}'
+            );
+        });
+
         it('styled-system', () => {
             const color = (p) => ({ color: p.color });
             const background = (p) => ({ backgroundColor: p.backgroundColor });
