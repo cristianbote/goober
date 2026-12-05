@@ -9,16 +9,16 @@ import { getSheet } from './core/get-sheet';
 let css = function (val, ...defs) {
     // Sloppy-mode calls get the global object as `this`, ignore it
     let ctx = this && !this.Object ? this : {};
-    let _val = val.call ? val(ctx.p) : val;
+    val = val.call ? val(ctx.p) : val;
 
     return hash(
-        _val.unshift
-            ? _val.raw
+        val.unshift
+            ? val.raw
                 ? // Tagged templates
-                  compile(_val, defs, ctx.p)
+                  compile(val, defs, ctx.p)
                 : // Regular arrays
-                  Object.assign({}, ..._val.map((i) => (i && i.call ? i(ctx.p) : i)))
-            : _val,
+                  Object.assign({}, ...val.map((i) => (i && i.call ? i(ctx.p) : i)))
+            : val,
         getSheet(ctx.target),
         ctx.g,
         ctx.o,
