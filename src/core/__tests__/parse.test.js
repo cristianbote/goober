@@ -300,6 +300,9 @@ describe('parse', () => {
         expect(parse({ '&:is(.a, .b)': { span: { color: 'blue' } } }, '.target')).toEqual(
             '.target:is(.a, .b) span{color:blue;}'
         );
+        expect(parse({ '&:is(.x, .y),span': { color: 'blue' } }, '.a,.b')).toEqual(
+            '.a:is(.x, .y),.a span,.b:is(.x, .y),.b span{color:blue;}'
+        );
     });
 
     it('should handle null and undefined values', () => {
