@@ -31,9 +31,11 @@ export let parse = (obj, selector) => {
                 val,
                 selector
                     ? // Scope each child selector against each nonempty parent match.
-                      selector.replace(/(?:[^,(]|\([^)]*\))+/g, (parent) =>
-                          key.replace(/(?:[^,(]|\([^)]*\))+/g, (child) =>
-                              /&/.test(child) ? child.replace(/&/g, parent) : parent + ' ' + child
+                      selector.replace(/([^,(]|\([^)]*\))+/g, (parent) =>
+                          key.replace(/([^,(]|\([^)]*\))+/g, (child) =>
+                              child.includes('&')
+                                  ? child.replace(/&/g, parent)
+                                  : parent + ' ' + child
                           )
                       )
                     : key
