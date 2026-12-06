@@ -327,6 +327,25 @@ describe('parse', () => {
         ).toEqual('div{opacity:0;}');
     });
 
+    it('should drop declarations with an empty value', () => {
+        expect(
+            parse(
+                {
+                    div: {
+                        opacity: 0,
+                        color: ''
+                    }
+                },
+                ''
+            )
+        ).toEqual('div{opacity:0;}');
+        expect(parse({ color: '' }, '.a')).toEqual('');
+    });
+
+    it('should keep custom properties with an empty value', () => {
+        expect(parse({ '--empty': '', '--unset': undefined }, '.a')).toEqual('.a{--empty:;}');
+    });
+
     it('does not transform the case of custom CSS variables', () => {
         expect(
             parse({
