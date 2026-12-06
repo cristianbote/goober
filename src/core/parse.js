@@ -38,7 +38,9 @@ export let parse = (obj, selector) => {
                       )
                     : key
             );
-        } else if (val != undefined) {
+        } else if (val != undefined && (key[1] == '-' || val !== '')) {
+            // Skip declarations left without a value, like a falsy interpolation
+            // that is the whole value (#491). Custom properties may be empty.
             // Convert all but CSS variables
             key = key[1] == '-' ? key : key.replace(/[A-Z]/g, '-$&').toLowerCase();
             // Push the line for this property

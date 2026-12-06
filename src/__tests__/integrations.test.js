@@ -243,4 +243,23 @@ describe('integrations', () => {
             ].join('')
         );
     });
+
+    it('drops declarations left empty by falsy interpolations (#491)', () => {
+        setup(h);
+
+        const target = document.createElement('div');
+
+        const Title = styled('h1')`
+            font-weight: bold;
+            background-color: ${(p) => (p.background ? 'lightblue' : null)};
+            color: ${(p) => p.color};
+            border: 1px solid ${(p) => p.color};
+            --accent: ${(p) => p.color};
+        `;
+
+        render(<Title />, target);
+
+        expect(target.innerHTML).toEqual('<h1 class="go3863774890"></h1>');
+        expect(extractCss()).toEqual('.go3863774890{font-weight:bold;border:1px solid;--accent:;}');
+    });
 });
