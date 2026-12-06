@@ -59,6 +59,30 @@ const BtnClassName = (props) =>
 
 **Notice:** using `css` with object can reduce your bundle size.
 
+### Using `css` with arrays and functions
+
+`css` also takes an array of style objects, which are merged in order. Falsy items are skipped, so you can add styles conditionally.
+
+```js
+import { css } from "goober";
+
+const base = { padding: "8px" };
+const BtnClassName = (props) =>
+  css([base, props.active && { background: "dodgerblue" }]);
+```
+
+A function is accepted too, both as the argument and as an array item. Its return value is used as the styles. When `css` is called on its own, the function receives no props, so read props from the surrounding scope.
+
+```js
+import { css } from "goober";
+
+const BtnClassName = (props) =>
+  css(() => ({
+    padding: props.size + "px",
+    background: "tomato"
+  }));
+```
+
 We also can declare the styles at the top of the file by wrapping `css` into a function that we call to get the className.
 
 ```js

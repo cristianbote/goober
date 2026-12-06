@@ -60,7 +60,12 @@ export function glob(
     ...props: Array<string | number>
 ): void;
 export function css(
-    tag: CSSAttribute | TemplateStringsArray | string,
+    tag:
+        | CSSAttribute
+        | TemplateStringsArray
+        | string
+        | (CSSAttribute | (() => CSSAttribute) | false | null | undefined)[]
+        | (() => CSSAttribute | string),
     ...props: Array<string | number>
 ): string;
 export function keyframes(
