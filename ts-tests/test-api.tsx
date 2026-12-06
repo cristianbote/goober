@@ -138,6 +138,22 @@ const testStyledCss = () => {
     const PreactForwardRefTest = styled('div', preactForwardRef);
 };
 
+const testCss = () => {
+    const shared = { opacity: 0 };
+    const isActive = false as boolean;
+
+    const fromArray: string = css([shared, { background: 'cyan' }]);
+    const fromConditionalArray: string = css([
+        shared,
+        isActive && { color: 'tomato' },
+        null,
+        undefined,
+        () => ({ padding: '32px' })
+    ]);
+    const fromObjectFunction: string = css(() => ({ padding: '32px', backgroundColor: 'red' }));
+    const fromStringFunction: string = css(() => 'padding: 32px;');
+};
+
 const testGlob = () => {
     glob`
   html,
