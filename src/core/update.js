@@ -10,15 +10,22 @@ export let extractCss = (target) => {
     return out;
 };
 
+// Remember the last global rule so createGlobalStyles can replace it on theme changes.
+let previousGlobal = '';
+
 /**
- * Updates the target and keeps a local cache
+ * Updates the target from a single read of its current CSS.
  * @param {String} css
  * @param {Object} sheet
+ * @param {Boolean} global
  * @param {Boolean} append
- * @param {?String} cssToReplace
  */
-export let update = (css, sheet, append, cssToReplace) =>
-    cssToReplace && sheet.data.includes(cssToReplace)
-        ? (sheet.data = sheet.data.replace(cssToReplace, css))
-        : sheet.data.includes(css) ||
-          (sheet.data = append ? css + sheet.data : sheet.data + css);
+export let update = (css, sheet, global, append) => {
+    let data = sheet.data;
+    if (global && previousGlobal && data.includes(previousGlobal)) {
+        sheet.data = data.replace(previousGlobal, css);
+    } else if (!data.includes(css)) {
+        sheet.data = append ? css + data : data + css;
+    }
+    if (global) previousGlobal = css;
+};

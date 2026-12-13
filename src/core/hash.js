@@ -27,7 +27,7 @@ let stringify = (data) => {
  * Generates the needed className
  * @param {String|Object} compiled
  * @param {Object} sheet StyleSheet target
- * @param {Object} global Global flag
+ * @param {Boolean} global Global flag
  * @param {Boolean} append Append or not
  * @param {Boolean} keyframes Keyframes mode. The input is the keyframes body that needs to be wrapped.
  * @returns {String}
@@ -59,12 +59,7 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
             global ? '' : '.' + className
         ));
 
-    // If the global flag is set, save the current stringified and compiled CSS to `cache.g`
-    // to allow replacing styles in <style /> instead of appending them.
-    // This is required for using `createGlobalStyles` with themes
-    // add or update
-    update(parsed, sheet, append, global && cache.g);
-    global && (cache.g = parsed);
+    update(parsed, sheet, global, append);
 
     // return hash
     return className;
