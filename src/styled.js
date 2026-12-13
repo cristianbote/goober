@@ -24,8 +24,8 @@ let styled = function (tag, forwardRef) {
     return (..._args) => {
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
-            // Grab a shallow copy of the props
             let _props = Object.assign({}, props);
+            let _as = (tag[0] && _props.as) || tag;
 
             // Keep a local reference to the previous className
             let _previousClassName = _props.className || Styled.className;
@@ -46,12 +46,10 @@ let styled = function (tag, forwardRef) {
                 _props.ref = ref;
             }
 
-            // Assign the _as with the provided `tag` value
-            let _as = (tag[0] && _props.as) || tag;
+            // Style functions can read `as`, but the rendered element shouldn't receive it.
             tag[0] && delete _props.as;
 
-            // Handle the forward props filter if defined and _as is a string
-            _as[0] && fwdProp && fwdProp(_props);
+            if (fwdProp && _as[0]) fwdProp(_props);
 
             return h(_as, _props);
         }

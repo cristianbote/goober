@@ -88,6 +88,22 @@ describe('styled', () => {
         expect(vnode).toMatchVNode('tag', { className: 'go' });
     });
 
+    it('keeps as available to styles and filters props only for host elements', () => {
+        const filter = jest.fn();
+        const style = jest.fn(() => ({ color: 'red' }));
+        const Link = () => null;
+        setup(pragma, undefined, undefined, filter);
+        const Button = styled('button')(style);
+
+        expect(Button({ as: Link })).toMatchVNode(Link, { className: 'go' });
+        expect(style).toHaveBeenCalledWith(expect.objectContaining({ as: Link }));
+        expect(filter).not.toHaveBeenCalled();
+
+        expect(Button({ as: 'a' })).toMatchVNode('a', { className: 'go' });
+        expect(filter).toHaveBeenCalledTimes(1);
+        expect(filter.mock.calls[0][0]).not.toHaveProperty('as');
+    });
+
     it('support forwardRef', () => {
         const forwardRef = jest.fn((fn) => (props) => fn(props, 'ref'));
         const vnode = styled('tag', forwardRef)`
