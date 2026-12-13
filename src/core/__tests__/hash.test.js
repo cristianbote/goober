@@ -58,26 +58,31 @@ describe('hash', () => {
         expect(res).toEqual('toHash()');
     });
 
-    it('regression: global', () => {
-        const res = hash('global', 'target', true);
+    it('passes the global flag for both new and cached styles', () => {
+        toHash.mockReturnValueOnce('globalClass');
+        hash('global', 'target', true);
 
         expect(toHash).toBeCalledWith('global');
-        expect(astish).not.toBeCalled();
-        expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(parse).toBeCalledWith('astish()', '');
+        expect(update).toBeCalledWith('parse()', 'target', true, undefined);
 
-        expect(res).toEqual('toHash()');
+        expect(hash('global', 'target', true)).toEqual('globalClass');
+        expect(toHash).toHaveBeenCalledTimes(1);
+        expect(parse).toHaveBeenCalledTimes(1);
+        expect(update).toHaveBeenCalledTimes(2);
+        expect(update).toHaveBeenLastCalledWith('parse()', 'target', true, undefined);
     });
 
-    it('regression: global-style-replace', () => {
-        const res = hash('global', 'target', true);
+    it('keeps the class name for an empty SVG group across global updates', () => {
+        const style = { g: {} };
+        const className = hash(style, 'target');
+        hash({ body: { margin: 0 } }, 'target', true);
+        expect(hash(style, 'target')).toEqual(className);
+    });
 
-        expect(toHash).not.toBeCalled();
-        expect(astish).not.toBeCalled();
-        expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, 'parse()');
-
-        expect(res).toEqual('toHash()');
+    it('passes the insertion flag separately from the global flag', () => {
+        hash('color:red;', 'target', undefined, true);
+        expect(update).toBeCalledWith('parse()', 'target', undefined, true);
     });
 
     it('regression: keyframes', () => {

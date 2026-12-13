@@ -45,28 +45,39 @@ describe('update', () => {
     it('regression: append or prepend', () => {
         extractCss();
         update('end', getSheet());
-        update('start', getSheet(), true);
+        update('start', getSheet(), false, true);
         expect(extractCss()).toEqual('startend');
     });
 
-    it('regression: global style replacement', () => {
-        const t = { data: 'html, body { background-color: white; }' };
-
-        update(
-            'html, body { background-color: black; }',
-            t,
-            undefined,
-            'html, body { background-color: white; }'
-        );
-
-        expect(t.data).toEqual('html, body { background-color: black; }');
+    it('replaces the previous global style without disturbing local rules', () => {
+        const t = { data: '' };
+        update('body{color:red;}', t, true);
+        update('.local{color:blue;}', t);
+        update('body{color:black;}', t, true);
+        expect(t.data).toEqual('body{color:black;}.local{color:blue;}');
     });
 
     it('regression: global style after the sheet was extracted', () => {
-        const t = { data: '' };
+        const sheet = getSheet();
+        update('body{background:black;}', sheet, true);
+        extractCss();
+        update('body{background:black;}', sheet, true);
+        expect(extractCss()).toEqual('body{background:black;}');
+    });
 
-        update('body{background:black;}', t, undefined, 'body{background:black;}');
+    it('reads the sheet once per insertion and skips duplicate writes', () => {
+        let data = 'a{}';
+        const get = jest.fn(() => data);
+        const set = jest.fn((css) => {
+            data = css;
+        });
+        const sheet = Object.defineProperty({}, 'data', { get, set });
 
-        expect(t.data).toEqual('body{background:black;}');
+        update('b{}', sheet);
+        update('b{}', sheet);
+
+        expect(data).toEqual('a{}b{}');
+        expect(get).toHaveBeenCalledTimes(2);
+        expect(set).toHaveBeenCalledTimes(1);
     });
 });
