@@ -15,7 +15,7 @@ let css = function (val, ...defs) {
         _val.unshift
             ? _val.raw
                 ? // Tagged templates
-                  compile(_val, defs, ctx.p)
+                  compile(ctx.p, defs, _val)
                 : // Regular arrays
                   Object.assign({}, ..._val.map((i) => (i && i.call ? i(ctx.p) : i)))
             : _val,

@@ -1,12 +1,20 @@
 import { compile } from '../compile';
 
 const template = (str, ...defs) => {
-    return (props) => compile(str, defs, props);
+    return (props) => compile(props, defs, str);
 };
 
 describe('compile', () => {
     it('simple', () => {
         expect(template`prop: 1;`({})).toEqual('prop: 1;');
+    });
+
+    it('keeps the order of adjacent values and values at both ends', () => {
+        const size = jest.fn((props) => props.size);
+        const value = template`${size}${'px'} / ${0}${'em'}`;
+
+        expect(value({ size: 12 })).toEqual('12px / 0em');
+        expect(size).toHaveBeenCalledTimes(1);
     });
 
     it('vnode', () => {
