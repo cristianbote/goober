@@ -17,7 +17,7 @@ let setup = (pragma, prefix, theme, forwardProps) => {
  * @param {string} tag
  * @param {function} forwardRef
  */
-let styled = function (tag, forwardRef) {
+function styled(tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
     let _ctx = Object.create(this && !this.Object ? this : null);
 
@@ -58,6 +58,6 @@ let styled = function (tag, forwardRef) {
 
         return forwardRef ? forwardRef(Styled) : Styled;
     };
-};
+}
 
 export { styled, setup };
