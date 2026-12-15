@@ -1,11 +1,12 @@
 import { parse } from './parse';
 
 /**
- * Can parse a compiled string, from a tagged template
- * @param {String} value
- * @param {Object} [props]
+ * Compile a tagged template. Parameter order helps gzip across the four builds.
+ * @param {Object} data Props passed to function interpolations
+ * @param {Array} defs Interpolated values
+ * @param {TemplateStringsArray} str Template strings
  */
-export let compile = (str, defs, data) =>
+export let compile = (data, defs, str) =>
     str.reduce((out, next, i) => {
         let tail = defs[i];
 
