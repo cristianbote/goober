@@ -9,18 +9,15 @@ let ssr = {
  */
 export let getSheet = (target) => {
     if (typeof window == 'object' && typeof document == 'object') {
-        // A target can be a regular element or a shadow root.
-        let element = target && target.querySelector('#_goober');
-        if (!target) element = window._goober;
+        let element =
+            (target || document).querySelector('#_goober') || document.createElement('style');
 
-        if (!element) {
-            element = document.createElement('style');
-            element.id = '_goober';
-        }
-
-        if (!element.firstChild) element.textContent = ' ';
         element.nonce = window.__nonce__;
-        if (!element.parentNode) (target || document.head).appendChild(element);
+        if (!element.firstChild) element.textContent = ' ';
+        if (!element.parentNode) {
+            element.id = '_goober';
+            (target || document.head).appendChild(element);
+        }
         return element.firstChild;
     }
 
