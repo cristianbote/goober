@@ -18,6 +18,17 @@ describe('compile', () => {
         expect(template`prop: 1; ${() => ({ props: { foo: 1 } })}`({})).toEqual('prop: 1; ');
     });
 
+    it('uses one snapshot of vnode props per interpolation', () => {
+        let reads = 0;
+        const vnode = {
+            get props() {
+                return { className: 'item-' + ++reads };
+            }
+        };
+
+        expect(template`${() => vnode} + ${() => vnode}`({})).toEqual('.item-1 + .item-2');
+    });
+
     it('vanilla classname', () => {
         expect(template`prop: 1; ${() => 'go0ber'}`({})).toEqual('prop: 1; .go0ber');
     });
