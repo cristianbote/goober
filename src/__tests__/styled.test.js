@@ -114,6 +114,21 @@ describe('styled', () => {
         });
     });
 
+    it('clears optional hooks when setup is called again with only a pragma', () => {
+        const prefix = (key, value) => 'custom-' + key + ':' + value + ';';
+        const theme = () => 'teal';
+        const filter = (props) => delete props.hidden;
+        const Tag = styled('tag')((props) => ({ color: props.theme || 'navy' }));
+
+        setup(pragma, prefix, theme, filter);
+        expect(Tag({ hidden: true }).props).not.toHaveProperty('hidden');
+        expect(extractCss()).toContain('{custom-color:teal;}');
+
+        setup(pragma);
+        expect(Tag({ hidden: true }).props.hidden).toBe(true);
+        expect(extractCss()).toContain('{color:navy;}');
+    });
+
     it('setup useTheme with theme prop override', () => {
         setup(pragma, null, () => 'theme');
 
