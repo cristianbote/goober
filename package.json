@@ -103,7 +103,7 @@
     "@types/react": "^19.3.4",
     "@vitest/browser-playwright": "^5.1.2",
     "benchmark": "^2.1.4",
-    "csstype": "^3.0.10",
+    "csstype": "^3.2.4",
     "husky": "4.2.4",
     "lint-staged": "10.2.0",
     "playwright": "^1.66.1",
