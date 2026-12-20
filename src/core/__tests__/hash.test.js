@@ -62,8 +62,7 @@ describe('hash', () => {
         const res = hash('global', 'target', { g: 1 });
 
         expect(toHash).toBeCalledWith('global');
-        expect(astish).not.toBeCalled();
-        expect(parse).not.toBeCalled();
+        expect(parse).toBeCalledWith('astish()', '');
         expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
 
         expect(res).toEqual('toHash()');
@@ -94,8 +93,7 @@ describe('hash', () => {
         const res = hash('keyframes', 'target', { k: 1 });
 
         expect(toHash).toBeCalledWith('keyframes');
-        expect(astish).not.toBeCalled();
-        expect(parse).not.toBeCalled();
+        expect(parse).toBeCalledWith({ '@keyframes toHash()': 'astish()' }, '.toHash()');
         expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
 
         expect(res).toEqual('toHash()');

@@ -39,11 +39,11 @@ export let hash = (compiled, sheet, ctx) => {
     let className =
         cache[stringifiedCompiled] || (cache[stringifiedCompiled] = toHash(stringifiedCompiled));
 
-    // If there's no entry for the current className
-    // Parse it
+    // The same CSS parses differently as a global, as keyframes and as a scoped rule
+    let key = (ctx.g ? 'g' : ctx.k ? 'k' : '') + className;
     let parsed =
-        cache[className] ||
-        (cache[className] = parse(
+        cache[key] ||
+        (cache[key] = parse(
             // For keyframes
             ctx.k
                 ? {
