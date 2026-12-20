@@ -18,7 +18,8 @@ export let getSheet = (target) => {
         }
 
         if (!element.firstChild) element.appendChild(document.createTextNode(''));
-        element.nonce = window.__nonce__;
+        // A server-rendered nonce stays when the page sets none
+        if (window.__nonce__) element.nonce = window.__nonce__;
         if (!element.parentNode) (target || document.head).appendChild(element);
         return element.firstChild;
     }

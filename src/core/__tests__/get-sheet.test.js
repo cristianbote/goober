@@ -34,4 +34,16 @@ describe('getSheet', () => {
             else window.__nonce__ = prevNonce;
         }
     });
+
+    it('keeps the nonce of an existing style element when no nonce is set', () => {
+        const target = document.createElement('div');
+        const style = document.createElement('style');
+        style.id = '_goober';
+        style.nonce = 'from-server';
+        target.appendChild(style);
+
+        getSheet(target);
+
+        expect(style.nonce).toEqual('from-server');
+    });
 });
