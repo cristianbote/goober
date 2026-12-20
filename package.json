@@ -103,8 +103,6 @@
     "@vitest/browser-playwright": "^5.1.2",
     "benchmark": "^2.1.4",
     "csstype": "^3.2.4",
-    "husky": "4.2.4",
-    "lint-staged": "10.2.0",
     "playwright": "^1.66.1",
     "preact": "^11.3.0",
     "prettier": "2.0.5",
@@ -127,16 +125,6 @@
     },
     "./dist/goober.cjs": {
       "gzip": "1300B"
-    }
-  },
-  "lint-staged": {
-    "*.{js,ts,tsx,md}": [
-      "prettier --write"
-    ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
     }
   },
   "collective": {
