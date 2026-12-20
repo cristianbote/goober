@@ -7,7 +7,7 @@ import path from 'path';
  * browsers from before 2020, so the source must not use them.
  */
 describe('source syntax', () => {
-    const root = path.join(__dirname, '..');
+    const root = path.join(import.meta.dirname, '..');
     const files = ['css.js', 'styled.js', 'index.js'].concat(
         fs
             .readdirSync(path.join(root, 'core'))

@@ -5,6 +5,8 @@
         "moduleResolution": "node",
         "esModuleInterop": true,
         "strict": true,
+        "types": [],
+        "lib": ["esnext", "dom"],
         "alwaysStrict": true,
         "jsx": "react",
         "jsxFactory": "h"

@@ -26,12 +26,12 @@ describe('update', () => {
     });
 
     it('regression: extract and flush without DOM', () => {
-        const bkp = global.self;
-        delete global.self;
+        const bkp = globalThis.self;
+        delete globalThis.self;
         update('filled', getSheet());
         expect(extractCss()).toEqual('filled');
         expect(extractCss()).toEqual('');
-        global.self = bkp;
+        globalThis.self = bkp;
     });
 
     it('regression: extract and flush from custom target', () => {

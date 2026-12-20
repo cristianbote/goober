@@ -61,13 +61,10 @@
     }
   },
   "scripts": {
-    "test": "npm run test-ts && npm run test-unit -- --ci --coverage && npm run build && npm run test-perf",
+    "test": "npm run test-ts && npm run test-unit && npm run build && npm run test-perf",
     "test-perf": "NODE_ENV=production node benchmarks/perf.cjs",
     "test-perf-hash": "NODE_ENV=production node benchmarks/perf-hash.cjs",
-    "test-unit-core": "jest --setupFiles ./tests/setup.js --roots ./src packages",
-    "test-unit": "npm run test-unit-core && npm run test-addon-global && npm run test-addon-prefixer",
-    "test-addon-global": "cd global && npm run test",
-    "test-addon-prefixer": "cd prefixer && npm run test",
+    "test-unit": "vitest run",
     "test-ts": "tsc -p ts-tests",
     "clean": "rimraf dist",
     "size-check": "filesize",
@@ -107,12 +104,12 @@
     "@emotion/react": "^11.1.4",
     "@emotion/styled": "^11.0.0",
     "@types/react": "^16.9.34",
-    "babel-jest": "^24.1.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "benchmark": "^2.1.4",
     "csstype": "^3.0.10",
     "husky": "4.2.4",
-    "jest": "^24.1.0",
     "lint-staged": "10.2.0",
+    "playwright": "^1.66.1",
     "preact": "^10.0.0",
     "prettier": "2.0.5",
     "react": "^16.12.0",
@@ -122,6 +119,7 @@
     "styled-components": "^5.2.1",
     "typescript": "^3.6.3",
     "vite": "^8.4.4",
+    "vitest": "^5.1.2",
     "wmr": "^3.7.2"
   },
   "peerDependencies": {

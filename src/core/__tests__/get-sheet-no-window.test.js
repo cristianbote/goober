@@ -1,5 +1,3 @@
-/** @jest-environment node */
-
 /**
  * A server that shims `document` but has no `window` (e.g. a linkedom-style
  * setup). The DOM path reads `window._goober` and `window.__nonce__`, so

@@ -1,5 +1,3 @@
-/** @jest-environment node */
-
 /**
  * Simulates a Deno SSR environment:
  *   - `globalThis.window` is defined (object)

@@ -3,16 +3,16 @@ import { hash } from '../core/hash';
 import { compile } from '../core/compile';
 import { getSheet } from '../core/get-sheet';
 
-jest.mock('../core/hash', () => ({
-    hash: jest.fn().mockReturnValue('hash()')
+vi.mock('../core/hash', () => ({
+    hash: vi.fn().mockReturnValue('hash()')
 }));
 
-jest.mock('../core/compile', () => ({
-    compile: jest.fn().mockReturnValue('compile()')
+vi.mock('../core/compile', () => ({
+    compile: vi.fn().mockReturnValue('compile()')
 }));
 
-jest.mock('../core/get-sheet', () => ({
-    getSheet: jest.fn().mockReturnValue('getSheet()')
+vi.mock('../core/get-sheet', () => ({
+    getSheet: vi.fn().mockReturnValue('getSheet()')
 }));
 
 describe('css', () => {
@@ -45,7 +45,7 @@ describe('css', () => {
     });
 
     it('args: array', () => {
-        const propsBased = jest.fn().mockReturnValue({
+        const propsBased = vi.fn().mockReturnValue({
             backgroundColor: 'gold'
         });
         const payload = [{ foo: 1 }, { baz: 2 }, { opacity: 0, color: 'red' }, propsBased];

@@ -12,8 +12,7 @@
   "types": "./should-forward-prop.d.ts",
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "test": "jest --setupFiles ./jest.setup.js"
+    "build": "vite build"
   },
   "repository": {
     "type": "git",
@@ -29,12 +28,5 @@
   "license": "MIT",
   "peerDependencies": {
     "goober": "^2.0.18"
-  },
-  "devDependencies": {
-    "jest": "^24.1.0",
-    "preact": "^10.5.6",
-    "@babel/plugin-transform-react-jsx": "^7.7.0",
-    "@babel/preset-env": "^7.3.1",
-    "babel-jest": "^24.1.0"
   }
 }

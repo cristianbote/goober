@@ -1,7 +1,7 @@
 import { styled, setup } from '../styled';
 import { extractCss } from '../core/update';
 
-const pragma = jest.fn((tag, props) => {
+const pragma = vi.fn((tag, props) => {
     return { tag, props: { ...props, className: props.className.replace(/go\d+/g, 'go') } };
 });
 
@@ -89,7 +89,7 @@ describe('styled', () => {
     });
 
     it('support forwardRef', () => {
-        const forwardRef = jest.fn((fn) => (props) => fn(props, 'ref'));
+        const forwardRef = vi.fn((fn) => (props) => fn(props, 'ref'));
         const vnode = styled('tag', forwardRef)`
             color: red;
         `({ bar: 1 });
@@ -104,7 +104,7 @@ describe('styled', () => {
     it('setup useTheme', () => {
         setup(pragma, null, () => 'theme');
 
-        const styleFn = jest.fn(() => ({}));
+        const styleFn = vi.fn(() => ({}));
         const vnode = styled('tag')(styleFn)({ bar: 1 });
 
         expect(styleFn).toBeCalledWith({ bar: 1, theme: 'theme' });
@@ -117,7 +117,7 @@ describe('styled', () => {
     it('setup useTheme with theme prop override', () => {
         setup(pragma, null, () => 'theme');
 
-        const styleFn = jest.fn(() => ({}));
+        const styleFn = vi.fn(() => ({}));
         const vnode = styled('tag')(styleFn)({ theme: 'override' });
 
         expect(styleFn).toBeCalledWith({ theme: 'override' });

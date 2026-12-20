@@ -74,17 +74,20 @@ describe('css/styled this guard', () => {
 
     it('does not need globalThis to exist', () => {
         const root = globalThis;
+        let error;
         delete root.globalThis;
+        // expect() needs globalThis, so assert after restoring it
         try {
-            expect(() => css.call({}, `color: red;`)).not.toThrow();
-            expect(() =>
-                styled('div')`
-                    color: red;
-                `({})
-            ).not.toThrow();
+            css.call({}, `color: red;`);
+            styled('div')`
+                color: red;
+            `({});
+        } catch (e) {
+            error = e;
         } finally {
             root.globalThis = root;
         }
+        expect(error).toBeUndefined();
     });
 
     it('plain calls with an undefined this still work', () => {

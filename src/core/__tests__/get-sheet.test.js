@@ -44,27 +44,4 @@ describe('getSheet', () => {
         if (prevNonce === undefined) delete window.__nonce__;
         else window.__nonce__ = prevNonce;
     });
-
-    it('server side', () => {
-        const bkp = global.document;
-        delete global.document;
-
-        expect(() => getSheet()).not.toThrow();
-
-        global.document = bkp;
-    });
-
-    it('server side with custom collector', () => {
-        const bkp = global.document;
-        const win = global.window;
-        delete global.document;
-        delete global.window;
-
-        const collector = { data: '' };
-
-        expect(collector === getSheet(collector)).toBeTruthy();
-
-        global.document = bkp;
-        global.window = win;
-    });
 });

@@ -4,28 +4,28 @@ import { update } from '../update';
 import { parse } from '../parse';
 import { astish } from '../astish';
 
-jest.mock('../astish', () => ({
-    astish: jest.fn().mockReturnValue('astish()')
+vi.mock('../astish', () => ({
+    astish: vi.fn().mockReturnValue('astish()')
 }));
 
-jest.mock('../parse', () => ({
-    parse: jest.fn().mockReturnValue('parse()')
+vi.mock('../parse', () => ({
+    parse: vi.fn().mockReturnValue('parse()')
 }));
 
-jest.mock('../to-hash', () => ({
-    toHash: jest.fn().mockReturnValue('toHash()')
+vi.mock('../to-hash', () => ({
+    toHash: vi.fn().mockReturnValue('toHash()')
 }));
 
-jest.mock('../update', () => ({
-    update: jest.fn().mockReturnValue('update()')
+vi.mock('../update', () => ({
+    update: vi.fn().mockReturnValue('update()')
 }));
 
-jest.mock('../astish', () => ({
-    astish: jest.fn().mockReturnValue('astish()')
+vi.mock('../astish', () => ({
+    astish: vi.fn().mockReturnValue('astish()')
 }));
 
-jest.mock('../parse', () => ({
-    parse: jest.fn().mockReturnValue('parse()')
+vi.mock('../parse', () => ({
+    parse: vi.fn().mockReturnValue('parse()')
 }));
 
 describe('hash', () => {

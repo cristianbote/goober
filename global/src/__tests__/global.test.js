@@ -1,8 +1,8 @@
 import { glob, createGlobalStyles } from '../index';
 import { css, setup } from 'goober';
 
-jest.mock('goober', () => ({
-    css: jest.fn().mockReturnValue('css()')
+vi.mock('goober', () => ({
+    css: vi.fn().mockReturnValue('css()')
 }));
 
 describe('global', () => {

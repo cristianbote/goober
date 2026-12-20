@@ -15,15 +15,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "build": "vite build",
-    "test": "jest"
-  },
-  "devDependencies": {
-    "@babel/plugin-transform-react-jsx": "^7.7.0",
-    "@babel/preset-env": "^7.3.1",
-    "babel-jest": "^24.1.0",
-    "jest": "^24.1.0",
-    "style-vendorizer": "^2.0.0"
+    "build": "vite build"
   },
   "keywords": [
     "goober",

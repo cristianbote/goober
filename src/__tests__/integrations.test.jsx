@@ -79,7 +79,7 @@ describe('integrations', () => {
             }
         `;
 
-        const refSpy = jest.fn();
+        const refSpy = vi.fn();
 
         render(
             <ThemeContext.Provider value={{ color: 'blue' }}>
