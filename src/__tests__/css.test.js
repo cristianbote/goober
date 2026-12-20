@@ -1,109 +1,113 @@
 import { css, glob, keyframes } from '../css';
-import { hash } from '../core/hash';
-import { compile } from '../core/compile';
-import { getSheet } from '../core/get-sheet';
+import { extractCss } from '../core/update';
 
-vi.mock('../core/hash', () => ({
-    hash: vi.fn().mockReturnValue('hash()')
-}));
-
-vi.mock('../core/compile', () => ({
-    compile: vi.fn().mockReturnValue('compile()')
-}));
-
-vi.mock('../core/get-sheet', () => ({
-    getSheet: vi.fn().mockReturnValue('getSheet()')
-}));
-
+// Object styles where two calls must produce the same CSS: Prettier reformats CSS in templates
 describe('css', () => {
-    beforeEach(() => {
-        hash.mockClear();
-        compile.mockClear();
-        getSheet.mockClear();
+    beforeEach(() => extractCss());
+
+    it('writes a tagged template with interpolated props', () => {
+        const className = css.bind({ p: { size: 2 } })`
+            margin: ${(props) => props.size}px;
+        `;
+
+        expect(extractCss()).toContain('.' + className + '{margin:2px;}');
     });
 
-    it('type', () => {
-        expect(typeof css).toEqual('function');
-    });
+    it('writes object styles', () => {
+        const className = css({ color: 'red', '&:hover': { color: 'blue' } });
 
-    it('args: tagged', () => {
-        const out = css`base${1}`;
-
-        expect(compile).toBeCalledWith(['base', ''], [1], undefined);
-        expect(getSheet).toBeCalled();
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', expect.anything());
-        expect(out).toEqual('hash()');
-    });
-
-    it('args: object', () => {
-        const out = css({ foo: 1 });
-
-        expect(hash).toBeCalledWith({ foo: 1 }, 'getSheet()', expect.anything());
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
-    });
-
-    it('args: array', () => {
-        const propsBased = vi.fn().mockReturnValue({
-            backgroundColor: 'gold'
-        });
-        const payload = [{ foo: 1 }, { baz: 2 }, { opacity: 0, color: 'red' }, propsBased];
-        const out = css(payload);
-
-        expect(propsBased).toHaveBeenCalled();
-        expect(hash).toBeCalledWith(
-            { foo: 1, baz: 2, opacity: 0, color: 'red', backgroundColor: 'gold' },
-            'getSheet()',
-            expect.anything()
+        expect(extractCss()).toContain(
+            '.' + className + '{color:red;}.' + className + ':hover{color:blue;}'
         );
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
     });
 
-    it('args: function', () => {
-        const incoming = { foo: 'foo' };
-        const out = css.call({ p: incoming }, (props) => ({ foo: props.foo }));
+    it('merges an array of objects and functions of props', () => {
+        const className = css.call({ p: { color: 'gold' } }, [
+            { opacity: 0 },
+            null,
+            { color: 'red' },
+            (props) => ({ backgroundColor: props.color })
+        ]);
 
-        expect(hash).toBeCalledWith(incoming, 'getSheet()', { p: incoming });
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
+        expect(extractCss()).toContain(
+            '.' + className + '{opacity:0;color:red;background-color:gold;}'
+        );
     });
 
-    it('bind', () => {
-        const target = '';
-        const p = {};
-        const g = true;
-        const ctx = { target, p, g };
-        const out = css.bind(ctx)`foo: 1`;
+    it('calls a function with props', () => {
+        const className = css.call({ p: { color: 'red' } }, (props) => ({ color: props.color }));
 
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', ctx);
-        expect(compile).toBeCalledWith(['foo: 1'], [], p);
-        expect(getSheet).toBeCalledWith(target);
-        expect(out).toEqual('hash()');
+        expect(extractCss()).toContain('.' + className + '{color:red;}');
+    });
+
+    it('writes to a custom target', () => {
+        const target = document.createElement('div');
+        const className = css.call({ target }, { color: 'olive' });
+
+        expect(extractCss(target)).toContain('.' + className + '{color:olive;}');
+        expect(extractCss()).not.toContain('olive');
+    });
+
+    it('gives the same styles the same class and writes them once', () => {
+        const first = css({ color: 'teal' });
+
+        expect(css({ color: 'teal' })).toBe(first);
+        expect(css({ color: 'navy' })).not.toBe(first);
+        expect(extractCss().split('{color:teal;}')).toHaveLength(2);
+    });
+
+    it('writes a scoped rule after a global one with the same CSS', () => {
+        // A color no other test uses, so the scoped rule isn't cached already
+        glob({ color: 'plum' });
+        const className = css({ color: 'plum' });
+
+        expect(extractCss()).toContain('.' + className + '{color:plum;}');
     });
 });
 
 describe('glob', () => {
-    it('type', () => {
-        expect(typeof glob).toEqual('function');
+    beforeEach(() => extractCss());
+
+    it('writes unscoped CSS', () => {
+        glob`
+            body {
+                margin: 0;
+            }
+        `;
+
+        expect(extractCss().trim()).toEqual('body{margin:0;}');
     });
 
-    it('args: g', () => {
-        glob`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', { g: 1 });
+    it('keeps earlier globals', () => {
+        glob({ html: { color: 'red' } });
+        glob({ html: { color: 'blue' } });
+
+        expect(extractCss().trim()).toEqual('html{color:red;}html{color:blue;}');
     });
 });
 
 describe('keyframes', () => {
-    it('type', () => {
-        expect(typeof keyframes).toEqual('function');
+    beforeEach(() => extractCss());
+
+    it('writes @keyframes under the returned name', () => {
+        const name = keyframes`
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        `;
+
+        expect(extractCss().trim()).toEqual(
+            '@keyframes ' + name + '{from{opacity:0;}to{opacity:1;}}'
+        );
     });
 
-    it('args: k', () => {
-        keyframes`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', { k: 1 });
+    it('writes keyframes after a scoped rule with the same CSS', () => {
+        css({ from: { opacity: 0 } });
+        const name = keyframes({ from: { opacity: 0 } });
+
+        expect(extractCss()).toContain('@keyframes ' + name + '{from{opacity:0;}}');
     });
 });

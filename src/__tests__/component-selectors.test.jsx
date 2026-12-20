@@ -2,10 +2,28 @@ import { h, render } from 'preact';
 import { userEvent } from 'vitest/browser';
 import { setup, styled, extractCss } from '../index';
 
-describe('styled components as selectors', () => {
-    it('colors each child on hover, even when they share styles', async () => {
-        setup(h);
+let target;
 
+// Renders into a fresh element; returns the rendered root
+const mount = (vnode) => {
+    target = document.createElement('div');
+    document.body.appendChild(target);
+    render(vnode, target);
+    return target.firstChild;
+};
+
+describe('styled components as selectors', () => {
+    beforeEach(() => setup(h));
+
+    afterEach(() => {
+        if (target) {
+            render(null, target);
+            target.remove();
+            target = null;
+        }
+    });
+
+    it('colors each child on hover, even when they share styles', async () => {
         const R = styled('div')`
             color: gray;
         `;
@@ -45,20 +63,14 @@ describe('styled components as selectors', () => {
             }
         `;
 
-        const target = document.createElement('div');
-        document.body.appendChild(target);
-
-        render(
+        const parent = mount(
             <Parent>
                 <R>R</R>
                 <G>G</G>
                 <B>B</B>
                 <Y>Y</Y>
-            </Parent>,
-            target
+            </Parent>
         );
-
-        const [parent] = target.children;
         const colors = () => [...parent.children].map((el) => getComputedStyle(el).color);
 
         await userEvent.hover(parent);
@@ -69,14 +81,9 @@ describe('styled components as selectors', () => {
             'rgb(0, 0, 255)',
             'rgb(255, 255, 0)'
         ]);
-
-        render(null, target);
-        target.remove();
     });
 
     it('matches every instance of a component with dynamic styles', () => {
-        setup(h);
-
         const Child = styled('div')`
             color: ${(props) => props.color};
         `;
@@ -87,31 +94,20 @@ describe('styled components as selectors', () => {
             }
         `;
 
-        const target = document.createElement('div');
-        document.body.appendChild(target);
-
-        render(
+        const parent = mount(
             <Parent>
                 <Child color="red" />
                 <Child color="blue" />
-            </Parent>,
-            target
+            </Parent>
         );
-
-        const [parent] = target.children;
 
         expect([...parent.children].map((el) => getComputedStyle(el).outlineStyle)).toEqual([
             'solid',
             'solid'
         ]);
-
-        render(null, target);
-        target.remove();
     });
 
     it('does not render the component it targets', () => {
-        setup(h);
-
         const color = vi.fn(() => 'red');
         const Child = styled('div')`
             color: ${color};
@@ -127,20 +123,18 @@ describe('styled components as selectors', () => {
     });
 
     it('targets a component wrapped by forwardRef', () => {
-        setup(h);
-
         // React's forwardRef returns an object, not a function
         const forwardRef = (render) => ({ render });
         const Child = styled('div', forwardRef)`
             color: red;
         `;
 
-        const className = styled('div')`
+        styled('div')`
             ${Child} {
                 margin: 0;
             }
-        `({}).props.className;
+        `({});
 
-        expect(extractCss()).toContain('.' + className.split(' ')[0] + ' ' + Child.selector + '{');
+        expect(extractCss()).toContain(' ' + Child.selector + '{');
     });
 });

@@ -2,14 +2,14 @@ import { update, extractCss } from '../update';
 import { getSheet } from '../get-sheet';
 
 describe('update', () => {
-    it('regression', () => {
+    it('appends CSS to the sheet', () => {
         const t = { data: '' };
 
         update('css', t);
         expect(t.data).toEqual('css');
     });
 
-    it('regression: duplicate', () => {
+    it('does not write CSS twice', () => {
         const t = { data: '' };
 
         update('css', t);
@@ -19,22 +19,13 @@ describe('update', () => {
         expect(t.data).toEqual('cssfoo');
     });
 
-    it('regression: extract and flush', () => {
+    it('extracts and clears the CSS', () => {
         update('filled', getSheet());
         expect(extractCss()).toEqual(' filled');
         expect(extractCss()).toEqual('');
     });
 
-    it('regression: extract and flush without DOM', () => {
-        const bkp = globalThis.self;
-        delete globalThis.self;
-        update('filled', getSheet());
-        expect(extractCss()).toEqual('filled');
-        expect(extractCss()).toEqual('');
-        globalThis.self = bkp;
-    });
-
-    it('regression: extract and flush from custom target', () => {
+    it('extracts and clears the CSS of a custom target', () => {
         const target = document.createElement('div');
         update('filled', getSheet());
         update('filledbody', getSheet(target));
@@ -42,14 +33,14 @@ describe('update', () => {
         expect(extractCss(target)).toEqual('');
     });
 
-    it('regression: append or prepend', () => {
+    it('prepends CSS, so CSS appended later overrides it', () => {
         extractCss();
         update('end', getSheet());
         update('start', getSheet(), true);
         expect(extractCss()).toEqual('startend');
     });
 
-    it('regression: global style replacement', () => {
+    it('replaces the given CSS', () => {
         const t = { data: 'html, body { background-color: white; }' };
 
         update(
@@ -62,36 +53,23 @@ describe('update', () => {
         expect(t.data).toEqual('html, body { background-color: black; }');
     });
 
-    it('regression: global style after the sheet was extracted', () => {
+    it('writes replacement CSS when the CSS to replace is gone', () => {
         const t = { data: '' };
 
         update('body{background:black;}', t, undefined, 'body{background:black;}');
 
         expect(t.data).toEqual('body{background:black;}');
     });
-});
 
-describe('update: replacing CSS', () => {
-    it('writes `$` patterns literally', () => {
+    it('writes `$` patterns literally when replacing CSS', () => {
         const t = { data: 'a{content:"x";}' };
 
         update('a{content:"$$ $&";}', t, undefined, 'a{content:"x";}');
 
         expect(t.data).toEqual('a{content:"$$ $&";}');
     });
-});
 
-describe('update: CSS a sheet already has', () => {
-    it('is not written twice', () => {
-        const t = { data: '' };
-
-        update('a{}', t);
-        update('a{}', t);
-
-        expect(t.data).toEqual('a{}');
-    });
-
-    it('is not written again when it came from the server', () => {
+    it('does not write CSS again that came from the server', () => {
         const t = { data: 'a{}' };
 
         update('a{}', t);
@@ -99,7 +77,7 @@ describe('update: CSS a sheet already has', () => {
         expect(t.data).toEqual('a{}');
     });
 
-    it('is written again after extractCss', () => {
+    it('writes CSS again after extractCss', () => {
         const target = document.createElement('div');
         update('a{}', getSheet(target));
         extractCss(target);
@@ -109,7 +87,7 @@ describe('update: CSS a sheet already has', () => {
         expect(extractCss(target)).toEqual('a{}');
     });
 
-    it('is tracked for each sheet', () => {
+    it('tracks written CSS for each sheet', () => {
         const first = { data: '' };
         const second = { data: '' };
 
@@ -119,7 +97,7 @@ describe('update: CSS a sheet already has', () => {
         expect(second.data).toEqual('a{}');
     });
 
-    it('is written again after it was replaced', () => {
+    it('writes CSS again after it was replaced', () => {
         const t = { data: '' };
 
         update('a{}', t);

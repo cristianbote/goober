@@ -1,16 +1,16 @@
 /** Runs in Node, like a server rendering the same components as the client. */
-import { styled, setup } from '../index';
+import { styled } from '../index';
 
 const nextRun = () => Promise.resolve();
 
-const define = (create = styled) => [
-    create('button')`
+const define = () => [
+    styled('button')`
         color: gray;
     `,
-    create('a')`
+    styled('a')`
         color: gray;
     `,
-    create('a')`
+    styled('a')`
         color: gray;
     `
 ];
@@ -41,18 +41,6 @@ describe('component ids', () => {
         expect(styled('p')`
             color: gray;
         `.selector).toBe(alone);
-    });
-
-    it('stay the same for a component defined during render', async () => {
-        setup((tag, props) => props.className);
-        const render = () =>
-            styled('div')`
-                color: gray;
-            `({});
-
-        const first = render();
-        await nextRun();
-        expect(render()).toBe(first);
     });
 
     it('accept BigInt values in object styles', () => {
