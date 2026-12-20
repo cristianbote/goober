@@ -315,6 +315,18 @@ Each styled component adds its own class to the elements it renders, and `Icon.s
 
 Components with the same tag and styles are numbered in the order they are defined. Define such twins in the same module, at module level, so server and client number them the same way. Twins in different modules may share or swap selectors. A component wrapped after definition, for example with `memo`, no longer works as a selector: interpolate the original instead.
 
+##### Values that change often
+
+Each distinct set of styles becomes a class with its own rule. goober never removes a class's rule, because it can't tell when no element uses it any more, and each new rule makes the browser parse the stylesheet again. For values that change often, such as a position that follows the pointer or a color the user picks, use a CSS custom property, so the component needs one rule:
+
+```js
+const Swatch = styled('div')`
+    background: var(--color);
+`;
+
+<Swatch style={{ '--color': color }} />;
+```
+
 ### `setup(pragma: Function, prefixer?: Function, theme?: Function, forwardProps?: Function)`
 
 The call to `setup()` should occur only once. It should be called in the entry file of your project.
