@@ -117,10 +117,10 @@
   "typings": "./goober.d.ts",
   "filesize": {
     "./dist/goober.modern.js": {
-      "gzip": "1470B"
+      "gzip": "1500B"
     },
     "./dist/goober.cjs": {
-      "gzip": "1470B"
+      "gzip": "1500B"
     }
   },
   "collective": {

@@ -106,4 +106,39 @@ describe('update', () => {
 
         expect(t.data).toEqual('a{}');
     });
+
+    it('writes CSS that is the end of a longer rule', () => {
+        const t = { data: '' };
+
+        update('.card a{color:red;}', t);
+        update('a{color:red;}', t);
+
+        expect(t.data).toEqual('.card a{color:red;}a{color:red;}');
+    });
+
+    it('replaces whole rules only', () => {
+        const t = { data: '.card a{x:1;}a{x:1;}' };
+
+        update('a{x:2;}', t, undefined, 'a{x:1;}');
+
+        expect(t.data).toEqual('.card a{x:1;}a{x:2;}');
+    });
+
+    it('replaces CSS that follows leading whitespace', () => {
+        const t = { data: ' ' };
+
+        update('a{x:1;}', t);
+        update('a{x:2;}', t, undefined, 'a{x:1;}');
+        update('a{x:1;}', t, undefined, 'a{x:2;}');
+
+        expect(t.data).toEqual('a{x:1;}');
+    });
+
+    it('does not write CSS from the server that follows leading whitespace', () => {
+        const t = { data: '\n a{}' };
+
+        update('a{}', t);
+
+        expect(t.data).toEqual('\n a{}');
+    });
 });

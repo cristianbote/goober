@@ -21,14 +21,17 @@ export let extractCss = (target) => {
 export let update = (css, sheet, prepend, cssToReplace) => {
     let seen = written.get(sheet);
     if (!seen) written.set(sheet, (seen = new Set()));
+    if (seen.has(css) && !cssToReplace) return;
 
-    if (cssToReplace && sheet.data.includes(cssToReplace)) {
-        sheet.data = sheet.data.replace(cssToReplace, () => css);
+    // Searches start after a `}`, so `a{}` doesn't match the end of `.card a{}`
+    let rules = '}' + sheet.data.trimStart();
+    if (cssToReplace && rules.includes('}' + cssToReplace)) {
+        sheet.data = rules.replace('}' + cssToReplace, () => '}' + css).slice(1);
         // CSS that overlapped the replaced text may be gone too
         seen.clear();
     } else if (!seen.has(css)) {
         seen.add(css);
         // The sheet can hold CSS from the server already
-        if (!sheet.data.includes(css)) sheet.data = prepend ? css + sheet.data : sheet.data + css;
+        if (!rules.includes('}' + css)) sheet.data = prepend ? css + sheet.data : sheet.data + css;
     }
 };
