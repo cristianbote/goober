@@ -101,6 +101,20 @@ describe('styled', () => {
         });
     });
 
+    it('keeps each template when reusing the tag and forwarding refs', () => {
+        const tag = styled('div', (render) => render);
+        const Width = tag`width: ${(p) => p.size}px;`;
+        const Color = tag`color: ${(p) => p.color};`;
+        const ref = {};
+
+        expect(Width({ size: 2 }, ref).props.ref).toBe(ref);
+        expect(extractCss()).toContain('{width:2px;}');
+        Color({ color: 'navy' }, ref);
+        expect(extractCss()).toContain('{color:navy;}');
+        Width({ size: 5 }, ref);
+        expect(extractCss()).toContain('{width:5px;}');
+    });
+
     it('setup useTheme', () => {
         setup(pragma, null, () => 'theme');
 
