@@ -8,7 +8,7 @@ let ssr = {
  * @returns {Text|{data: string}}
  */
 export let getSheet = (target) => {
-    if (typeof window == 'object' && typeof document == 'object') {
+    if (typeof document == 'object' && typeof window == 'object') {
         // A target can be a regular element or a shadow root.
         let element = target && target.querySelector('#_goober');
         if (!target) element = window._goober;
