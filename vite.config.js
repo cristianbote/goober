@@ -5,6 +5,7 @@ import { lib } from './vite.lib.js';
 // Tests that fake a server environment, or read files from disk.
 const node = [
     'src/__tests__/syntax.test.js',
+    'src/__tests__/component-ids.test.js',
     'src/core/__tests__/get-sheet-ssr.test.js',
     'src/core/__tests__/get-sheet-no-window.test.js',
     'src/core/__tests__/get-sheet-deno-ssr.test.js',

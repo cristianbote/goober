@@ -295,6 +295,26 @@ const Title = styled('h1', React.forwardRef)`
 `;
 ```
 
+##### Targeting other styled components
+
+Interpolate a styled component to select it from another component's styles. The selector matches every element that component renders, whatever its props, and also matches components that extend it.
+
+```js
+const Icon = styled('span')`
+    color: gray;
+`;
+
+const Button = styled('button')`
+    &:hover ${Icon} {
+        color: black;
+    }
+`;
+```
+
+Each styled component adds its own class to the elements it renders, and `Icon.selector` holds the matching selector. The class comes from the component's tag and styles, so it is the same on the server and the client.
+
+Components with the same tag and styles are numbered in the order they are defined. Define such twins in the same module, at module level, so server and client number them the same way. Twins in different modules may share or swap selectors. A component wrapped after definition, for example with `memo`, no longer works as a selector: interpolate the original instead.
+
 ### `setup(pragma: Function, prefixer?: Function, theme?: Function, forwardProps?: Function)`
 
 The call to `setup()` should occur only once. It should be called in the entry file of your project.

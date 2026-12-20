@@ -71,6 +71,8 @@ export function keyframes(
 export type StyledVNode<T> = ((props: T, ...args: any[]) => any) & {
     defaultProps?: T;
     displayName?: string;
+    /** The class selector of this component, for use in other styles */
+    selector: string;
 };
 
 export type StylesGenerator<P extends Object = {}> = (props: P) => CSSAttribute | string;

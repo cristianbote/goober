@@ -1,7 +1,11 @@
 import { css } from './css';
 import { parse } from './core/parse';
+import { toHash } from './core/to-hash';
 
 let h, useTheme, fwdProp;
+
+// Counts identical definitions within one synchronous run, such as a module graph evaluating
+let definitions;
 let setup = (pragma, prefix, theme, forwardProps) => {
     // This one needs to stay in here, so we won't have cyclic dependencies
     parse.p = prefix;
@@ -24,6 +28,19 @@ let styled = function (tag, forwardRef) {
     _ctx.r = '';
 
     return (..._args) => {
+        // The id must match between server and client, so it comes from the definition itself.
+        // Identical definitions are numbered in order. The count restarts with each run, so
+        // modules evaluated again, or components defined during render, keep their ids.
+        let seed =
+            (tag[0] ? tag : '') +
+            JSON.stringify(_args, (key, value) => (typeof value == 'bigint' ? '' + value : value));
+        if (!definitions) {
+            definitions = {};
+            Promise.resolve().then(() => (definitions = 0));
+        }
+        definitions[seed] = (definitions[seed] || 0) + 1;
+        let id = toHash(seed + definitions[seed]);
+
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
             // Grab a shallow copy of the props
@@ -40,8 +57,10 @@ let styled = function (tag, forwardRef) {
             _ctx.o = /go\d/.test(_previousClassName);
 
             _props.className =
-                // Define the new className
-                css.apply(_ctx, _args) + (_previousClassName ? ' ' + _previousClassName : '');
+                css.apply(_ctx, _args) +
+                ' ' +
+                id +
+                (_previousClassName ? ' ' + _previousClassName : '');
 
             // If the forwardRef fun is defined we have the ref
             if (forwardRef) {
@@ -58,7 +77,12 @@ let styled = function (tag, forwardRef) {
             return h(_as, _props);
         }
 
-        return forwardRef ? forwardRef(Styled) : Styled;
+        let Component = forwardRef ? forwardRef(Styled) : Styled;
+
+        // Lets other styles target this component, as in `${Component} { ... }`
+        Component.selector = '.' + id;
+
+        return Component;
     };
 };
 

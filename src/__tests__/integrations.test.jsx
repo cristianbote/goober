@@ -106,15 +106,14 @@ describe('integrations', () => {
             target
         );
 
-        expect(extractCss()).toMatchInlineSnapshot(
+        expect(extractCss()).toBe(
             [
-                '"',
                 ' ', // Empty white space that holds the textNode that the styles are appended
                 '@keyframes go384228713{0%{opacity:0;}99%{opacity:1;color:dodgerblue;}}',
                 '.go1127809067{opacity:0;background:cyan;}',
                 '.go3865451590{color:red;}',
-                '.go3991234422{color:cyan;}',
-                '.go3991234422 .go3865451590{border:1px solid red;}',
+                '.go2265229530{color:cyan;}',
+                '.go2265229530 .go1647270973{border:1px solid red;}',
                 '.go1925576363{color:blue;}',
                 '.go3206651468{color:green;}',
                 '.go4276997079{color:orange;}',
@@ -122,8 +121,7 @@ describe('integrations', () => {
                 '.go631307347{foo:1;color:red;baz:0;}',
                 '.go3865943372{opacity:0;}',
                 '.go1162430001{opacity:0;baz:0;}',
-                '.go2602823658 label:has(input, select),.go2602823658  :has(foo, boo){color:red;}',
-                '"'
+                '.go2602823658 label:has(input, select),.go2602823658  :has(foo, boo){color:red;}'
             ].join('')
         );
 
@@ -171,10 +169,10 @@ describe('integrations', () => {
         expect(target.innerHTML).toEqual(
             [
                 '<div>',
-                '<div class="go103173764"></div>',
-                '<div class="go103194166"></div>',
-                '<span class="go2081835032"></span>',
-                '<button class="go1969245729 go1824201605"></button>',
+                '<div class="go103173764 go4181118838"></div>',
+                '<div class="go103194166 go4181118838"></div>',
+                '<span class="go2081835032 go4181118838"></span>',
+                '<button class="go1969245729 go4181118838 go1824201605 go3545155188"></button>',
                 '</div>'
             ].join('')
         );
@@ -225,12 +223,11 @@ describe('integrations', () => {
         expect(target.innerHTML).toEqual(
             [
                 '<div>',
-                '<div class="go103173764"></div>',
-                '<div class="go103194166"></div>',
-                '<span class="go2081835032"></span>',
+                '<div class="go103173764 go4181118838"></div>',
+                '<div class="go103194166 go4181118838"></div>',
+                '<span class="go2081835032 go4181118838"></span>',
                 '</div>'
-            ].join(''),
-            `"<div><div class=\\"go103173764\\"></div><div class=\\"go103194166\\"></div><span class=\\"go2081835032\\"></span></div>"`
+            ].join('')
         );
 
         expect(extractCss()).toMatchInlineSnapshot(

@@ -9,9 +9,10 @@ export let compile = (str, defs, data) =>
     str.reduce((out, next, i) => {
         let tail = defs[i];
 
-        // If this is a function we need to:
-        if (tail && tail.call) {
-            // 1. Call it with `data`
+        if (tail && tail.selector) {
+            tail = tail.selector;
+        } else if (tail && tail.call) {
+            // A function: 1. Call it with `data`
             let res = tail(data);
 
             // 2. Grab the className

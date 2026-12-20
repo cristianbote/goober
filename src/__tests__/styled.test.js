@@ -32,7 +32,7 @@ describe('styled', () => {
 
         expect(pragma).toBeCalledTimes(1);
         expect(vnode).toMatchVNode('div', {
-            className: 'go'
+            className: 'go go'
         });
     });
 
@@ -43,7 +43,7 @@ describe('styled', () => {
 
         expect(vnode).toMatchVNode('tag', {
             bar: 1,
-            className: 'go'
+            className: 'go go'
         });
         expect(extractCss()).toEqual('.go3183460609{color:peachpuff;}');
     });
@@ -55,7 +55,7 @@ describe('styled', () => {
 
         expect(vnode).toMatchVNode('tag', {
             bar: 1,
-            className: 'go existing'
+            className: 'go go existing'
         });
     });
 
@@ -63,7 +63,7 @@ describe('styled', () => {
         const vnode = styled('tag')((props) => ({ color: props.color }))({ color: 'red' });
 
         expect(vnode).toMatchVNode('tag', {
-            className: 'go',
+            className: 'go go',
             color: 'red'
         });
         expect(extractCss()).toEqual('.go3433634237{color:red;}');
@@ -76,16 +76,16 @@ describe('styled', () => {
 
         // Simulate a render
         let vnode = Tag();
-        expect(vnode).toMatchVNode('tag', { className: 'go' });
+        expect(vnode).toMatchVNode('tag', { className: 'go go' });
 
         // Simulate a render with
         vnode = Tag({ as: 'foo' });
         // Expect it to be changed to foo
-        expect(vnode).toMatchVNode('foo', { className: 'go' });
+        expect(vnode).toMatchVNode('foo', { className: 'go go' });
 
         // Simulate a render
         vnode = Tag();
-        expect(vnode).toMatchVNode('tag', { className: 'go' });
+        expect(vnode).toMatchVNode('tag', { className: 'go go' });
     });
 
     it('support forwardRef', () => {
@@ -96,7 +96,7 @@ describe('styled', () => {
 
         expect(vnode).toMatchVNode('tag', {
             bar: 1,
-            className: 'go',
+            className: 'go go',
             ref: 'ref'
         });
     });
@@ -110,7 +110,7 @@ describe('styled', () => {
         expect(styleFn).toBeCalledWith({ bar: 1, theme: 'theme' });
         expect(vnode).toMatchVNode('tag', {
             bar: 1,
-            className: 'go'
+            className: 'go go'
         });
     });
 
@@ -121,14 +121,14 @@ describe('styled', () => {
         const vnode = styled('tag')(styleFn)({ theme: 'override' });
 
         expect(styleFn).toBeCalledWith({ theme: 'override' });
-        expect(vnode).toMatchVNode('tag', { className: 'go', theme: 'override' });
+        expect(vnode).toMatchVNode('tag', { className: 'go go', theme: 'override' });
     });
 
     it('uses babel compiled classNames', () => {
         const Comp = styled('tag')``;
         Comp.className = 'foobar';
         const vnode = Comp({});
-        expect(vnode).toMatchVNode('tag', { className: 'go foobar' });
+        expect(vnode).toMatchVNode('tag', { className: 'go go foobar' });
     });
 
     it('omits css prop with falsy should forward prop function', () => {
@@ -144,7 +144,7 @@ describe('styled', () => {
             color: peachpuff;
         `({ bar: 1, $templateColumns: '1fr 1fr' });
 
-        expect(vnode).toMatchVNode('tag', { className: 'go', bar: 1 });
+        expect(vnode).toMatchVNode('tag', { className: 'go go', bar: 1 });
     });
 
     it('pass truthy logical and operator', () => {
@@ -153,7 +153,7 @@ describe('styled', () => {
         // Simulate a render
         let vnode = Tag({ draw: true });
 
-        expect(vnode).toMatchVNode('tag', { className: 'go', draw: true });
+        expect(vnode).toMatchVNode('tag', { className: 'go go', draw: true });
         expect(extractCss()).toEqual('.go2986228274{color:yellow;}');
     });
 });
