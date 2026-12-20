@@ -167,3 +167,20 @@ const testGlob = () => {
         }
     });
 };
+
+const testComponentSelectors = () => {
+    const Icon = styled('span')`
+        color: gray;
+    `;
+    const Button = styled('button')`
+        &:hover ${Icon} {
+            color: black;
+        }
+    `;
+    const hover: string = css`
+        ${Button} {
+            color: red;
+        }
+    `;
+    const selector: string = Icon.selector;
+};

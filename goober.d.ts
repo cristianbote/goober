@@ -54,18 +54,18 @@ export function setup<T>(
     theme?: Function,
     forwardProps?: ForwardPropsFunction
 ): void;
-export function extractCss(target?: Element): string;
+export function extractCss(target?: Element | ShadowRoot): string;
 export function glob(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | StyledVNode<any>>
 ): void;
 export function css(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | StyledVNode<any>>
 ): string;
 export function keyframes(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | StyledVNode<any>>
 ): string;
 
 export type StyledVNode<T> = ((props: T, ...args: any[]) => any) & {
