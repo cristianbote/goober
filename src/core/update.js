@@ -1,5 +1,8 @@
 import { getSheet } from './get-sheet';
 
+// The CSS each sheet received, so renders don't search a growing sheet for CSS it already has
+let written = new WeakMap();
+
 /**
  * Returns the CSS written so far and clears it
  */
@@ -7,6 +10,7 @@ export let extractCss = (target) => {
     let sheet = getSheet(target);
     let out = sheet.data;
     sheet.data = '';
+    written.delete(sheet);
     return out;
 };
 
@@ -15,9 +19,16 @@ export let extractCss = (target) => {
  * @param {Boolean} prepend Write it first, so rules written later win
  */
 export let update = (css, sheet, prepend, cssToReplace) => {
+    let seen = written.get(sheet);
+    if (!seen) written.set(sheet, (seen = new Set()));
+
     if (cssToReplace && sheet.data.includes(cssToReplace)) {
         sheet.data = sheet.data.replace(cssToReplace, () => css);
-    } else if (!sheet.data.includes(css)) {
-        sheet.data = prepend ? css + sheet.data : sheet.data + css;
+        // CSS that overlapped the replaced text may be gone too
+        seen.clear();
+    } else if (!seen.has(css)) {
+        seen.add(css);
+        // The sheet can hold CSS from the server already
+        if (!sheet.data.includes(css)) sheet.data = prepend ? css + sheet.data : sheet.data + css;
     }
 };

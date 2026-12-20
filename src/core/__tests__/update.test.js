@@ -80,3 +80,52 @@ describe('update: replacing CSS', () => {
         expect(t.data).toEqual('a{content:"$$ $&";}');
     });
 });
+
+describe('update: CSS a sheet already has', () => {
+    it('is not written twice', () => {
+        const t = { data: '' };
+
+        update('a{}', t);
+        update('a{}', t);
+
+        expect(t.data).toEqual('a{}');
+    });
+
+    it('is not written again when it came from the server', () => {
+        const t = { data: 'a{}' };
+
+        update('a{}', t);
+
+        expect(t.data).toEqual('a{}');
+    });
+
+    it('is written again after extractCss', () => {
+        const target = document.createElement('div');
+        update('a{}', getSheet(target));
+        extractCss(target);
+
+        update('a{}', getSheet(target));
+
+        expect(extractCss(target)).toEqual('a{}');
+    });
+
+    it('is tracked for each sheet', () => {
+        const first = { data: '' };
+        const second = { data: '' };
+
+        update('a{}', first);
+        update('a{}', second);
+
+        expect(second.data).toEqual('a{}');
+    });
+
+    it('is written again after it was replaced', () => {
+        const t = { data: '' };
+
+        update('a{}', t);
+        update('b{}', t, undefined, 'a{}');
+        update('a{}', t, undefined, 'b{}');
+
+        expect(t.data).toEqual('a{}');
+    });
+});
