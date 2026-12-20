@@ -28,6 +28,7 @@ export const lib = (name, file) =>
                 external: ['goober'],
                 output: [
                     { format: 'cjs', entryFileNames: file + '.cjs' },
+                    // The same build twice: "module" names .esm.js, "exports" and the README badge .modern.js
                     { format: 'es', entryFileNames: file + '.esm.js' },
                     { format: 'es', entryFileNames: file + '.modern.js' },
                     {
