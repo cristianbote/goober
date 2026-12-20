@@ -50,6 +50,20 @@ describe('render', () => {
         render(null, target);
     };
 
+    it('1000 elements and a global styles component, 5000 other rules', () => {
+        const Global = styled.call({ g: 1 }, 'div')`
+            body {
+                margin: 0;
+            }
+        `;
+        fill(5000);
+        const time = median(() => {
+            Global({});
+            renderBoxes((i) => `rgb(${i % 50}, 0, 0)`);
+        });
+        console.log(`1000 elements and a global styles component: ${time.toFixed(2)} ms`);
+    });
+
     for (const rules of [0, 1000, 5000]) {
         it(`1000 elements, ${rules} other rules`, () => {
             fill(rules);

@@ -49,7 +49,7 @@ export let hash = (compiled, sheet, ctx) => {
 
     // A global styled component replaces the CSS of its previous render: CSS already in the
     // sheet is not written again, so a theme it switches back to would stay overridden
-    update(parsed, sheet, ctx.o, ctx.g && ctx.r);
+    update(parsed, sheet, ctx.o, ctx.g && ctx.r != parsed && ctx.r);
     if (ctx.g && ctx.r != null) ctx.r = parsed;
 
     return className;
