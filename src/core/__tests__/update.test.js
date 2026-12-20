@@ -70,3 +70,13 @@ describe('update', () => {
         expect(t.data).toEqual('body{background:black;}');
     });
 });
+
+describe('update: replacing CSS', () => {
+    it('writes `$` patterns literally', () => {
+        const t = { data: 'a{content:"x";}' };
+
+        update('a{content:"$$ $&";}', t, undefined, 'a{content:"x";}');
+
+        expect(t.data).toEqual('a{content:"$$ $&";}');
+    });
+});
