@@ -20,6 +20,8 @@ let setup = (pragma, prefix, theme, forwardProps) => {
 let styled = function (tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
     let _ctx = Object.create(this && !this.Object ? this : null);
+    // This component's last global CSS, which its next render replaces
+    _ctx.r = '';
 
     return (..._args) => {
         // A function declaration renders faster here than a `let` arrow (#631)

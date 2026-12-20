@@ -24,15 +24,13 @@ let stringify = (data) => {
 };
 
 /**
- * Generates the needed className
+ * Generates the className and writes its CSS to the sheet
  * @param {String|Object} compiled
  * @param {Object} sheet StyleSheet target
- * @param {Object} global Global flag
- * @param {Boolean} append Append or not
- * @param {Boolean} keyframes Keyframes mode. The input is the keyframes body that needs to be wrapped.
+ * @param {Object} ctx `g` global, `k` keyframes body to wrap, `o` prepend, `r` previous global CSS of a styled component
  * @returns {String}
  */
-export let hash = (compiled, sheet, global, append, keyframes) => {
+export let hash = (compiled, sheet, ctx) => {
     // Get a string representation of the object or the value that is called 'compiled'
     let stringifiedCompiled = stringify(compiled);
 
@@ -47,7 +45,7 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
         cache[className] ||
         (cache[className] = parse(
             // For keyframes
-            keyframes
+            ctx.k
                 ? {
                       ['@keyframes ' + className]:
                           // Build the _ast_-ish structure if needed
@@ -56,15 +54,13 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
                 : stringifiedCompiled != compiled
                   ? compiled
                   : astish(compiled),
-            global ? '' : '.' + className
+            ctx.g ? '' : '.' + className
         ));
 
-    // If the global flag is set, save the current stringified and compiled CSS to `cache.g`
-    // to allow replacing styles in <style /> instead of appending them.
-    // This is required for using `createGlobalStyles` with themes
-    // add or update
-    update(parsed, sheet, append, global && cache.g);
-    global && (cache.g = parsed);
+    // A global styled component replaces the CSS of its previous render: CSS already in the
+    // sheet is not written again, so a theme it switches back to would stay overridden
+    update(parsed, sheet, ctx.o, ctx.g && ctx.r);
+    if (ctx.g && ctx.r != null) ctx.r = parsed;
 
     // return hash
     return className;

@@ -20,9 +20,7 @@ let css = function (val, ...defs) {
                   Object.assign({}, ..._val.map((i) => (i && i.call ? i(ctx.p) : i)))
             : _val,
         getSheet(ctx.target),
-        ctx.g,
-        ctx.o,
-        ctx.k
+        ctx
     );
 };
 

@@ -526,6 +526,8 @@ export default function App() {
 }
 ```
 
+When a global styles component re-renders with different CSS, for example after a theme change, its new CSS replaces its previous CSS. Other global styles stay.
+
 #### How about using `glob` function directly?
 
 Before the global addon, `goober/global`, there was a method named `glob` that was part of the main package that would do the same thing, more or less. Having only that method to define global styles usually led to missing global styles from the extracted css, since the pattern did not enforce the evaluation of the styles at render time. The `glob` method is still exported from `goober/global`, in case you have a hard dependency on it. It still has the same API:
@@ -544,6 +546,8 @@ glob`
   }
 `;
 ```
+
+Every `glob` call adds its CSS, and none replaces another. Use `createGlobalStyles` for global styles that change, such as theme colors.
 
 ### `keyframes`
 

@@ -31,14 +31,14 @@ describe('css', () => {
 
         expect(compile).toBeCalledWith(['base', ''], [1], undefined);
         expect(getSheet).toBeCalled();
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, undefined);
+        expect(hash).toBeCalledWith('compile()', 'getSheet()', expect.anything());
         expect(out).toEqual('hash()');
     });
 
     it('args: object', () => {
         const out = css({ foo: 1 });
 
-        expect(hash).toBeCalledWith({ foo: 1 }, 'getSheet()', undefined, undefined, undefined);
+        expect(hash).toBeCalledWith({ foo: 1 }, 'getSheet()', expect.anything());
         expect(compile).not.toBeCalled();
         expect(getSheet).toBeCalled();
         expect(out).toEqual('hash()');
@@ -55,9 +55,7 @@ describe('css', () => {
         expect(hash).toBeCalledWith(
             { foo: 1, baz: 2, opacity: 0, color: 'red', backgroundColor: 'gold' },
             'getSheet()',
-            undefined,
-            undefined,
-            undefined
+            expect.anything()
         );
         expect(compile).not.toBeCalled();
         expect(getSheet).toBeCalled();
@@ -68,7 +66,7 @@ describe('css', () => {
         const incoming = { foo: 'foo' };
         const out = css.call({ p: incoming }, (props) => ({ foo: props.foo }));
 
-        expect(hash).toBeCalledWith(incoming, 'getSheet()', undefined, undefined, undefined);
+        expect(hash).toBeCalledWith(incoming, 'getSheet()', { p: incoming });
         expect(compile).not.toBeCalled();
         expect(getSheet).toBeCalled();
         expect(out).toEqual('hash()');
@@ -78,13 +76,10 @@ describe('css', () => {
         const target = '';
         const p = {};
         const g = true;
-        const out = css.bind({
-            target,
-            p,
-            g
-        })`foo: 1`;
+        const ctx = { target, p, g };
+        const out = css.bind(ctx)`foo: 1`;
 
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', true, undefined, undefined);
+        expect(hash).toBeCalledWith('compile()', 'getSheet()', ctx);
         expect(compile).toBeCalledWith(['foo: 1'], [], p);
         expect(getSheet).toBeCalledWith(target);
         expect(out).toEqual('hash()');
@@ -98,7 +93,7 @@ describe('glob', () => {
 
     it('args: g', () => {
         glob`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', 1, undefined, undefined);
+        expect(hash).toBeCalledWith('compile()', 'getSheet()', { g: 1 });
     });
 });
 
@@ -109,6 +104,6 @@ describe('keyframes', () => {
 
     it('args: k', () => {
         keyframes`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, 1);
+        expect(hash).toBeCalledWith('compile()', 'getSheet()', { k: 1 });
     });
 });
