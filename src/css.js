@@ -3,10 +3,11 @@ import { compile } from './core/compile';
 import { getSheet } from './core/get-sheet';
 
 /**
- * css entry
- * @param {String|Object|Function} val
+ * Returns the class name for the given styles and writes their CSS.
+ * `this` can carry `p` props for interpolations, a `target`, and the flags `hash` reads.
+ * @param {String|Object|Array|Function} val
  */
-let css = function (val, ...defs) {
+export let css = function (val, ...defs) {
     // Sloppy-mode calls get the global object as `this`, ignore it
     let ctx = this && !this.Object ? this : {};
     let _val = val.call ? val(ctx.p) : val;
@@ -14,9 +15,8 @@ let css = function (val, ...defs) {
     return hash(
         _val.unshift
             ? _val.raw
-                ? // Tagged templates
-                  compile(_val, defs, ctx.p)
-                : // Regular arrays
+                ? compile(_val, defs, ctx.p)
+                : // An array of style objects and functions
                   Object.assign({}, ..._val.map((i) => (i && i.call ? i(ctx.p) : i)))
             : _val,
         getSheet(ctx.target),
@@ -24,16 +24,6 @@ let css = function (val, ...defs) {
     );
 };
 
-/**
- * CSS Global function to declare global styles
- * @type {Function}
- */
-let glob = css.bind({ g: 1 });
+export let glob = css.bind({ g: 1 });
 
-/**
- * `keyframes` function for defining animations
- * @type {Function}
- */
-let keyframes = css.bind({ k: 1 });
-
-export { css, glob, keyframes };
+export let keyframes = css.bind({ k: 1 });

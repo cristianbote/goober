@@ -3,15 +3,14 @@ let ssr = {
 };
 
 /**
- * Returns the text node or server-side collector that receives generated CSS.
- * @param {Object} [target]
+ * Returns the text node that receives generated CSS, or on the server the collector.
+ * @param {Element|ShadowRoot|{data: string}} [target]
  * @returns {Text|{data: string}}
  */
 export let getSheet = (target) => {
     if (typeof window == 'object' && typeof document == 'object') {
-        // A target can be a regular element or a shadow root.
-        let element = target && target.querySelector('#_goober');
-        if (!target) element = window._goober;
+        // Browsers expose elements with an id as properties of `window`
+        let element = target ? target.querySelector('#_goober') : window._goober;
 
         if (!element) {
             element = document.createElement('style');

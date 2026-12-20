@@ -1,8 +1,7 @@
 /**
- * Parses the object into css, scoped, blocks
+ * Turns a style object into CSS, scoping its rules to `selector`
  * @param {Object} obj
  * @param {String} selector
- * @param {String} wrapper
  */
 export let parse = (obj, selector) => {
     let outer = '';
@@ -13,20 +12,17 @@ export let parse = (obj, selector) => {
         let val = obj[key];
 
         if (key[0] == '@') {
-            // If these are the `@` rule
             if (key[1] == 'i') {
-                // Handling the `@import`
+                // `@import` must come before any rule
                 outer = key + ' ' + val + ';';
             } else if (key[1] == 'f') {
-                // Handling the `@font-face` where the
-                // block doesn't need the brackets wrapped
+                // `@font-face` wraps its declarations the way a selector would
                 blocks += parse(val, key);
             } else {
-                // Regular at rule block
+                // Keyframe selectors are not scoped
                 blocks += key + '{' + parse(val, key[1] == 'k' ? '' : selector) + '}';
             }
         } else if (typeof val == 'object') {
-            // Call the parse for this block
             blocks += parse(
                 val,
                 selector
@@ -39,17 +35,11 @@ export let parse = (obj, selector) => {
                     : key
             );
         } else if (val != undefined) {
-            // Convert all but CSS variables
+            // camelCase to kebab-case, except custom properties
             key = key[1] == '-' ? key : key.replace(/[A-Z]/g, '-$&').toLowerCase();
-            // Push the line for this property
-            current += parse.p
-                ? // We have a prefixer and we need to run this through that
-                  parse.p(key, val)
-                : // Nope no prefixer just append it
-                  key + ':' + val + ';';
+            current += parse.p ? parse.p(key, val) : key + ':' + val + ';';
         }
     }
 
-    // If we have properties apply standard rule composition
     return outer + (selector && current ? selector + '{' + current + '}' : current) + blocks;
 };

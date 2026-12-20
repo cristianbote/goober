@@ -1,7 +1,7 @@
 import { getSheet } from './get-sheet';
+
 /**
- * Extracts and wipes the cache
- * @returns {String}
+ * Returns the CSS written so far and clears it
  */
 export let extractCss = (target) => {
     let sheet = getSheet(target);
@@ -11,13 +11,13 @@ export let extractCss = (target) => {
 };
 
 /**
- * Updates the target and keeps a local cache
- * @param {String} css
- * @param {Object} sheet
- * @param {Boolean} append
- * @param {?String} cssToReplace
+ * Writes `css` unless the sheet has it, or replaces `cssToReplace` with it.
+ * @param {Boolean} prepend Write it first, so rules written later win
  */
-export let update = (css, sheet, append, cssToReplace) =>
-    cssToReplace && sheet.data.includes(cssToReplace)
-        ? (sheet.data = sheet.data.replace(cssToReplace, () => css))
-        : sheet.data.includes(css) || (sheet.data = append ? css + sheet.data : sheet.data + css);
+export let update = (css, sheet, prepend, cssToReplace) => {
+    if (cssToReplace && sheet.data.includes(cssToReplace)) {
+        sheet.data = sheet.data.replace(cssToReplace, () => css);
+    } else if (!sheet.data.includes(css)) {
+        sheet.data = prepend ? css + sheet.data : sheet.data + css;
+    }
+};

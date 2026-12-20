@@ -3,23 +3,32 @@ import { parse } from './core/parse';
 import { toHash } from './core/to-hash';
 
 let h, useTheme, fwdProp;
-
-// Counts identical definitions within one synchronous run, such as a module graph evaluating
-let definitions;
 let setup = (pragma, prefix, theme, forwardProps) => {
-    // This one needs to stay in here, so we won't have cyclic dependencies
+    // Stored on parse, so parse needs no import of this module
     parse.p = prefix;
 
-    // These are scope to this context
     h = pragma;
     useTheme = theme;
     fwdProp = forwardProps;
 };
 
+// Counts identical definitions within one synchronous run, such as a module graph evaluating.
+// The count restarts with each run, so modules evaluated again, or components defined during
+// render, keep their ids.
+let definitions;
+let componentId = (seed) => {
+    if (!definitions) {
+        definitions = {};
+        Promise.resolve().then(() => (definitions = 0));
+    }
+    definitions[seed] = (definitions[seed] || 0) + 1;
+    return toHash(seed + definitions[seed]);
+};
+
 /**
- * styled function
- * @param {string} tag
- * @param {function} forwardRef
+ * Returns a function that creates styled components for `tag`
+ * @param {String|Function} tag
+ * @param {Function} [forwardRef]
  */
 let styled = function (tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
@@ -28,32 +37,24 @@ let styled = function (tag, forwardRef) {
     _ctx.r = '';
 
     return (..._args) => {
-        // The id must match between server and client, so it comes from the definition itself.
-        // Identical definitions are numbered in order. The count restarts with each run, so
-        // modules evaluated again, or components defined during render, keep their ids.
-        let seed =
+        // The id must match between server and client, so it comes from the definition.
+        // A component tag is left out: its source can differ between builds.
+        let id = componentId(
             (tag[0] ? tag : '') +
-            JSON.stringify(_args, (key, value) => (typeof value == 'bigint' ? '' + value : value));
-        if (!definitions) {
-            definitions = {};
-            Promise.resolve().then(() => (definitions = 0));
-        }
-        definitions[seed] = (definitions[seed] || 0) + 1;
-        let id = toHash(seed + definitions[seed]);
+                JSON.stringify(_args, (key, value) =>
+                    typeof value == 'bigint' ? '' + value : value
+                )
+        );
 
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
-            // Grab a shallow copy of the props
             let _props = Object.assign({}, props);
-
-            // Keep a local reference to the previous className
             let _previousClassName = _props.className || Styled.className;
 
-            // _ctx.p: is the props sent to the context
             _ctx.p = Object.assign({ theme: useTheme && useTheme() }, _props);
 
-            // Set a flag if the current components had a previous className
-            // similar to goober. This is the append/prepend flag
+            // A goober class passed in belongs to styles that must win, such as those of a
+            // component extending this one, so this component's CSS goes first
             _ctx.o = /go\d/.test(_previousClassName);
 
             _props.className =
@@ -62,16 +63,14 @@ let styled = function (tag, forwardRef) {
                 id +
                 (_previousClassName ? ' ' + _previousClassName : '');
 
-            // If the forwardRef fun is defined we have the ref
             if (forwardRef) {
                 _props.ref = ref;
             }
 
-            // Assign the _as with the provided `tag` value
+            // `as` replaces an element tag, not a component
             let _as = (tag[0] && _props.as) || tag;
             tag[0] && delete _props.as;
 
-            // Handle the forward props filter if defined and _as is a string
             _as[0] && fwdProp && fwdProp(_props);
 
             return h(_as, _props);
