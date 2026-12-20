@@ -56,6 +56,14 @@ describe('css', () => {
         expect(extractCss().split('{color:teal;}')).toHaveLength(2);
     });
 
+    it('keeps a global apart from a scoped style that starts with its mode letter', () => {
+        // Without a mode on both keys, `g` + ` path…` and `g path…` are the same key
+        css({ 'g path': { fill: 'red' } });
+        glob({ ' path': { fill: 'red' } });
+
+        expect(extractCss()).toMatch(/\}\s*path\{fill:red;\}/);
+    });
+
     it('writes a scoped rule after a global one with the same CSS', () => {
         // A color no other test uses, so the scoped rule isn't cached already
         glob({ color: 'plum' });

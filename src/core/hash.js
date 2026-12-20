@@ -24,7 +24,7 @@ export let hash = (compiled, sheet, ctx) => {
     let stringifiedCompiled = stringify(compiled);
 
     // The same CSS parses differently as a global, as keyframes and as a scoped rule
-    let key = (ctx.g ? 'g' : ctx.k ? 'k' : '') + stringifiedCompiled;
+    let key = (ctx.g ? 'g' : ctx.k ? 'k' : 's') + stringifiedCompiled;
     let [className, css] = cache[key] || [];
     if (!className) {
         let ast = typeof compiled == 'object' ? compiled : astish(compiled);
@@ -41,8 +41,8 @@ export let hash = (compiled, sheet, ctx) => {
         cache[key] = [className, css];
     }
 
-    // A global styled component replaces the CSS of its previous render: CSS already in the
-    // sheet is not written again, so a theme it switches back to would stay overridden
+    // A global styled component replaces its previous render's CSS. Appending isn't enough:
+    // CSS already in the sheet isn't written again, so an earlier theme would stay overridden.
     update(css, sheet, ctx.o, ctx.g && ctx.r != css && ctx.r);
     if (ctx.g && ctx.r != null) ctx.r = css;
 
