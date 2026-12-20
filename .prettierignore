@@ -1,3 +1,6 @@
 dist
 node_modules
 *.json
+docs
+website
+.claude

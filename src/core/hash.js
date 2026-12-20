@@ -54,8 +54,8 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
                           stringifiedCompiled != compiled ? compiled : astish(compiled)
                   }
                 : stringifiedCompiled != compiled
-                ? compiled
-                : astish(compiled),
+                  ? compiled
+                  : astish(compiled),
             global ? '' : '.' + className
         ));
 

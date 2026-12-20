@@ -76,7 +76,7 @@
     "build:dist": "vite build",
     "dev": "vite build --watch",
     "deploy": "npm run build && npm publish",
-    "format": "prettier \"**/*.{js,ts,tsx,md}\" --write"
+    "format": "prettier \"**/*.{js,jsx,ts,tsx,md}\" --write"
   },
   "keywords": [
     "css-in-js",
@@ -105,7 +105,7 @@
     "csstype": "^3.2.4",
     "playwright": "^1.66.1",
     "preact": "^11.3.0",
-    "prettier": "2.0.5",
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "3.0.2",
