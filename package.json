@@ -75,7 +75,6 @@
     "build:core": "npm run build:dist && npm run size-check",
     "build:dist": "vite build",
     "dev": "vite build --watch",
-    "sandbox": "wmr --public sandbox/wmr",
     "deploy": "npm run build && npm publish",
     "format": "prettier \"**/*.{js,ts,tsx,md}\" --write"
   },
@@ -116,8 +115,7 @@
     "styled-components": "^6.7.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
-    "vitest": "^5.1.2",
-    "wmr": "^3.7.2"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "csstype": "^3.0.10"

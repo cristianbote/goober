@@ -1,6 +1,5 @@
 node_modules
 dist
-sandbox
 .cache
 benchmarks/results
 .pr-media
