@@ -1,7 +1,7 @@
 import { compile } from '../compile';
 
 const template = (str, ...defs) => {
-    return (props) => compile(str, defs, props);
+    return (props) => str.reduce(compile.bind(null, props, defs), '');
 };
 
 describe('compile', () => {

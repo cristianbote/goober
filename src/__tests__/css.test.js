@@ -29,7 +29,11 @@ describe('css', () => {
     it('args: tagged', () => {
         const out = css`base${1}`;
 
-        expect(compile).toBeCalledWith(['base', ''], [1], undefined);
+        expect(compile).toHaveBeenNthCalledWith(1, undefined, [1], '', 'base', 0, ['base', '']);
+        expect(compile).toHaveBeenNthCalledWith(2, undefined, [1], 'compile()', '', 1, [
+            'base',
+            ''
+        ]);
         expect(getSheet).toBeCalled();
         expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, undefined);
         expect(out).toEqual('hash()');
@@ -85,7 +89,7 @@ describe('css', () => {
         })`foo: 1`;
 
         expect(hash).toBeCalledWith('compile()', 'getSheet()', true, undefined, undefined);
-        expect(compile).toBeCalledWith(['foo: 1'], [], p);
+        expect(compile).toBeCalledWith(p, [], '', 'foo: 1', 0, ['foo: 1']);
         expect(getSheet).toBeCalledWith(target);
         expect(out).toEqual('hash()');
     });

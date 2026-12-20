@@ -21,7 +21,10 @@ let styled = function (tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
     let _ctx = Object.create(this && !this.Object ? this : null);
 
-    return (..._args) => {
+    return function () {
+        // Bind the template once. Styled still updates _ctx for each render.
+        let getClass = css.bind(_ctx, ...arguments);
+
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
             // Grab a shallow copy of the props
@@ -39,7 +42,7 @@ let styled = function (tag, forwardRef) {
 
             _props.className =
                 // Define the new className
-                css.apply(_ctx, _args) + (_previousClassName ? ' ' + _previousClassName : '');
+                getClass() + (_previousClassName ? ' ' + _previousClassName : '');
 
             // If the forwardRef fun is defined we have the ref
             if (forwardRef) {
