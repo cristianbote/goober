@@ -19,7 +19,7 @@ export interface StyledFunction {
 
     // used to extend other styled components. Inherits props from the extended component
     <PP extends Object = {}, P extends Object = {}>(
-        tag: StyledVNode<PP>,
+        tag: (props: PP, ...args: any[]) => any,
         forwardRef?: ForwardRefFunction
     ): Tagged<PP & P & Theme<DefaultTheme>>;
 
