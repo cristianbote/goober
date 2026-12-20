@@ -97,9 +97,7 @@
   "license": "MIT",
   "devDependencies": {
     "@ampproject/filesize": "^4.0.0",
-    "@babel/core": "^7.2.2",
-    "@babel/plugin-transform-react-jsx": "^7.7.0",
-    "@babel/preset-env": "^7.3.1",
+    "@babel/core": "^7.29.21",
     "@emotion/core": "^11.0.0",
     "@emotion/react": "^11.1.4",
     "@emotion/styled": "^11.0.0",
