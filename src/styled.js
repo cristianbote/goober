@@ -49,7 +49,7 @@ let styled = function (tag, forwardRef) {
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
             let _props = Object.assign({}, props);
-            let _previousClassName = _props.className || Styled.className;
+            let _previousClassName = _props.className || Component.className;
 
             _ctx.p = Object.assign({ theme: useTheme && useTheme() }, _props);
 

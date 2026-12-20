@@ -134,6 +134,13 @@ describe('styled', () => {
         expect(out).toEqual(vnode('tag', { className: 'go go foobar' }));
     });
 
+    it('uses babel compiled classNames with forwardRef', () => {
+        const forwardRef = (render) => (props) => render(props, null);
+        const Comp = styled('tag', forwardRef)``;
+        Comp.className = 'foobar';
+        expect(Comp({}).props.className).toEqual('go go foobar');
+    });
+
     it('omits css prop with falsy should forward prop function', () => {
         const shouldForwardProp = (props) => {
             for (let prop in props) {
