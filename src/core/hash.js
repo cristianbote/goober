@@ -3,7 +3,19 @@ import { update } from './update';
 import { astish } from './astish';
 import { parse } from './parse';
 
+// Every distinct style adds two entries, so the cache starts over when full, instead of growing
+// for as long as a server runs
+let MAX_CACHE_ENTRIES = 10000;
 let cache = {};
+let cacheEntries = 0;
+
+let remember = (key, value) => {
+    if (++cacheEntries > MAX_CACHE_ENTRIES) {
+        cache = {};
+        cacheEntries = 1;
+    }
+    return (cache[key] = value);
+};
 
 let stringify = (data) => {
     if (typeof data != 'object') return data;
@@ -22,16 +34,16 @@ export let hash = (compiled, sheet, ctx) => {
 
     // Read before writing: storing on every call slows renders down (#631)
     let className =
-        cache[stringifiedCompiled] || (cache[stringifiedCompiled] = toHash(stringifiedCompiled));
+        cache[stringifiedCompiled] || remember(stringifiedCompiled, toHash(stringifiedCompiled));
 
     // The same CSS parses differently as a global, as keyframes and as a scoped rule
     let key = (ctx.g ? 'g' : ctx.k ? 'k' : '') + className;
     let parsed = cache[key];
     if (!parsed) {
         let ast = typeof compiled == 'object' ? compiled : astish(compiled);
-        parsed = cache[key] = parse(
-            ctx.k ? { ['@keyframes ' + className]: ast } : ast,
-            ctx.g ? '' : '.' + className
+        parsed = remember(
+            key,
+            parse(ctx.k ? { ['@keyframes ' + className]: ast } : ast, ctx.g ? '' : '.' + className)
         );
     }
 
