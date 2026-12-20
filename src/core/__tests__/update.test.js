@@ -21,7 +21,7 @@ describe('update', () => {
 
     it('extracts and clears the CSS', () => {
         update('filled', getSheet());
-        expect(extractCss()).toEqual(' filled');
+        expect(extractCss()).toEqual('filled');
         expect(extractCss()).toEqual('');
     });
 
@@ -29,7 +29,7 @@ describe('update', () => {
         const target = document.createElement('div');
         update('filled', getSheet());
         update('filledbody', getSheet(target));
-        expect(extractCss(target)).toEqual(' filledbody');
+        expect(extractCss(target)).toEqual('filledbody');
         expect(extractCss(target)).toEqual('');
     });
 

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`createGlobalStyles > regular 1`] = `" html, body{background:dodgerblue;}"`;
+exports[`createGlobalStyles > regular 1`] = `"html, body{background:dodgerblue;}"`;
 
 exports[`createGlobalStyles > regular 2`] = `"<div></div>"`;
 

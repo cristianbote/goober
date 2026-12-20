@@ -17,7 +17,7 @@ export let getSheet = (target) => {
             element.id = '_goober';
         }
 
-        if (!element.firstChild) element.textContent = ' ';
+        if (!element.firstChild) element.appendChild(document.createTextNode(''));
         element.nonce = window.__nonce__;
         if (!element.parentNode) (target || document.head).appendChild(element);
         return element.firstChild;

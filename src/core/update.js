@@ -23,7 +23,8 @@ export let update = (css, sheet, prepend, cssToReplace) => {
     if (!seen) written.set(sheet, (seen = new Set()));
     if (seen.has(css) && !cssToReplace) return;
 
-    // Searches start after a `}`, so `a{}` doesn't match the end of `.card a{}`
+    // Searches start after a `}`, so `a{}` doesn't match the end of `.card a{}`. Server CSS
+    // can start with whitespace.
     let rules = '}' + sheet.data.trimStart();
     if (cssToReplace && rules.includes('}' + cssToReplace)) {
         sheet.data = rules.replace('}' + cssToReplace, () => '}' + css).slice(1);

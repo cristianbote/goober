@@ -75,14 +75,14 @@ describe('glob', () => {
             }
         `;
 
-        expect(extractCss().trim()).toEqual('body{margin:0;}');
+        expect(extractCss()).toEqual('body{margin:0;}');
     });
 
     it('keeps earlier globals', () => {
         glob({ html: { color: 'red' } });
         glob({ html: { color: 'blue' } });
 
-        expect(extractCss().trim()).toEqual('html{color:red;}html{color:blue;}');
+        expect(extractCss()).toEqual('html{color:red;}html{color:blue;}');
     });
 });
 
@@ -99,9 +99,7 @@ describe('keyframes', () => {
             }
         `;
 
-        expect(extractCss().trim()).toEqual(
-            '@keyframes ' + name + '{from{opacity:0;}to{opacity:1;}}'
-        );
+        expect(extractCss()).toEqual('@keyframes ' + name + '{from{opacity:0;}to{opacity:1;}}');
     });
 
     it('writes keyframes after a scoped rule with the same CSS', () => {

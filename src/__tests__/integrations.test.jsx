@@ -108,7 +108,6 @@ describe('integrations', () => {
 
         expect(extractCss()).toBe(
             [
-                ' ', // Empty white space that holds the textNode that the styles are appended
                 '@keyframes go384228713{0%{opacity:0;}99%{opacity:1;color:dodgerblue;}}',
                 '.go1127809067{opacity:0;background:cyan;}',
                 '.go3865451590{color:red;}',
