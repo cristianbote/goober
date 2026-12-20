@@ -19,7 +19,11 @@ describe('compile', () => {
     });
 
     it('vanilla classname', () => {
-        expect(template`prop: 1; ${() => 'go0ber'}`({})).toEqual('prop: 1; .go0ber');
+        expect(template`prop: 1; ${() => 'go123'}`({})).toEqual('prop: 1; .go123');
+    });
+
+    it('keeps values that only start like a class name', () => {
+        expect(template`color: ${() => 'gold'};`({})).toEqual('color: gold;');
     });
 
     it('value interpolations', () => {

@@ -13,7 +13,7 @@ export let compile = (str, defs, data) =>
         } else if (tail && tail.call) {
             let res = tail(data);
             // A rendered element, or a class name from css()
-            let className = (res && res.props && res.props.className) || (/^go/.test(res) && res);
+            let className = (res && res.props && res.props.className) || (/^go\d+$/.test(res) && res);
 
             if (className) {
                 tail = '.' + className;
