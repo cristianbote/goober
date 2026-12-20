@@ -1,8 +1,24 @@
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { defineConfig } from 'vite';
+
+// Fails the build when a file listed in package.json "filesize" gzips over its budget.
+const sizeBudget = {
+    name: 'size-budget',
+    generateBundle(_, bundle) {
+        const budgets = JSON.parse(readFileSync('package.json', 'utf8')).filesize || {};
+        for (const { fileName, code } of Object.values(bundle)) {
+            const max = parseInt(budgets['./dist/' + fileName]?.gzip);
+            const size = gzipSync(code, { level: 9 }).length;
+            if (size > max) this.error(`${fileName} is ${size} B gzipped, over ${max} B`);
+        }
+    }
+};
 
 /** Builds a package's src/index.js to dist/<file>.{cjs,esm.js,modern.js,umd.js}. */
 export const lib = (name, file) =>
     defineConfig({
+        plugins: [sizeBudget],
         build: {
             outDir: 'dist',
             // ES2017 keeps the minifier from writing ?? and ?., which webpack 4 can't parse
