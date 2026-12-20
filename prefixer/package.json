@@ -15,11 +15,10 @@
   },
   "license": "MIT",
   "scripts": {
-    "build": "rm -rf ./dist && microbundle --entry src/index.js --name gooberPrefixer --no-sourcemap --generateTypes false",
+    "build": "vite build",
     "test": "jest"
   },
   "devDependencies": {
-    "microbundle": "^0.14.2",
     "@babel/plugin-transform-react-jsx": "^7.7.0",
     "@babel/preset-env": "^7.3.1",
     "babel-jest": "^24.1.0",

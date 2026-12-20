@@ -12,7 +12,7 @@
   "types": "./should-forward-prop.d.ts",
   "type": "module",
   "scripts": {
-    "build": "rm -rf dist && microbundle --entry src/index.js --name gooberForwardProp --no-sourcemap --generateTypes false",
+    "build": "vite build",
     "test": "jest --setupFiles ./jest.setup.js"
   },
   "repository": {
@@ -31,7 +31,6 @@
     "goober": "^2.0.18"
   },
   "devDependencies": {
-    "microbundle": "^0.14.2",
     "jest": "^24.1.0",
     "preact": "^10.5.6",
     "@babel/plugin-transform-react-jsx": "^7.7.0",
