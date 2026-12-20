@@ -54,7 +54,7 @@ export function setup<T>(
     theme?: Function,
     forwardProps?: ForwardPropsFunction
 ): void;
-export function extractCss(target?: Element | ShadowRoot): string;
+export function extractCss(target?: Element | ShadowRoot | { data: string }): string;
 export function glob(
     tag: CSSAttribute | TemplateStringsArray | string,
     ...props: Array<string | number | StyledVNode<any>>

@@ -33,7 +33,7 @@ let componentId = (seed) => {
 let styled = function (tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
     let _ctx = Object.create(this && !this.Object ? this : null);
-    // This component's last global CSS, which its next render replaces
+    // A global component's last CSS, which its next render replaces (see hash)
     _ctx.r = '';
 
     return (..._args) => {

@@ -1,6 +1,6 @@
 ---
 name: goober
-description: Use goober, a roughly 1.2 KB css-in-js library with an emotion-style `styled`, `css`, `keyframes` and `extractCss` API. Use when adding or editing styles in a project that depends on goober, when the user asks for a tiny css-in-js solution, or when setting up goober with React, Preact or plain JavaScript, server rendering, theming or TypeScript.
+description: Use goober, a roughly 1.5 KB css-in-js library with an emotion-style `styled`, `css`, `keyframes` and `extractCss` API. Use when adding or editing styles in a project that depends on goober, when the user asks for a tiny css-in-js solution, or when setting up goober with React, Preact or plain JavaScript, server rendering, theming or TypeScript.
 ---
 
 # goober

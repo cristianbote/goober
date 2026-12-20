@@ -137,29 +137,29 @@ I've used the following markers to reflect the state of each feature:
 
 Here we go:
 
-| Feature name          | Goober  | Styled Components | Emotion |
-| --------------------- | ------- | ----------------- | ------- |
-| Base bundle size      | 1.25 kB | 12.6 kB           | 7.4 kB  |
-| Framework agnostic    | ✅      | 🛑                | ✅ *3   |
-| Render with target *1 | ✅      | 🛑                | 🛑      |
-| `css` api             | ✅      | ✅                | ✅      |
-| `css` prop            | ✅      | ✅                | ✅      |
-| `styled`              | ✅      | ✅                | ✅      |
-| `styled.<tag>`        | ✅ *2   | ✅                | ✅      |
-| default export        | 🛑      | ✅                | ✅      |
-| `as`                  | ✅      | ✅                | ✅      |
-| `.withComponent`      | 🛑      | ✅                | ✅      |
-| `.attrs`              | 🛑      | ✅                | 🛑      |
-| `shouldForwardProp`   | ✅      | ✅                | ✅      |
-| `keyframes`           | ✅      | ✅                | ✅      |
-| Labels                | 🛑      | 🛑                | ✅      |
-| ClassNames            | 🛑      | 🛑                | ✅      |
-| Global styles         | ✅      | ✅                | ✅      |
-| SSR                   | ✅      | ✅                | ✅      |
-| Theming               | ✅      | ✅                | ✅      |
-| Tagged Templates      | ✅      | ✅                | ✅      |
-| Object styles         | ✅      | ✅                | ✅      |
-| Dynamic styles        | ✅      | ✅                | ✅      |
+| Feature name          | Goober | Styled Components | Emotion |
+| --------------------- | ------ | ----------------- | ------- |
+| Base bundle size      | 1.5 kB | 12.6 kB           | 7.4 kB  |
+| Framework agnostic    | ✅     | 🛑                | ✅ *3   |
+| Render with target *1 | ✅     | 🛑                | 🛑      |
+| `css` api             | ✅     | ✅                | ✅      |
+| `css` prop            | ✅     | ✅                | ✅      |
+| `styled`              | ✅     | ✅                | ✅      |
+| `styled.<tag>`        | ✅ *2  | ✅                | ✅      |
+| default export        | 🛑     | ✅                | ✅      |
+| `as`                  | ✅     | ✅                | ✅      |
+| `.withComponent`      | 🛑     | ✅                | ✅      |
+| `.attrs`              | 🛑     | ✅                | 🛑      |
+| `shouldForwardProp`   | ✅     | ✅                | ✅      |
+| `keyframes`           | ✅     | ✅                | ✅      |
+| Labels                | 🛑     | 🛑                | ✅      |
+| ClassNames            | 🛑     | 🛑                | ✅      |
+| Global styles         | ✅     | ✅                | ✅      |
+| SSR                   | ✅     | ✅                | ✅      |
+| Theming               | ✅     | ✅                | ✅      |
+| Tagged Templates      | ✅     | ✅                | ✅      |
+| Object styles         | ✅     | ✅                | ✅      |
+| Dynamic styles        | ✅     | ✅                | ✅      |
 
 Footnotes
 
@@ -556,7 +556,7 @@ export default function App() {
 }
 ```
 
-When a global styles component re-renders with different CSS, for example after a theme change, its new CSS replaces its previous CSS. Other global styles stay.
+When a global styles component re-renders with different CSS, for example after a theme change, its new CSS replaces its previous CSS. Other global styles stay. Render each global styles component once: two instances with different props replace each other's CSS.
 
 #### How about using `glob` function directly?
 

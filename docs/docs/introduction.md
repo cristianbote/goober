@@ -77,7 +77,7 @@ Here we go:
 
 | Feature name           | Goober  | Styled Components | Emotion |
 | ---------------------- | ------- | ----------------- | ------- |
-| Base bundle size       | 1.25 kB | 12.6 kB           | 7.4 kB  |
+| Base bundle size       | 1.5 kB  | 12.6 kB           | 7.4 kB  |
 | Framework agnostic     | ✅      | 🛑                | 🛑      |
 | Render with target \*1 | ✅      | 🛑                | 🛑      |
 | `css` api              | ✅      | ✅                | ✅      |
