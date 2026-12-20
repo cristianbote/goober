@@ -36,7 +36,12 @@ export const lib = (name, file) =>
                         name,
                         globals: { goober: 'goober' }
                     }
-                ].map((o) => ({ ...o, minify: true, generatedCode: { symbols: false } }))
+                ].map((o) => ({
+                    ...o,
+                    minify: true,
+                    comments: false,
+                    generatedCode: { symbols: false }
+                }))
             }
         }
     });
