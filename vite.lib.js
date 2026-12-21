@@ -15,15 +15,15 @@ const sizeBudget = {
     }
 };
 
-/** Builds a package's src/index.js to dist/<file>.{cjs,esm.js,modern.js,umd.js}. */
-export const lib = (name, file) =>
+/** Builds a package's entry (src/index.js by default) to dist/<file>.{cjs,esm.js,modern.js,umd.js}. */
+export const lib = (name, file, entry = 'src/index.js') =>
     defineConfig({
         plugins: [sizeBudget],
         build: {
             outDir: 'dist',
             // ES2017 keeps the minifier from writing ?? and ?., which webpack 4 can't parse
             target: 'es2017',
-            lib: { entry: 'src/index.js', name },
+            lib: { entry, name },
             rolldownOptions: {
                 external: ['goober'],
                 output: [

@@ -6,7 +6,7 @@
   "main": "dist/goober.cjs",
   "module": "dist/goober.esm.js",
   "umd:main": "dist/goober.umd.js",
-  "source": "src/index.js",
+  "source": "src/index.ts",
   "unpkg": "dist/goober.umd.js",
   "types": "goober.d.ts",
   "type": "module",

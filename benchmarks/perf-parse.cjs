@@ -77,9 +77,9 @@ taggedBigCall();
 
 (async () => {
     // Pull internals directly from source for parse-path microbench.
-    const astishMod = await import('../src/core/astish.js');
-    const parseMod = await import('../src/core/parse.js');
-    const toHashMod = await import('../src/core/to-hash.js');
+    const astishMod = await import('../src/core/astish.ts');
+    const parseMod = await import('../src/core/parse.ts');
+    const toHashMod = await import('../src/core/to-hash.ts');
 
     const { astish } = astishMod;
     const { parse } = parseMod;

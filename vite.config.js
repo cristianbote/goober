@@ -20,8 +20,8 @@ const browser = () => ({
 });
 
 export default {
-    ...lib('goober', 'goober'),
-    resolve: { alias: { goober: fileURLToPath(new URL('src/index.js', import.meta.url)) } },
+    ...lib('goober', 'goober', 'src/index.ts'),
+    resolve: { alias: { goober: fileURLToPath(new URL('src/index.ts', import.meta.url)) } },
     oxc: { jsx: { runtime: 'classic', pragma: 'h', development: false } },
     test: {
         globals: true,
