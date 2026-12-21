@@ -2,6 +2,9 @@ let ssr = {
     data: ''
 };
 
+// The globals this reads: the style element by its id, and a page's nonce
+declare let window: Window & { _goober?: HTMLStyleElement; __nonce__?: string };
+
 /**
  * Returns the text node that receives generated CSS, or on the server the collector.
  * @param {Element|ShadowRoot|{data: string}} [target]

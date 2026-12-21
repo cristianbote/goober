@@ -6,7 +6,7 @@ let written = new WeakMap();
 /**
  * Returns the CSS written so far and clears it
  */
-export let extractCss = (target) => {
+export let extractCss = (target?: Element | ShadowRoot | { data: string }): string => {
     let sheet = getSheet(target);
     let out = sheet.data;
     sheet.data = '';

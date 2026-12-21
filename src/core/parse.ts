@@ -3,7 +3,10 @@
  * @param {Object} obj
  * @param {String} selector
  */
-export let parse = (obj, selector) => {
+export let parse: ((obj, selector) => string) & {
+    /** The prefixer from setup() */
+    p?: (key: string, val: any) => string;
+} = (obj, selector) => {
     let outer = '';
     let blocks = '';
     let current = '';

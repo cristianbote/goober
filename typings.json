@@ -1,5 +1,5 @@
 {
     "name": "goober",
-    "main": "goober.d.ts",
+    "main": "dist/index.d.ts",
     "version": false
 }

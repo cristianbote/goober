@@ -8,7 +8,7 @@
   "umd:main": "dist/goober.umd.js",
   "source": "src/index.ts",
   "unpkg": "dist/goober.umd.js",
-  "types": "goober.d.ts",
+  "types": "dist/index.d.ts",
   "type": "module",
   "files": [
     "src",
@@ -30,15 +30,14 @@
     "README.md",
     "dist",
     "package.json",
-    "typings.json",
-    "goober.d.ts"
+    "typings.json"
   ],
   "exports": {
     ".": {
       "require": "./dist/goober.cjs",
       "import": "./dist/goober.modern.js",
       "umd": "./dist/goober.umd.js",
-      "types": "./goober.d.ts"
+      "types": "./dist/index.d.ts"
     },
     "./macro": "./macro/index.js",
     "./global": {
@@ -61,12 +60,12 @@
     }
   },
   "scripts": {
-    "test": "npm run test-ts && npm run test-unit && npm run build && npm run test-perf",
+    "test": "npm run build && npm run test-ts && npm run test-unit && npm run test-perf",
     "test-perf": "NODE_ENV=production node benchmarks/perf.cjs",
     "test-perf-hash": "NODE_ENV=production node benchmarks/perf-hash.cjs",
     "test-unit": "vitest run --project node --project chromium",
     "bench:browser": "vitest run --project benchmark --silent=false",
-    "test-ts": "tsc -p ts-tests",
+    "test-ts": "tsc -p . && tsc -p ts-tests",
     "build": "npm run build:dist && npm run build:prefixer && npm run build:global && npm run build:should-forward-prop",
     "build:prefixer": "cd ./prefixer && npm run build",
     "build:global": "cd ./global && npm run build",
@@ -97,6 +96,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@types/react": "^19.3.4",
+    "@typescript/typescript6": "^6.0.2",
     "@vitest/browser-playwright": "^5.1.2",
     "benchmark": "^2.1.4",
     "csstype": "^3.2.4",
@@ -109,12 +109,13 @@
     "styled-components": "^6.7.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "csstype": "^3.0.10"
   },
-  "typings": "./goober.d.ts",
+  "typings": "./dist/index.d.ts",
   "filesize": {
     "./dist/goober.modern.js": {
       "gzip": "1510B"

@@ -1,9 +1,19 @@
+import type {
+    BabelPluginTransformGooberStyledFunction,
+    ForwardPropsFunction,
+    StyledFunction
+} from './types';
 import { css } from './css';
 import { parse } from './core/parse';
 import { toHash } from './core/to-hash';
 
 let h, useTheme, fwdProp;
-let setup = (pragma, prefix, theme, forwardProps) => {
+let setup: <T>(
+    pragma: T,
+    prefixer?: (key: string, val: any) => string,
+    theme?: Function,
+    forwardProps?: ForwardPropsFunction
+) => void = (pragma, prefix, theme, forwardProps) => {
     // Stored on parse, so parse needs no import of this module
     parse.p = prefix;
 
@@ -83,6 +93,6 @@ let styled = function (tag, forwardRef) {
 
         return Component;
     };
-};
+} as StyledFunction & BabelPluginTransformGooberStyledFunction;
 
 export { styled, setup };

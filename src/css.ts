@@ -1,13 +1,17 @@
 import { hash } from './core/hash';
 import { compile } from './core/compile';
 import { getSheet } from './core/get-sheet';
+import type { CSSAttribute, StyledVNode } from './types';
+
+type Styles = CSSAttribute | TemplateStringsArray | string;
+type Interpolation = string | number | StyledVNode<any>;
 
 /**
  * Returns the class name for the given styles and writes their CSS.
  * `this` can carry `p` props for interpolations, a `target`, and the flags `hash` reads.
  * @param {String|Object|Array|Function} val
  */
-export let css = function (val, ...defs) {
+export let css: (tag: Styles, ...props: Interpolation[]) => string = function (val: any, ...defs) {
     // Sloppy-mode calls get the global object as `this`, ignore it
     let ctx = this && !this.Object ? this : {};
     let _val = val.call ? val(ctx.p) : val;
@@ -24,6 +28,6 @@ export let css = function (val, ...defs) {
     );
 };
 
-export let glob = css.bind({ g: 1 });
+export let glob: (tag: Styles, ...props: Interpolation[]) => void = css.bind({ g: 1 });
 
-export let keyframes = css.bind({ k: 1 });
+export let keyframes: (tag: Styles, ...props: Interpolation[]) => string = css.bind({ k: 1 });

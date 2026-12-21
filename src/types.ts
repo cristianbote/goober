@@ -1,13 +1,12 @@
+/** The public types. The functions themselves are typed in index.ts. */
 import { Properties as CSSProperties } from 'csstype';
-
-export as namespace goober;
 
 export interface DefaultTheme {}
 
 export type Theme<T extends object> = keyof T extends never ? T : { theme: T };
 
 export interface StyledFunction {
-    // used when creating a styled component from a native HTML element
+    /** Used when creating a styled component from a native HTML element */
     <T extends keyof React.JSX.IntrinsicElements, P extends Object = {}>(
         tag: T,
         forwardRef?: ForwardRefFunction
@@ -17,24 +16,29 @@ export interface StyledFunction {
             Theme<DefaultTheme>
     >;
 
-    // used to extend other styled components. Inherits props from the extended component
+    /** Used to extend other styled components. Inherits props from the extended component */
     <PP extends Object = {}, P extends Object = {}>(
         tag: (props: PP, ...args: any[]) => any,
         forwardRef?: ForwardRefFunction
     ): Tagged<PP & P & Theme<DefaultTheme>>;
 
-    // used when creating a component from a string (html native) but using a non HTML standard
-    // component, such as when you want to style web components
+    /**
+
+     * Used when creating a component from a string (html native) but using a non HTML standard
+
+     * component, such as when you want to style web components
+
+     */
     <P extends Object = {}>(tag: string): Tagged<P & Partial<React.JSX.ElementChildrenAttribute>>;
 
-    // used to create a styled component from a JSX element (both functional and class-based)
+    /** Used to create a styled component from a JSX element (both functional and class-based) */
     <T extends React.JSX.Element | React.JSX.ElementClass, P extends Object = {}>(
         tag: T,
         forwardRef?: ForwardRefFunction
     ): Tagged<P>;
 }
 
-// used when creating a styled component from a native HTML element with the babel-plugin-transform-goober parser
+/** Used when creating a styled component from a native HTML element with the babel-plugin-transform-goober parser */
 export type BabelPluginTransformGooberStyledFunction = {
     [T in keyof React.JSX.IntrinsicElements]: Tagged<
         React.JSX.LibraryManagedAttributes<T, React.JSX.IntrinsicElements[T]> & Theme<DefaultTheme>
@@ -46,27 +50,6 @@ export type ForwardRefFunction = {
 };
 
 export type ForwardPropsFunction = (props: object) => void;
-
-export const styled: StyledFunction & BabelPluginTransformGooberStyledFunction;
-export function setup<T>(
-    val: T,
-    prefixer?: (key: string, val: any) => string,
-    theme?: Function,
-    forwardProps?: ForwardPropsFunction
-): void;
-export function extractCss(target?: Element | ShadowRoot | { data: string }): string;
-export function glob(
-    tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number | StyledVNode<any>>
-): void;
-export function css(
-    tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number | StyledVNode<any>>
-): string;
-export function keyframes(
-    tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number | StyledVNode<any>>
-): string;
 
 export type StyledVNode<T> = ((props: T, ...args: any[]) => any) & {
     defaultProps?: T;
