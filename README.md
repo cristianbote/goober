@@ -31,54 +31,54 @@ It's a pun on the tagline.
 
 # Talks and Podcasts
 
-* [React Round Up]([https://reactroundup.com/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177](https://dev.to/reactroundup/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177)) 👉 [https://reactroundup.com/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177](https://dev.to/reactroundup/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177)
-* ReactDay Berlin 2019 👉  https://www.youtube.com/watch?v=k4-AVy3acqk
-* [PodRocket](https://podrocket.logrocket.com/) by [LogRocket](https://logrocket.com/) 👉 https://podrocket.logrocket.com/goober
-* [ngParty](https://www.ngparty.cz/) 👉 https://www.youtube.com/watch?v=XKFvOBDPeB0
+- [React Round Up](<[https://reactroundup.com/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177](https://dev.to/reactroundup/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177)>) 👉 [https://reactroundup.com/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177](https://dev.to/reactroundup/wrangle-your-css-in-js-for-peanuts-using-goober-ft-cristian-bote-rru-177)
+- ReactDay Berlin 2019 👉 https://www.youtube.com/watch?v=k4-AVy3acqk
+- [PodRocket](https://podrocket.logrocket.com/) by [LogRocket](https://logrocket.com/) 👉 https://podrocket.logrocket.com/goober
+- [ngParty](https://www.ngparty.cz/) 👉 https://www.youtube.com/watch?v=XKFvOBDPeB0
 
 # For AI agents
 
 Coding agents can read goober's docs as plain text and install a skill:
 
-* Index: https://goober.rocks/llms.txt
-* Everything in one file: https://goober.rocks/llms-full.txt
-* Skill: `npx skills add cristianbote/goober`
+- Index: https://goober.rocks/llms.txt
+- Everything in one file: https://goober.rocks/llms-full.txt
+- Skill: `npx skills add cristianbote/goober`
 
 # Table of contents
 
--   [Usage](#usage)
--   [Examples](#examples)
--   [Tradeoffs](#comparison-and-tradeoffs)
--   [SSR](#ssr)
--   [Benchmarks](#benchmarks)
-    -   [Browser](#browser)
-    -   [SSR](#ssr-1)
--   [API](#api)
-    -   [styled](#styledtagname-string--function-forwardref-function)
-    -   [setup](#setuppragma-function-prefixer-function-theme-function-forwardprops-function)
-        -   [With prefixer](#with-prefixer)
-        -   [With theme](#with-theme)
-        -   [With forwardProps](#with-forwardProps)
-    -   [css](#csstaggedtemplate)
-    -   [targets](#targets)
-    -   [extractCss](#extractcsstarget)
-    -   [createGlobalStyles](#createglobalstyles)
-    -   [keyframes](#keyframes)
-    -   [shouldForwardProp](#shouldForwardProp)
--   [Integrations](#integrations)
-    -   [Babel Plugin](#babel-plugin)
-    -   [Babel Macro Plugin](#babel-macro-plugin)
-    -   [Next.js](#nextjs)
-    -   [Gatsby](#gatsby)
-    -   [Preact CLI Plugin](#preact-cli-plugin)
-    -   [CSS Prop](#css-prop)
--   [Features](#features)
-    -   [Sharing Style](#sharing-style)
-    -   [Autoprefixer](#autoprefixer)
-    -   [TypeScript](#typescript)
-    -   [Content Security Policy (CSP)](#content-security-policy-csp)-
--   [Browser Support](#browser-support)
--   [Contributing](#contributing)
+- [Usage](#usage)
+- [Examples](#examples)
+- [Tradeoffs](#comparison-and-tradeoffs)
+- [SSR](#ssr)
+- [Benchmarks](#benchmarks)
+    - [Browser](#browser)
+    - [SSR](#ssr-1)
+- [API](#api)
+    - [styled](#styledtagname-string--function-forwardref-function)
+    - [setup](#setuppragma-function-prefixer-function-theme-function-forwardprops-function)
+        - [With prefixer](#with-prefixer)
+        - [With theme](#with-theme)
+        - [With forwardProps](#with-forwardProps)
+    - [css](#csstaggedtemplate)
+    - [targets](#targets)
+    - [extractCss](#extractcsstarget)
+    - [createGlobalStyles](#createglobalstyles)
+    - [keyframes](#keyframes)
+    - [shouldForwardProp](#shouldForwardProp)
+- [Integrations](#integrations)
+    - [Babel Plugin](#babel-plugin)
+    - [Babel Macro Plugin](#babel-macro-plugin)
+    - [Next.js](#nextjs)
+    - [Gatsby](#gatsby)
+    - [Preact CLI Plugin](#preact-cli-plugin)
+    - [CSS Prop](#css-prop)
+- [Features](#features)
+    - [Sharing Style](#sharing-style)
+    - [Autoprefixer](#autoprefixer)
+    - [TypeScript](#typescript)
+    - [Content Security Policy (CSP)](#content-security-policy-csp)-
+- [Browser Support](#browser-support)
+- [Contributing](#contributing)
 
 # Usage
 
@@ -119,11 +119,11 @@ const Button = styled('button')`
 
 # Examples
 
--   [Vanilla](https://codesandbox.io/s/qlywyp7z4q)
--   [React](https://codesandbox.io/s/k0mnp40n7v)
--   [Preact](https://codesandbox.io/s/r15wj2qm7o)
--   [SSR with Preact](https://codesandbox.io/s/7m9zzl6746)
--   [Fre](https://codesandbox.io/s/fre-goober-ffqjv)
+- [Vanilla](https://codesandbox.io/s/qlywyp7z4q)
+- [React](https://codesandbox.io/s/k0mnp40n7v)
+- [Preact](https://codesandbox.io/s/r15wj2qm7o)
+- [SSR with Preact](https://codesandbox.io/s/7m9zzl6746)
+- [Fre](https://codesandbox.io/s/fre-goober-ffqjv)
 
 # Comparison and tradeoffs
 
@@ -131,41 +131,41 @@ In this section I would like to compare goober, as objectively as I can, with th
 
 I've used the following markers to reflect the state of each feature:
 
--   ✅ Supported
--   🟡 Partially supported
--   🛑 Not supported
+- ✅ Supported
+- 🟡 Partially supported
+- 🛑 Not supported
 
 Here we go:
 
-| Feature name           | Goober  | Styled Components | Emotion |
-| ---------------------- | ------- | ----------------- | ------- |
-| Base bundle size       | 1.25 kB | 12.6 kB           | 7.4 kB  |
-| Framework agnostic     | ✅      | 🛑                | ✅ *3   |
-| Render with target *1 | ✅      | 🛑                | 🛑      |
-| `css` api              | ✅      | ✅                | ✅      |
-| `css` prop             | ✅      | ✅                | ✅      |
-| `styled`               | ✅      | ✅                | ✅      |
-| `styled.<tag>`         | ✅ *2  | ✅                | ✅      |
-| default export  | 🛑      | ✅                | ✅      |
-| `as`                   | ✅      | ✅                | ✅      |
-| `.withComponent`       | 🛑      | ✅                | ✅      |
-| `.attrs`               | 🛑      | ✅                | 🛑      |
-| `shouldForwardProp`    | ✅      | ✅                | ✅      |
-| `keyframes`            | ✅      | ✅                | ✅      |
-| Labels                 | 🛑      | 🛑                | ✅      |
-| ClassNames             | 🛑      | 🛑                | ✅      |
-| Global styles          | ✅      | ✅                | ✅      |
-| SSR                    | ✅      | ✅                | ✅      |
-| Theming                | ✅      | ✅                | ✅      |
-| Tagged Templates       | ✅      | ✅                | ✅      |
-| Object styles          | ✅      | ✅                | ✅      |
-| Dynamic styles         | ✅      | ✅                | ✅      |
+| Feature name          | Goober | Styled Components | Emotion |
+| --------------------- | ------ | ----------------- | ------- |
+| Base bundle size      | 1.5 kB | 12.6 kB           | 7.4 kB  |
+| Framework agnostic    | ✅     | 🛑                | ✅ *3   |
+| Render with target *1 | ✅     | 🛑                | 🛑      |
+| `css` api             | ✅     | ✅                | ✅      |
+| `css` prop            | ✅     | ✅                | ✅      |
+| `styled`              | ✅     | ✅                | ✅      |
+| `styled.<tag>`        | ✅ *2  | ✅                | ✅      |
+| default export        | 🛑     | ✅                | ✅      |
+| `as`                  | ✅     | ✅                | ✅      |
+| `.withComponent`      | 🛑     | ✅                | ✅      |
+| `.attrs`              | 🛑     | ✅                | 🛑      |
+| `shouldForwardProp`   | ✅     | ✅                | ✅      |
+| `keyframes`           | ✅     | ✅                | ✅      |
+| Labels                | 🛑     | 🛑                | ✅      |
+| ClassNames            | 🛑     | 🛑                | ✅      |
+| Global styles         | ✅     | ✅                | ✅      |
+| SSR                   | ✅     | ✅                | ✅      |
+| Theming               | ✅     | ✅                | ✅      |
+| Tagged Templates      | ✅     | ✅                | ✅      |
+| Object styles         | ✅     | ✅                | ✅      |
+| Dynamic styles        | ✅     | ✅                | ✅      |
 
 Footnotes
 
--   [1] `goober` can render in _any_ dom target. Meaning you can use `goober` to define scoped styles in any context. Really useful for web-components.
--   [2] Supported only via `babel-plugin-transform-goober`
--   [3] Emotion has a framework-agnostic `css` function. See https://emotion.sh/docs/@emotion/css
+- [1] `goober` can render in _any_ dom target. Meaning you can use `goober` to define scoped styles in any context. Really useful for web-components.
+- [2] Supported only via `babel-plugin-transform-goober`
+- [3] Emotion has a framework-agnostic `css` function. See https://emotion.sh/docs/@emotion/css
 
 # SSR
 
@@ -218,9 +218,9 @@ As you can see, goober supports most of the CSS syntax. If you find any issues, 
 
 ### `styled(tagName: String | Function, forwardRef?: Function)`
 
--   `@param {String|Function} tagName` The name of the DOM element you'd like the styles to be applied to
--   `@param {Function} forwardRef` Forward ref function. Usually `React.forwardRef`
--   `@returns {Function}` Returns the tag template function.
+- `@param {String|Function} tagName` The name of the DOM element you'd like the styles to be applied to
+- `@param {Function} forwardRef` Forward ref function. Usually `React.forwardRef`
+- `@returns {Function}` Returns the tag template function.
 
 ```js
 import { styled } from 'goober';
@@ -293,6 +293,36 @@ const Title = styled('h1', React.forwardRef)`
     font-weight: bold;
     color: dodgerblue;
 `;
+```
+
+##### Targeting other styled components
+
+Interpolate a styled component to target it from another component's styles. It matches every element the component renders, whatever its props, including components that extend it.
+
+```js
+const Icon = styled('span')`
+    color: gray;
+`;
+
+const Button = styled('button')`
+    &:hover ${Icon} {
+        color: black;
+    }
+`;
+```
+
+Each styled component adds a class derived from its tag and styles, so it is the same on server and client. `Icon.selector` holds its selector. Identical definitions are numbered in order, so keep such twins at module level in one module, or they may share or swap selectors. A wrapped component, such as `memo(Icon)`, can't be used as a selector: interpolate `Icon` itself. To target a class from `css`, write the selector yourself: `.${className} { ... }`. A function's result is always written as is, never turned into a selector.
+
+##### Values that change often
+
+Each distinct set of styles becomes a class with its own rule. goober never removes a class's rule, because it can't tell when no element uses it any more, and each new rule makes the browser parse the stylesheet again. For values that change often, such as a position that follows the pointer or a color the user picks, use a CSS custom property, so the component needs one rule:
+
+```js
+const Swatch = styled('div')`
+    background: var(--color);
+`;
+
+<Swatch style={{ '--color': color }} />;
 ```
 
 ### `setup(pragma: Function, prefixer?: Function, theme?: Function, forwardProps?: Function)`
@@ -393,7 +423,7 @@ setup(
 
 ### `css(taggedTemplate)`
 
--   `@returns {String}` Returns the className.
+- `@returns {String}` Returns the className.
 
 To create a className, you need to call `css` with your style rules in a tagged template.
 
@@ -406,11 +436,11 @@ const BtnClassName = css`
 
 // vanilla JS
 const btn = document.querySelector("#btn");
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 btn.classList.add(BtnClassName);
 
 // JSX
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 const App => <button className={BtnClassName}>click</button>
 ```
 
@@ -456,12 +486,12 @@ const BtnClassName = (props) => css`
 `;
 
 // vanilla JS
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const btn = document.querySelector('#btn');
 btn.classList.add(BtnClassName({ size: 20 }));
 
 // JSX
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const App = () => <button className={BtnClassName({ size: 20 })}>click</button>;
 ```
 
@@ -484,7 +514,7 @@ If you don't provide a target, goober always defaults to `<head>` and in environ
 
 ### `extractCss(target?)`
 
--   `@returns {String}`
+- `@returns {String}`
 
 Returns the `<style>` tag that is rendered in a target and clears the style sheet. Defaults to `<head>`.
 
@@ -505,7 +535,7 @@ To define your global styles you need to create a `GlobalStyles` component and u
 import { createGlobalStyles } from 'goober/global';
 
 const GlobalStyles = createGlobalStyles`
-  html, 
+  html,
   body {
     background: light;
   }
@@ -526,6 +556,8 @@ export default function App() {
 }
 ```
 
+When a global styles component re-renders with different CSS, for example after a theme change, its new CSS replaces its previous CSS. Other global styles stay. Render each global styles component once: two instances with different props replace each other's CSS.
+
 #### How about using `glob` function directly?
 
 Before the global addon, `goober/global`, there was a method named `glob` that was part of the main package that would do the same thing, more or less. Having only that method to define global styles usually led to missing global styles from the extracted css, since the pattern did not enforce the evaluation of the styles at render time. The `glob` method is still exported from `goober/global`, in case you have a hard dependency on it. It still has the same API:
@@ -544,6 +576,8 @@ glob`
   }
 `;
 ```
+
+Every `glob` call adds its CSS, and none replaces another. Use `createGlobalStyles` for global styles that change, such as theme colors.
 
 ### `keyframes`
 
@@ -700,28 +734,26 @@ Usage:
 
 # Features
 
--   [x] Basic CSS parsing
--   [x] Nested rules with pseudo selectors
--   [x] Nested styled components
--   [x] [Extending Styles](#sharing-style)
--   [x] Media queries (@media)
--   [x] Keyframes (@keyframes)
--   [x] Smart (lazy) client-side hydration
--   [x] Styling any component
-    -   via `` const Btn = ({className}) => {...}; const TomatoBtn = styled(Btn)`color: tomato;` ``
--   [x] Vanilla (via `css` function)
--   [x] `globalStyle` (via `glob`) so one would be able to create global styles
--   [x] target/extract from elements other than `<head>`
--   [x] [vendor prefixing](#autoprefixer)
+- [x] Basic CSS parsing
+- [x] Nested rules with pseudo selectors
+- [x] Nested styled components
+- [x] [Extending Styles](#sharing-style)
+- [x] Media queries (@media)
+- [x] Keyframes (@keyframes)
+- [x] Smart (lazy) client-side hydration
+- [x] Styling any component
+    - via `` const Btn = ({className}) => {...}; const TomatoBtn = styled(Btn)`color: tomato;` ``
+- [x] Vanilla (via `css` function)
+- [x] `globalStyle` (via `glob`) so one would be able to create global styles
+- [x] target/extract from elements other than `<head>`
+- [x] [vendor prefixing](#autoprefixer)
 
 # Content Security Policy (CSP)
 
 goober supports Content Security Policy nonces for inline styles. Set `window.__nonce__` before loading the library:
 
 ```js
-<script nonce="your-nonce-here">
-  window.__nonce__ = 'your-nonce-here';
-</script>
+<script nonce="your-nonce-here">window.__nonce__ = 'your-nonce-here';</script>
 ```
 
 The nonce will be added to goober's `<style>` element.
@@ -767,10 +799,10 @@ const Container = styled('div')`
 `;
 
 // At composition/render time
-<Primitive as={'div'} /> // <div class="go01234" />
+<Primitive as={'div'} /> // <div class="go1832769262" />
 
 // Or using the `Container`
-<Primitive as={Container} /> // <div class="go01234 go56789" />
+<Primitive as={Container} /> // <div class="go1832769262 go2405978758" />
 ```
 
 # Autoprefixer
@@ -849,7 +881,7 @@ const ThemeContainer = styled('div')`
 
 `goober` supports all major browsers (Chrome, Edge, Firefox, Safari).
 
-To support IE 11 and older browsers, make sure to use a tool like [Babel](https://babeljs.io/) to transform your code into code that works in the browsers you target.
+The build uses ES2022 syntax, such as `?.` and `||=`. Older bundlers that can't parse it, such as webpack 4, need to transpile `goober` with a tool like [Babel](https://babeljs.io/), as do older browsers.
 
 # Contributing
 

@@ -7,10 +7,10 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v2-beta
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  fetch-depth: 1
-            - uses: preactjs/compressed-size-action@v1
+                  node-version-file: .nvmrc
+            - uses: preactjs/compressed-size-action@v2
               with:
                   build-script: 'build:dist'
-                  repo-token: '${{ secrets.GITHUB_TOKEN }}'

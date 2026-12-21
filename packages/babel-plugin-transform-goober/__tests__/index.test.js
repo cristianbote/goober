@@ -1,7 +1,8 @@
-const path = require('path');
-const plugin = require('../index.js');
-const { transform: _transform, transformFileSync: _transformFileSync } = require('@babel/core');
-const { isGetAccessor } = require('typescript');
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { transform as _transform, transformFileSync as _transformFileSync } from '@babel/core';
+
+const plugin = createRequire(import.meta.url)('../index.js');
 
 function transform(input, options = {}) {
     return _transform(input, {
@@ -12,7 +13,7 @@ function transform(input, options = {}) {
 }
 
 function transformFile(fixture, options = {}) {
-    const file = path.join(__dirname, '__fixtures__', fixture + '.txt');
+    const file = path.join(import.meta.dirname, '__fixtures__', fixture + '.txt');
     return _transformFileSync(file, {
         babelrc: false,
         configFile: false,

@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "noEmit": true,
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "lib": ["esnext", "dom"],
+        "types": ["react"],
+        "strict": true,
+        "skipLibCheck": true
+    },
+    "include": ["src/*.ts"]
+}

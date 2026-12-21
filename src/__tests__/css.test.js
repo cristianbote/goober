@@ -1,114 +1,296 @@
-import { css, glob, keyframes } from '../css';
-import { hash } from '../core/hash';
-import { compile } from '../core/compile';
-import { getSheet } from '../core/get-sheet';
+import { css, glob, keyframes, extractCss, setup } from 'goober';
+import { norm } from './util.js';
 
-jest.mock('../core/hash', () => ({
-    hash: jest.fn().mockReturnValue('hash()')
-}));
-
-jest.mock('../core/compile', () => ({
-    compile: jest.fn().mockReturnValue('compile()')
-}));
-
-jest.mock('../core/get-sheet', () => ({
-    getSheet: jest.fn().mockReturnValue('getSheet()')
-}));
+const out = () => norm(extractCss());
 
 describe('css', () => {
     beforeEach(() => {
-        hash.mockClear();
-        compile.mockClear();
-        getSheet.mockClear();
+        setup(null);
+        extractCss();
     });
 
-    it('type', () => {
-        expect(typeof css).toEqual('function');
+    it('returns a class name for a tagged template and writes its rule', () => {
+        const cls = css`
+            color: red;
+            margin: ${4}px;
+        `;
+
+        expect(cls).toMatch(/^[a-zA-Z_][\w-]*$/);
+        expect(out()).toBe(`.${cls}{color:red;margin:4px;}`);
     });
 
-    it('args: tagged', () => {
-        const out = css`base${1}`;
+    it('accepts a plain string', () => {
+        const cls = css('color: maroon;');
 
-        expect(compile).toBeCalledWith(['base', ''], [1], undefined);
-        expect(getSheet).toBeCalled();
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, undefined);
-        expect(out).toEqual('hash()');
+        expect(out()).toBe(`.${cls}{color:maroon;}`);
     });
 
-    it('args: object', () => {
-        const out = css({ foo: 1 });
+    it('accepts an object, nesting rules with &', () => {
+        const cls = css({ color: 'red', '&:hover': { color: 'blue' } });
 
-        expect(hash).toBeCalledWith({ foo: 1 }, 'getSheet()', undefined, undefined, undefined);
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
+        expect(out()).toBe(`.${cls}{color:red;}.${cls}:hover{color:blue;}`);
     });
 
-    it('args: array', () => {
-        const propsBased = jest.fn().mockReturnValue({
-            backgroundColor: 'gold'
-        });
-        const payload = [{ foo: 1 }, { baz: 2 }, { opacity: 0, color: 'red' }, propsBased];
-        const out = css(payload);
+    it('accepts a function returning styles', () => {
+        const cls = css(() => ({ color: 'coral' }));
 
-        expect(propsBased).toHaveBeenCalled();
-        expect(hash).toBeCalledWith(
-            { foo: 1, baz: 2, opacity: 0, color: 'red', backgroundColor: 'gold' },
-            'getSheet()',
-            undefined,
-            undefined,
-            undefined
-        );
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
+        expect(out()).toBe(`.${cls}{color:coral;}`);
     });
 
-    it('args: function', () => {
-        const incoming = { foo: 'foo' };
-        const out = css.call({ p: incoming }, (props) => ({ foo: props.foo }));
+    it('merges an array of objects and functions, skipping falsy entries', () => {
+        const cls = css([
+            { opacity: 0 },
+            null,
+            false,
+            { color: 'red' },
+            () => ({ backgroundColor: 'gold' })
+        ]);
 
-        expect(hash).toBeCalledWith(incoming, 'getSheet()', undefined, undefined, undefined);
-        expect(compile).not.toBeCalled();
-        expect(getSheet).toBeCalled();
-        expect(out).toEqual('hash()');
+        expect(out()).toBe(`.${cls}{opacity:0;color:red;background-color:gold;}`);
     });
 
-    it('bind', () => {
-        const target = '';
-        const p = {};
-        const g = true;
-        const out = css.bind({
-            target,
-            p,
-            g
-        })`foo: 1`;
+    it('lets later array entries override earlier properties', () => {
+        const cls = css([{ color: 'red', opacity: 1 }, { color: 'blue' }]);
 
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', true, undefined, undefined);
-        expect(compile).toBeCalledWith(['foo: 1'], [], p);
-        expect(getSheet).toBeCalledWith(target);
-        expect(out).toEqual('hash()');
+        expect(out()).toBe(`.${cls}{color:blue;opacity:1;}`);
+    });
+
+    it('gives the same styles the same class and writes them once', () => {
+        const first = css({ color: 'teal' });
+
+        expect(css({ color: 'teal' })).toBe(first);
+        expect(css`
+            color: teal;
+        `).toBe(css`
+            color: teal;
+        `);
+        expect(css({ color: 'navy' })).not.toBe(first);
+        expect(extractCss().split(`.${first}{color:teal;}`)).toHaveLength(2);
+    });
+
+    it('gives different styles different classes', () => {
+        const a = css`
+            background: red;
+            color: black;
+        `;
+        const b = css`
+            background: black;
+            color: red;
+        `;
+
+        expect(a).not.toBe(b);
+    });
+
+    it('returns the same class for the same styles across calls in a loop', () => {
+        const names = new Set();
+        for (let i = 0; i < 10; i++) names.add(css({ padding: '1px' }));
+
+        expect(names.size).toBe(1);
+    });
+
+    it('applies the generated class to elements', () => {
+        const el = document.createElement('div');
+        el.className = css({ color: 'rgb(1, 2, 3)' });
+        document.body.append(el);
+
+        expect(getComputedStyle(el).color).toBe('rgb(1, 2, 3)');
+        el.remove();
+    });
+
+    it('writes a scoped rule even when a global rule has the same CSS', () => {
+        glob({ color: 'plum' });
+        const cls = css({ color: 'plum' });
+
+        expect(out()).toContain(`.${cls}{color:plum;}`);
+    });
+
+    it('keeps a scoped rule apart from a global rule with similar source', () => {
+        css({ 'g path': { fill: 'red' } });
+        glob({ ' path': { fill: 'red' } });
+
+        expect(extractCss()).toMatch(/(^|\})\s*path\{fill:red;\}/);
+    });
+});
+
+describe('interpolations', () => {
+    beforeEach(() => {
+        setup(null);
+        extractCss();
+    });
+
+    it('writes numbers, including 0', () => {
+        const cls = css`
+            margin: ${0};
+            z-index: ${2};
+        `;
+
+        expect(out()).toBe(`.${cls}{margin:0;z-index:2;}`);
+    });
+
+    it('writes nothing for false, null and undefined from functions', () => {
+        const cls = css`
+            color: red;
+            ${() => false}
+            ${() => null}
+            ${() => undefined}
+            opacity: 1;
+        `;
+
+        expect(out()).toBe(`.${cls}{color:red;opacity:1;}`);
+    });
+
+    it('writes the CSS of a `condition && string` function when the condition holds', () => {
+        const rule = (on) => css`
+            color: red;
+            ${() => on && 'border: 1px solid red;'}
+        `;
+
+        const on = rule(true);
+        const off = rule(false);
+
+        const text = out();
+        expect(text).toContain(`.${on}{color:red;border:1px solid red;}`);
+        expect(text).toContain(`.${off}{color:red;}`);
+    });
+
+    it('writes a style object returned by a function as declarations', () => {
+        const color = () => ({ color: 'red' });
+        const background = () => ({ backgroundColor: 'blue' });
+        const cls = css`
+            opacity: 1;
+            ${color}
+            ${background}
+        `;
+
+        expect(out()).toBe(`.${cls}{opacity:1;color:red;background-color:blue;}`);
+    });
+
+    it('writes strings from functions as text, class names included', () => {
+        const child = css({ color: 'red' });
+        const fade = keyframes({ to: { opacity: 1 } });
+        const cls = css`
+            color: ${() => 'gold'};
+            animation: ${() => fade} 1s;
+            font-family: ${() => child};
+        `;
+
+        expect(out()).toContain(`.${cls}{color:gold;animation:${fade} 1s;font-family:${child};}`);
+    });
+
+    it('targets a class name written as a selector', () => {
+        const child = css({ color: 'red' });
+        const cls = css`
+            .${child} {
+                margin: 0;
+            }
+        `;
+
+        expect(out()).toContain(`.${cls} .${child}{margin:0;}`);
     });
 });
 
 describe('glob', () => {
-    it('type', () => {
-        expect(typeof glob).toEqual('function');
+    beforeEach(() => {
+        setup(null);
+        extractCss();
     });
 
-    it('args: g', () => {
-        glob`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', 1, undefined, undefined);
+    it('writes unscoped CSS from a template', () => {
+        glob`
+            body {
+                margin: 0;
+            }
+        `;
+
+        expect(out()).toBe('body{margin:0;}');
+    });
+
+    it('writes unscoped CSS from a string and an object', () => {
+        glob('html, body { padding: 0; }');
+        glob({ main: { display: 'block' } });
+
+        expect(out()).toBe('html,body{padding:0;}main{display:block;}');
+    });
+
+    it('keeps every call, in order', () => {
+        glob({ html: { color: 'red' } });
+        glob({ html: { color: 'blue' } });
+
+        expect(out()).toBe('html{color:red;}html{color:blue;}');
+    });
+
+    it('writes identical global CSS once', () => {
+        glob`html { color: red; }`;
+        glob`html { color: red; }`;
+
+        expect(out()).toBe('html{color:red;}');
+    });
+
+    it('writes a rule that is the end of a longer rule already written', () => {
+        glob({ '.card a': { color: 'red' } });
+        glob({ a: { color: 'red' } });
+
+        expect(out()).toBe('.card a{color:red;}a{color:red;}');
     });
 });
 
 describe('keyframes', () => {
-    it('type', () => {
-        expect(typeof keyframes).toEqual('function');
+    beforeEach(() => {
+        setup(null);
+        extractCss();
     });
 
-    it('args: k', () => {
-        keyframes`a:b`;
-        expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, 1);
+    it('writes @keyframes under the returned name', () => {
+        const name = keyframes`
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        `;
+
+        expect(name).toMatch(/^[a-zA-Z_][\w-]*$/);
+        expect(out()).toBe(`@keyframes ${name}{from{opacity:0;}to{opacity:1;}}`);
+    });
+
+    it('accepts an object', () => {
+        const name = keyframes({ '0%': { opacity: 0 }, '100%': { opacity: 1 } });
+
+        expect(out()).toBe(`@keyframes ${name}{0%{opacity:0;}100%{opacity:1;}}`);
+    });
+
+    it('writes keyframes even when a scoped rule has the same CSS', () => {
+        css({ from: { opacity: 0 } });
+        const name = keyframes({ from: { opacity: 0 } });
+
+        expect(out()).toContain(`@keyframes ${name}{from{opacity:0;}}`);
+    });
+
+    it('can be used by name in another rule', () => {
+        const fade = keyframes`from { opacity: 0; }`;
+        const cls = css`
+            animation: ${fade} 1s ease-in;
+        `;
+
+        expect(out()).toContain(`.${cls}{animation:${fade} 1s ease-in;}`);
+    });
+});
+
+describe('prefixer', () => {
+    afterEach(() => setup(null));
+
+    it('writes each declaration through the prefixer set up', () => {
+        setup(null, (key, value) => `-x-${key}:${value};${key}:${value};`);
+        extractCss();
+
+        const cls = css({ userSelect: 'none', '&:hover': { opacity: 1 } });
+        glob({ body: { margin: 0 } });
+
+        expect(out()).toBe(
+            `.${cls}{-x-user-select:none;user-select:none;}` +
+                `.${cls}:hover{-x-opacity:1;opacity:1;}` +
+                'body{-x-margin:0;margin:0;}'
+        );
     });
 });

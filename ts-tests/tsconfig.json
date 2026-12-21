@@ -2,14 +2,10 @@
     "compilerOptions": {
         "noEmit": true,
         "module": "esnext",
-        "moduleResolution": "node",
-        "esModuleInterop": true,
+        "moduleResolution": "bundler",
         "strict": true,
-        "alwaysStrict": true,
         "jsx": "react",
         "jsxFactory": "h"
     },
-    "include": [
-        "."
-    ]
+    "include": ["."]
 }

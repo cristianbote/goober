@@ -19,11 +19,11 @@ const BtnClassName = css`
 
 // vanilla JS
 const btn = document.querySelector("#btn");
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 btn.classList.add(BtnClassName);
 
 // JSX
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 const App => <button className={BtnClassName}>click</button>
 ```
 
@@ -69,12 +69,12 @@ const BtnClassName = (props) => css`
 `;
 
 // vanilla JS
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const btn = document.querySelector("#btn");
 btn.classList.add(BtnClassName({ size: 20 }));
 
 // JSX
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const App = () => <button className={BtnClassName({ size: 20 })}>click</button>;
 ```
 

@@ -77,7 +77,7 @@ Here we go:
 
 | Feature name           | Goober  | Styled Components | Emotion |
 | ---------------------- | ------- | ----------------- | ------- |
-| Base bundle size       | 1.25 kB | 12.6 kB           | 7.4 kB  |
+| Base bundle size       | 1.5 kB  | 12.6 kB           | 7.4 kB  |
 | Framework agnostic     | ✅      | 🛑                | 🛑      |
 | Render with target \*1 | ✅      | 🛑                | 🛑      |
 | `css` api              | ✅      | ✅                | ✅      |
@@ -152,4 +152,4 @@ Fastest is: goober
 
 `goober` supports all major browsers (Chrome, Edge, Firefox, Safari).
 
-To support IE 11 and older browsers, make sure to use a tool like [Babel](https://babeljs.io/) to transform your code into code that works in the browsers you target.
+The build uses ES2022 syntax, such as `?.` and `||=`. Older bundlers that can't parse it, such as webpack 4, need to transpile `goober` with a tool like [Babel](https://babeljs.io/), as do older browsers.

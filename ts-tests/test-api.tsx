@@ -1,10 +1,10 @@
 import { h, ComponentChildren } from 'preact';
 import { forwardRef as preactForwardRef } from 'preact/compat';
 import { forwardRef as reactForwardRef } from 'react';
-import { styled, setup, css, glob, keyframes } from '../goober';
+import { styled, setup, css, glob, keyframes } from 'goober';
 
 // This would be an ambient module declaration in the client's project
-declare module '../goober' {
+declare module 'goober' {
     export interface DefaultTheme {
         colors: {
             primary: string;
@@ -166,4 +166,21 @@ const testGlob = () => {
             background: 'light'
         }
     });
+};
+
+const testComponentSelectors = () => {
+    const Icon = styled('span')`
+        color: gray;
+    `;
+    const Button = styled('button')`
+        &:hover ${Icon} {
+            color: black;
+        }
+    `;
+    const hover: string = css`
+        ${Button} {
+            color: red;
+        }
+    `;
+    const selector: string = Icon.selector;
 };
