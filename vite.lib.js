@@ -21,8 +21,8 @@ export const lib = (name, file, entry = 'src/index.js') =>
         plugins: [sizeBudget],
         build: {
             outDir: 'dist',
-            // ES2017 keeps the minifier from writing ?? and ?., which webpack 4 can't parse
-            target: 'es2017',
+            // Evergreen browsers and current Node; webpack 4 can't parse this output
+            target: 'es2022',
             lib: { entry, name },
             rolldownOptions: {
                 external: ['goober'],

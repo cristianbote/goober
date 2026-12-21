@@ -118,10 +118,10 @@
   "typings": "./dist/index.d.ts",
   "filesize": {
     "./dist/goober.modern.js": {
-      "gzip": "1510B"
+      "gzip": "1505B"
     },
     "./dist/goober.cjs": {
-      "gzip": "1510B"
+      "gzip": "1504B"
     }
   },
   "collective": {
