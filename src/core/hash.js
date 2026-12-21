@@ -4,11 +4,6 @@ import { astish } from './astish';
 import { parse } from './parse';
 
 /**
- * In-memory cache.
- */
-let cache = {};
-
-/**
  * Stringifies a object structure
  * @param {Object} data
  * @returns {String}
@@ -22,6 +17,11 @@ let stringify = (data) => {
         return data;
     }
 };
+
+/**
+ * In-memory cache.
+ */
+let cache = {};
 
 /**
  * Generates the needed className
@@ -41,8 +41,8 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
     let className =
         cache[stringifiedCompiled] || (cache[stringifiedCompiled] = toHash(stringifiedCompiled));
 
-    // If there's no entry for the current className
-    // Parse it
+    // stringify leaves strings unchanged. A loose comparison would coerce
+    // style objects and throw for dictionaries created with Object.create(null).
     let parsed =
         cache[className] ||
         (cache[className] = parse(
@@ -50,12 +50,11 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
             keyframes
                 ? {
                       ['@keyframes ' + className]:
-                          // Build the _ast_-ish structure if needed
-                          stringifiedCompiled != compiled ? compiled : astish(compiled)
+                          compiled === stringifiedCompiled ? astish(compiled) : compiled
                   }
-                : stringifiedCompiled != compiled
-                ? compiled
-                : astish(compiled),
+                : compiled === stringifiedCompiled
+                ? astish(compiled)
+                : compiled,
             global ? '' : '.' + className
         ));
 
