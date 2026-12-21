@@ -43,8 +43,8 @@ const Container = styled('div')`
 `;
 
 // At composition/render time
-<Primitive as={'div'} /> // <div class="go01234" />
+<Primitive as={'div'} /> // <div class="go1832769262" />
 
 // Or using the `Container`
-<Primitive as={Container} /> // <div class="go01234 go56789" />
+<Primitive as={Container} /> // <div class="go1832769262 go2405978758" />
 ```

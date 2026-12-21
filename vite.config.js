@@ -6,13 +6,7 @@ import { lib } from './vite.lib.js';
 const core = lib('goober', 'goober', 'src/index.ts');
 
 // Tests that fake a server environment, or read files from disk.
-const node = [
-    'src/__tests__/component-ids.test.js',
-    'src/core/__tests__/get-sheet-ssr.test.js',
-    'src/core/__tests__/get-sheet-no-window.test.js',
-    'src/core/__tests__/get-sheet-deno-ssr.test.js',
-    'packages/**/*.test.js'
-];
+const node = ['src/__tests__/node/**/*.test.js', 'packages/**/*.test.js'];
 
 // Vitest writes the project name into each instance, so every project needs its own
 const browser = () => ({
@@ -28,7 +22,7 @@ export default {
         ...core.plugins,
         // Writes dist/index.d.ts, and the files it imports, from the source
         dts({
-            include: ['src/**/*.ts'],
+            include: ['src/*.ts'],
             // The UMD build's global
             beforeWriteFile: (filePath, content) => {
                 if (filePath.endsWith('index.d.ts'))

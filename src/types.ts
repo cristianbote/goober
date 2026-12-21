@@ -1,4 +1,4 @@
-/** The public types. The functions themselves are typed in index.ts. */
+/** The public types. The functions themselves are typed where they are defined. */
 import { Properties as CSSProperties } from 'csstype';
 
 export interface DefaultTheme {}

@@ -1,8 +1,8 @@
-import * as goober from '../index';
+import * as lib from 'goober';
 
-describe('goober', () => {
-    it('exports', () => {
-        expect(Object.keys(goober).sort()).toEqual([
+describe('module', () => {
+    it('exports exactly the public API', () => {
+        expect(Object.keys(lib).sort()).toEqual([
             'css',
             'extractCss',
             'glob',

@@ -6,8 +6,8 @@
         "moduleResolution": "bundler",
         "lib": ["esnext", "dom"],
         "types": ["react"],
-        "strict": false,
+        "strict": true,
         "skipLibCheck": true
     },
-    "include": ["src/**/*.ts"]
+    "include": ["src/*.ts"]
 }

@@ -4,6 +4,7 @@
  */
 import { h, render } from 'preact';
 import { setup, styled, extractCss } from '../src/index';
+import { createGlobalStyles } from '../global/src/index';
 
 const median = (run, times = 30, prepare = () => {}) => {
     for (let i = 0; i < 5; i++) run();
@@ -51,7 +52,7 @@ describe('render', () => {
     };
 
     it('1000 elements and a global styles component, 5000 other rules', () => {
-        const Global = styled.call({ g: 1 }, 'div')`
+        const Global = createGlobalStyles`
             body {
                 margin: 0;
             }

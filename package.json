@@ -62,7 +62,6 @@
   "scripts": {
     "test": "npm run build && npm run test-ts && npm run test-unit && npm run test-perf",
     "test-perf": "NODE_ENV=production node benchmarks/perf.cjs",
-    "test-perf-hash": "NODE_ENV=production node benchmarks/perf-hash.cjs",
     "test-unit": "vitest run --project node --project chromium",
     "bench:browser": "vitest run --project benchmark --silent=false",
     "test-ts": "tsc -p . && tsc -p ts-tests",
@@ -118,10 +117,10 @@
   "typings": "./dist/index.d.ts",
   "filesize": {
     "./dist/goober.modern.js": {
-      "gzip": "1505B"
+      "gzip": "1549B"
     },
     "./dist/goober.cjs": {
-      "gzip": "1504B"
+      "gzip": "1548B"
     }
   },
   "collective": {

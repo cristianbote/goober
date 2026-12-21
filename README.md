@@ -311,7 +311,7 @@ const Button = styled('button')`
 `;
 ```
 
-Each styled component adds a class derived from its tag and styles, so it is the same on server and client. `Icon.selector` holds its selector. Identical definitions are numbered in order, so keep such twins at module level in one module, or they may share or swap selectors. A wrapped component, such as `memo(Icon)`, can't be used as a selector: interpolate `Icon` itself.
+Each styled component adds a class derived from its tag and styles, so it is the same on server and client. `Icon.selector` holds its selector. Identical definitions are numbered in order, so keep such twins at module level in one module, or they may share or swap selectors. A wrapped component, such as `memo(Icon)`, can't be used as a selector: interpolate `Icon` itself. To target a class from `css`, write the selector yourself: `.${className} { ... }`. A function's result is always written as is, never turned into a selector.
 
 ##### Values that change often
 
@@ -436,11 +436,11 @@ const BtnClassName = css`
 
 // vanilla JS
 const btn = document.querySelector("#btn");
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 btn.classList.add(BtnClassName);
 
 // JSX
-// BtnClassName === 'g016232'
+// BtnClassName === 'go1832769262'
 const App => <button className={BtnClassName}>click</button>
 ```
 
@@ -486,12 +486,12 @@ const BtnClassName = (props) => css`
 `;
 
 // vanilla JS
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const btn = document.querySelector('#btn');
 btn.classList.add(BtnClassName({ size: 20 }));
 
 // JSX
-// BtnClassName({size:20}) -> g016360
+// BtnClassName({size:20}) -> go2405978758
 const App = () => <button className={BtnClassName({ size: 20 })}>click</button>;
 ```
 
@@ -799,10 +799,10 @@ const Container = styled('div')`
 `;
 
 // At composition/render time
-<Primitive as={'div'} /> // <div class="go01234" />
+<Primitive as={'div'} /> // <div class="go1832769262" />
 
 // Or using the `Container`
-<Primitive as={Container} /> // <div class="go01234 go56789" />
+<Primitive as={Container} /> // <div class="go1832769262 go2405978758" />
 ```
 
 # Autoprefixer
