@@ -2,6 +2,7 @@ import { toHash } from './to-hash';
 import { update } from './update';
 import { astish } from './astish';
 import { parse } from './parse';
+import { getSheet } from './get-sheet';
 
 /**
  * In-memory cache.
@@ -26,13 +27,14 @@ let stringify = (data) => {
 /**
  * Generates the needed className
  * @param {String|Object} compiled
- * @param {Object} sheet StyleSheet target
- * @param {Object} global Global flag
- * @param {Boolean} append Append or not
- * @param {Boolean} keyframes Keyframes mode. The input is the keyframes body that needs to be wrapped.
+ * @param {Object} ctx The context `css` was called with
+ * @param {Object} [ctx.target] Element or shadow root that holds the stylesheet
+ * @param {Boolean} [ctx.g] Global flag
+ * @param {Boolean} [ctx.o] Append or not
+ * @param {Boolean} [ctx.k] Keyframes mode. The input is the keyframes body that needs to be wrapped.
  * @returns {String}
  */
-export let hash = (compiled, sheet, global, append, keyframes) => {
+export let hash = (compiled, ctx) => {
     // Get a string representation of the object or the value that is called 'compiled'
     let stringifiedCompiled = stringify(compiled);
 
@@ -47,7 +49,7 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
         cache[className] ||
         (cache[className] = parse(
             // For keyframes
-            keyframes
+            ctx.k
                 ? {
                       ['@keyframes ' + className]:
                           // Build the _ast_-ish structure if needed
@@ -56,15 +58,15 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
                 : stringifiedCompiled != compiled
                 ? compiled
                 : astish(compiled),
-            global ? '' : '.' + className
+            ctx.g ? '' : '.' + className
         ));
 
     // If the global flag is set, save the current stringified and compiled CSS to `cache.g`
     // to allow replacing styles in <style /> instead of appending them.
     // This is required for using `createGlobalStyles` with themes
     // add or update
-    update(parsed, sheet, append, global && cache.g);
-    global && (cache.g = parsed);
+    update(parsed, getSheet(ctx.target), ctx.o, ctx.g && cache.g);
+    ctx.g && (cache.g = parsed);
 
     // return hash
     return className;
