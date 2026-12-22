@@ -69,6 +69,18 @@ describe('styled', () => {
         expect(extractCss()).toEqual('.go3433634237{color:red;}');
     });
 
+    it('reuses a template with adjacent interpolations and fresh props on each render', () => {
+        const tag = styled('div');
+        const Tag = tag`margin:${(p) => p.size}${'px'};color:${(p) => p.color};`;
+
+        const first = Tag({ size: 0, color: 'red' });
+        expect(extractCss()).toMatch(/^\.go\d+\{margin:0px;color:red;\}$/);
+        const second = Tag({ size: 12, color: 'blue' });
+        expect(extractCss()).toMatch(/^\.go\d+\{margin:12px;color:blue;\}$/);
+        expect(first.props.size).toBe(0);
+        expect(second.props.size).toBe(12);
+    });
+
     it('change tag via "as" prop', () => {
         const Tag = styled('tag')`
             color: red;

@@ -29,7 +29,10 @@ describe('css', () => {
     it('args: tagged', () => {
         const out = css`base${1}`;
 
-        expect(compile).toBeCalledWith(['base', ''], [1], undefined);
+        const [props, args, strings] = compile.mock.calls[0];
+        expect(props).toBeUndefined();
+        expect(Array.from(args)).toEqual([['base', ''], 1]);
+        expect(strings).toBe(args[0]);
         expect(getSheet).toBeCalled();
         expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, undefined);
         expect(out).toEqual('hash()');
@@ -85,7 +88,10 @@ describe('css', () => {
         })`foo: 1`;
 
         expect(hash).toBeCalledWith('compile()', 'getSheet()', true, undefined, undefined);
-        expect(compile).toBeCalledWith(['foo: 1'], [], p);
+        const [props, args, strings] = compile.mock.calls[0];
+        expect(props).toBe(p);
+        expect(Array.from(args)).toEqual([['foo: 1']]);
+        expect(strings).toBe(args[0]);
         expect(getSheet).toBeCalledWith(target);
         expect(out).toEqual('hash()');
     });

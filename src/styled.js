@@ -21,7 +21,9 @@ let styled = function (tag, forwardRef) {
     // Write to our own object; read through to `this` unless it's the global object
     let _ctx = Object.create(this && !this.Object ? this : null);
 
-    return (..._args) => {
+    return function () {
+        let _args = arguments;
+
         // A function declaration renders faster here than a `let` arrow (#631)
         function Styled(props, ref) {
             // Grab a shallow copy of the props

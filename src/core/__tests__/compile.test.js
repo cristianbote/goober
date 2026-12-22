@@ -1,8 +1,6 @@
 import { compile } from '../compile';
 
-const template = (str, ...defs) => {
-    return (props) => compile(str, defs, props);
-};
+const template = (...args) => (props) => compile(props, args, args[0]);
 
 describe('compile', () => {
     it('simple', () => {

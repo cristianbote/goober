@@ -1,13 +1,12 @@
 import { parse } from './parse';
 
 /**
- * Can parse a compiled string, from a tagged template
- * @param {String} value
- * @param {Object} [props]
+ * The first string seeds the result. Each subsequent string at index i
+ * follows the interpolation at the same index in the original tag arguments.
  */
-export let compile = (str, defs, data) =>
+export let compile = (data, args, str) =>
     str.reduce((out, next, i) => {
-        let tail = defs[i];
+        let tail = args[i];
 
         // If this is a function we need to:
         if (tail && tail.call) {
@@ -36,5 +35,5 @@ export let compile = (str, defs, data) =>
                 tail = res === false ? '' : res;
             }
         }
-        return out + next + (tail == null ? '' : tail);
-    }, '');
+        return out + (tail != null ? tail : '') + next;
+    });
