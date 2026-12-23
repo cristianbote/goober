@@ -138,6 +138,18 @@ const testStyledCss = () => {
     const PreactForwardRefTest = styled('div', preactForwardRef);
 };
 
+const testConditionalInterpolation = (enabled: boolean) => {
+    const rule = enabled && 'color: red;';
+    css`
+        ${rule}opacity: 0;
+    `;
+    glob`body { ${rule} }`;
+    keyframes`from { ${rule} }`;
+    styled('button')`
+        ${rule}
+    `;
+};
+
 const testGlob = () => {
     glob`
   html,

@@ -22,6 +22,11 @@ describe('compile', () => {
         expect(template`prop: 1; ${() => 'go0ber'}`({})).toEqual('prop: 1; .go0ber');
     });
 
+    it('skips a direct false without losing the next declaration or numeric zero', () => {
+        expect(template`${false}color:red;opacity:${0};`({})).toEqual('color:red;opacity:0;');
+        expect(template`content:"${'false'}";`({})).toEqual('content:"false";');
+    });
+
     it('value interpolations', () => {
         // This interpolations are testing the ability to interpolate thruty and falsy values
         expect(template`prop: 1; ${() => 0},${() => undefined},${() => null},${2}`({})).toEqual(
