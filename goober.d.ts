@@ -57,15 +57,15 @@ export function setup<T>(
 export function extractCss(target?: Element): string;
 export function glob(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | false>
 ): void;
 export function css(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | false>
 ): string;
 export function keyframes(
     tag: CSSAttribute | TemplateStringsArray | string,
-    ...props: Array<string | number>
+    ...props: Array<string | number | false>
 ): string;
 
 export type StyledVNode<T> = ((props: T, ...args: any[]) => any) & {
@@ -83,7 +83,10 @@ export type Tagged<P extends Object = {}> = <PP extends Object = { as?: any }>(
         | string
         | StylesGenerator<P & PP>,
     ...props: Array<
-        string | number | ((props: P & PP) => CSSAttribute | string | number | false | undefined)
+        | string
+        | number
+        | false
+        | ((props: P & PP) => CSSAttribute | string | number | false | undefined)
     >
 ) => StyledVNode<Omit<P & PP, keyof Theme<DefaultTheme>>>;
 

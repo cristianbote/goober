@@ -7,6 +7,7 @@ import { parse } from './parse';
  */
 export let compile = (str, defs, data) =>
     str.reduce((out, next, i) => {
+        let prefix = out + next;
         let tail = defs[i];
 
         // If this is a function we need to:
@@ -29,12 +30,10 @@ export let compile = (str, defs, data) =>
                 // or an object returned from a function interpolation
                 tail = res.props ? '' : parse(res, '');
             } else {
-                // Regular value returned. Can be falsy as well.
-                // Here we check if this is strictly a boolean with false value
-                // define it as `''` to be picked up as empty, otherwise use
-                // res value
-                tail = res === false ? '' : res;
+                tail = res;
             }
         }
-        return out + next + (tail == null ? '' : tail);
+
+        // Omit conditional styles for both direct values and callbacks, but keep zero.
+        return tail != null && tail !== false ? prefix + tail : prefix;
     }, '');
