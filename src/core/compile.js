@@ -10,7 +10,7 @@ export let compile = (str, defs, data) =>
         let tail = defs[i];
 
         // If this is a function we need to:
-        if (tail && tail.call) {
+        if (typeof tail == 'function') {
             // 1. Call it with `data`
             let res = tail(data);
 

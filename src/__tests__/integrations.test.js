@@ -4,6 +4,23 @@ import { setup, css, styled, keyframes } from '../index';
 import { extractCss } from '../core/update';
 
 describe('integrations', () => {
+    it.each([
+        ['an object', { call: { color: 'red' } }],
+        ['an array', [{ call: { color: 'red' } }]]
+    ])('treats call as a nested selector in %s', (_, styles) => {
+        const target = document.createElement('div');
+        const name = css.call({ target }, styles);
+        expect(extractCss(target).trim()).toBe(`.${name} call{color:red;}`);
+    });
+
+    it('evaluates interpolations even when the function shadows call', () => {
+        const target = document.createElement('div');
+        const scoped = css.bind({ target, p: { color: 'blue' } });
+        const color = Object.assign((props) => props.color, { call: null });
+        const name = scoped`color:${color};`;
+        expect(extractCss(target).trim()).toBe(`.${name}{color:blue;}`);
+    });
+
     it('preact', () => {
         const ThemeContext = createContext();
         const useTheme = () => useContext(ThemeContext);
