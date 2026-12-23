@@ -6,19 +6,19 @@ import { getSheet } from './core/get-sheet';
  * css entry
  * @param {String|Object|Function} val
  */
-let css = function (val, ...defs) {
+let css = function (val) {
     // Sloppy-mode calls get the global object as `this`, ignore it
     let ctx = this && !this.Object ? this : {};
-    let _val = val.call ? val(ctx.p) : val;
+    val = val.call ? val(ctx.p) : val;
 
     return hash(
-        _val.unshift
-            ? _val.raw
-                ? // Tagged templates
-                  compile(_val, defs, ctx.p)
+        val.unshift
+            ? val.raw
+                ? // Pass the original tag arguments, including the strings at index 0.
+                  val.reduce(compile(ctx.p, arguments), '')
                 : // Regular arrays
-                  Object.assign({}, ..._val.map((i) => (i && i.call ? i(ctx.p) : i)))
-            : _val,
+                  Object.assign({}, ...val.map((i) => (i && i.call ? i(ctx.p) : i)))
+            : val,
         getSheet(ctx.target),
         ctx.g,
         ctx.o,

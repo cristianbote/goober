@@ -36,6 +36,19 @@ describe('styled', () => {
         });
     });
 
+    it('keeps the template arguments but reads fresh props on every render', () => {
+        const Box = styled('div')`
+            margin: ${(p) => p.gap}px;
+            color: ${(p) => p.color};
+        `;
+
+        Box({ gap: 0, color: 'red' });
+        expect(extractCss()).toMatch(/^\.go\d+\{margin:0px;color:red;\}$/);
+
+        Box({ gap: 3, color: 'blue' });
+        expect(extractCss()).toMatch(/^\.go\d+\{margin:3px;color:blue;\}$/);
+    });
+
     it('extend props', () => {
         const vnode = styled('tag')`
             color: peachpuff;
