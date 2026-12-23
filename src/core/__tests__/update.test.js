@@ -1,72 +1,81 @@
-import { update, extractCss } from '../update';
+import { extractCss } from '../update';
 import { getSheet } from '../get-sheet';
+import { hash } from '../hash';
 
 describe('update', () => {
     it('regression', () => {
         const t = { data: '' };
-
-        update('css', t);
-        expect(t.data).toEqual('css');
+        const name = hash({ color: 'red' }, t);
+        expect(t.data).toEqual('.' + name + '{color:red;}');
     });
 
     it('regression: duplicate', () => {
         const t = { data: '' };
-
-        update('css', t);
-        update('foo', t);
-        update('css', t);
-
-        expect(t.data).toEqual('cssfoo');
+        const red = hash({ color: 'red' }, t);
+        const blue = hash({ color: 'blue' }, t);
+        // A duplicate must leave the sheet untouched, even if the result would be identical.
+        Object.freeze(t);
+        hash({ color: 'red' }, t);
+        expect(t.data).toEqual('.' + red + '{color:red;}.' + blue + '{color:blue;}');
     });
 
     it('regression: extract and flush', () => {
-        update('filled', getSheet());
-        expect(extractCss()).toEqual(' filled');
+        hash({ body: { color: 'red' } }, getSheet(), true);
+        expect(extractCss()).toEqual(' body{color:red;}');
         expect(extractCss()).toEqual('');
     });
 
     it('regression: extract and flush without DOM', () => {
         const bkp = global.self;
         delete global.self;
-        update('filled', getSheet());
-        expect(extractCss()).toEqual('filled');
-        expect(extractCss()).toEqual('');
-        global.self = bkp;
+        try {
+            hash({ body: { color: 'red' } }, getSheet(), true);
+            expect(extractCss()).toEqual('body{color:red;}');
+            expect(extractCss()).toEqual('');
+        } finally {
+            global.self = bkp;
+        }
     });
 
     it('regression: extract and flush from custom target', () => {
         const target = document.createElement('div');
-        update('filled', getSheet());
-        update('filledbody', getSheet(target));
-        expect(extractCss(target)).toEqual(' filledbody');
+        hash({ body: { color: 'red' } }, getSheet(), true);
+        hash({ body: { color: 'blue' } }, getSheet(target), true);
+        expect(extractCss(target)).toEqual(' body{color:blue;}');
         expect(extractCss(target)).toEqual('');
+        expect(extractCss()).toEqual('body{color:red;}');
     });
 
     it('regression: append or prepend', () => {
-        extractCss();
-        update('end', getSheet());
-        update('start', getSheet(), true);
-        expect(extractCss()).toEqual('startend');
+        const t = { data: '' };
+        const end = hash({ color: 'red' }, t);
+        const start = hash({ color: 'blue' }, t, false, true);
+        expect(t.data).toEqual('.' + start + '{color:blue;}.' + end + '{color:red;}');
     });
 
     it('regression: global style replacement', () => {
-        const t = { data: 'html, body { background-color: white; }' };
+        const t = { data: '' };
+        hash({ body: { backgroundColor: 'white' } }, t, true);
+        hash({ body: { backgroundColor: 'black' } }, t, true);
+        expect(t.data).toEqual('body{background-color:black;}');
+    });
 
-        update(
-            'html, body { background-color: black; }',
-            t,
-            undefined,
-            'html, body { background-color: white; }'
-        );
+    it('regression: global style replacement keeps dollar sequences literal', () => {
+        const t = { data: 'a{color:black;}' };
+        const content = '"$$ $& $` $\'"';
 
-        expect(t.data).toEqual('html, body { background-color: black; }');
+        hash({ body: { color: 'red' } }, t, true);
+        t.data += 'b{color:blue;}';
+        hash({ body: { content } }, t, true);
+
+        expect(t.data).toEqual('a{color:black;}body{content:' + content + ';}b{color:blue;}');
     });
 
     it('regression: global style after the sheet was extracted', () => {
-        const t = { data: '' };
-
-        update('body{background:black;}', t, undefined, 'body{background:black;}');
-
-        expect(t.data).toEqual('body{background:black;}');
+        const styles = { body: { background: 'black' } };
+        hash(styles, getSheet(), true);
+        expect(extractCss()).toEqual('body{background:black;}');
+        hash(styles, getSheet(), true);
+        expect(extractCss()).toEqual('body{background:black;}');
     });
 });

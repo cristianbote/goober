@@ -1,5 +1,4 @@
 import { toHash } from './to-hash';
-import { update } from './update';
 import { astish } from './astish';
 import { parse } from './parse';
 
@@ -59,12 +58,15 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
             global ? '' : '.' + className
         ));
 
-    // If the global flag is set, save the current stringified and compiled CSS to `cache.g`
-    // to allow replacing styles in <style /> instead of appending them.
-    // This is required for using `createGlobalStyles` with themes
-    // add or update
-    update(parsed, sheet, append, global && cache.g);
-    global && (cache.g = parsed);
+    // Replace the last global style in place when a theme changes.
+    let data = sheet.data;
+    if (global && cache.g && data.includes(cache.g)) {
+        // A string replacement would expand CSS content such as "$&" and "$$".
+        sheet.data = data.replace(cache.g, () => parsed);
+    } else if (!data.includes(parsed)) {
+        sheet.data = append ? parsed + data : data + parsed;
+    }
+    if (global) cache.g = parsed;
 
     // return hash
     return className;
