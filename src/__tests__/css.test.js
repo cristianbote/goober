@@ -8,7 +8,7 @@ jest.mock('../core/hash', () => ({
 }));
 
 jest.mock('../core/compile', () => ({
-    compile: jest.fn().mockReturnValue('compile()')
+    compile: jest.fn(() => () => 'compile()')
 }));
 
 jest.mock('../core/get-sheet', () => ({
@@ -29,11 +29,10 @@ describe('css', () => {
     it('args: tagged', () => {
         const out = css`base${1}`;
 
-        expect(compile).toHaveBeenNthCalledWith(1, undefined, [1], '', 'base', 0, ['base', '']);
-        expect(compile).toHaveBeenNthCalledWith(2, undefined, [1], 'compile()', '', 1, [
-            'base',
-            ''
-        ]);
+        expect(compile).toHaveBeenCalledTimes(1);
+        const [props, args] = compile.mock.calls[0];
+        expect(props).toBeUndefined();
+        expect(Array.from(args)).toEqual([['base', ''], 1]);
         expect(getSheet).toBeCalled();
         expect(hash).toBeCalledWith('compile()', 'getSheet()', undefined, undefined, undefined);
         expect(out).toEqual('hash()');
@@ -89,7 +88,8 @@ describe('css', () => {
         })`foo: 1`;
 
         expect(hash).toBeCalledWith('compile()', 'getSheet()', true, undefined, undefined);
-        expect(compile).toBeCalledWith(p, [], '', 'foo: 1', 0, ['foo: 1']);
+        expect(compile.mock.calls[0][0]).toBe(p);
+        expect(Array.from(compile.mock.calls[0][1])).toEqual([['foo: 1']]);
         expect(getSheet).toBeCalledWith(target);
         expect(out).toEqual('hash()');
     });

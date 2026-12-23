@@ -1,11 +1,11 @@
 import { parse } from './parse';
 
 /**
- * Reduce one template segment and the interpolation that follows it.
- * The caller binds the props and interpolations before reducing the strings.
+ * Capture the props for this render. For a tag like `a${x}b${y}c`, args[1] is x,
+ * the value before strings[1]. The first string has no preceding interpolation.
  */
-export let compile = (data, defs, out, next, i) => {
-    let tail = defs[i];
+export let compile = (data, args) => (out, next, i) => {
+    let tail = i ? args[i] : '';
 
     // If this is a function we need to:
     if (tail && tail.call) {
@@ -34,5 +34,5 @@ export let compile = (data, defs, out, next, i) => {
             tail = res === false ? '' : res;
         }
     }
-    return out + next + (tail == null ? '' : tail);
+    return out + (tail != null ? tail : '') + next;
 };

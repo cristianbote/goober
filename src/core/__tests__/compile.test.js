@@ -1,12 +1,28 @@
 import { compile } from '../compile';
 
-const template = (str, ...defs) => {
-    return (props) => str.reduce(compile.bind(null, props, defs), '');
+const template = (...args) => {
+    return (props) => args[0].reduce(compile(props, args), '');
 };
 
 describe('compile', () => {
     it('simple', () => {
         expect(template`prop: 1;`({})).toEqual('prop: 1;');
+    });
+
+    it('keeps adjacent values and the last empty string in order', () => {
+        const order = [];
+        const read = (key) => (props) => {
+            order.push(key);
+            return props[key];
+        };
+        expect(template`${read('first')}${read('second')}${0}`({ first: 'a', second: 'b' })).toBe(
+            'ab0'
+        );
+        expect(order).toEqual(['first', 'second']);
+    });
+
+    it('keeps string concatenation when an escape has no cooked value', () => {
+        expect(template`\uZZZZ${0}px`({})).toBe('undefined0px');
     });
 
     it('vnode', () => {
