@@ -1,6 +1,5 @@
 import { hash } from '../hash';
 import { toHash } from '../to-hash';
-import { update } from '../update';
 import { parse } from '../parse';
 import { astish } from '../astish';
 
@@ -16,31 +15,21 @@ jest.mock('../to-hash', () => ({
     toHash: jest.fn().mockReturnValue('toHash()')
 }));
 
-jest.mock('../update', () => ({
-    update: jest.fn().mockReturnValue('update()')
-}));
-
-jest.mock('../astish', () => ({
-    astish: jest.fn().mockReturnValue('astish()')
-}));
-
-jest.mock('../parse', () => ({
-    parse: jest.fn().mockReturnValue('parse()')
-}));
-
 describe('hash', () => {
+    let target;
+
     beforeEach(() => {
         toHash.mockClear();
-        update.mockClear();
+        target = { data: '' };
         parse.mockClear();
         astish.mockClear();
     });
 
     it('regression', () => {
-        const res = hash('compiled', 'target');
+        const res = hash('compiled', target);
 
         expect(toHash).toBeCalledWith('compiled');
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(target.data).toEqual('parse()');
         expect(astish).toBeCalledWith('compiled');
         expect(parse).toBeCalledWith('astish()', '.toHash()');
 
@@ -48,45 +37,45 @@ describe('hash', () => {
     });
 
     it('regression: cache', () => {
-        const res = hash('compiled', 'target');
+        const res = hash('compiled', target);
 
         expect(toHash).not.toBeCalled();
         expect(astish).not.toBeCalled();
         expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(target.data).toEqual('parse()');
 
         expect(res).toEqual('toHash()');
     });
 
     it('regression: global', () => {
-        const res = hash('global', 'target', true);
+        const res = hash('global', target, true);
 
         expect(toHash).toBeCalledWith('global');
         expect(astish).not.toBeCalled();
         expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(target.data).toEqual('parse()');
 
         expect(res).toEqual('toHash()');
     });
 
     it('regression: global-style-replace', () => {
-        const res = hash('global', 'target', true);
+        const res = hash('global', target, true);
 
         expect(toHash).not.toBeCalled();
         expect(astish).not.toBeCalled();
         expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, 'parse()');
+        expect(target.data).toEqual('parse()');
 
         expect(res).toEqual('toHash()');
     });
 
     it('regression: keyframes', () => {
-        const res = hash('keyframes', 'target', undefined, undefined, 1);
+        const res = hash('keyframes', target, undefined, undefined, 1);
 
         expect(toHash).toBeCalledWith('keyframes');
         expect(astish).not.toBeCalled();
         expect(parse).not.toBeCalled();
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(target.data).toEqual('parse()');
 
         expect(res).toEqual('toHash()');
     });
@@ -95,12 +84,12 @@ describe('hash', () => {
         const className = Math.random() + 'unique';
         toHash.mockReturnValue(className);
 
-        const res = hash({ baz: 1 }, 'target');
+        const res = hash({ baz: 1 }, target);
 
         expect(toHash).toBeCalledWith('baz1');
         expect(astish).not.toBeCalled();
         expect(parse).toBeCalledWith({ baz: 1 }, '.' + className);
-        expect(update).toBeCalledWith('parse()', 'target', undefined, undefined);
+        expect(target.data).toEqual('parse()');
 
         expect(res).toEqual(className);
     });
@@ -110,17 +99,17 @@ describe('hash', () => {
         toHash.mockReturnValue(className);
 
         // Since it's not yet cached
-        hash({ cacheObject: 1 }, 'target');
+        hash({ cacheObject: 1 }, target);
         expect(toHash).toBeCalledWith('cacheObject1');
         toHash.mockClear();
 
         // Different object
-        hash({ foo: 2 }, 'target');
+        hash({ foo: 2 }, target);
         expect(toHash).toBeCalledWith('foo2');
         toHash.mockClear();
 
         // First object should not call .toHash
-        hash({ cacheObject: 1 }, 'target');
+        hash({ cacheObject: 1 }, target);
         expect(toHash).not.toBeCalled();
     });
 });
