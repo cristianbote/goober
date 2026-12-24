@@ -12,12 +12,12 @@ export let extractCss = (target) => {
 
 /**
  * Updates the target and keeps a local cache
- * @param {String} css
- * @param {Object} sheet
  * @param {Boolean} append
+ * @param {Object} sheet
  * @param {?String} cssToReplace
+ * @param {String} css
  */
-export let update = (css, sheet, append, cssToReplace) =>
+export let update = (append, sheet, cssToReplace, css) =>
     cssToReplace && sheet.data.includes(cssToReplace)
         ? (sheet.data = sheet.data.replace(cssToReplace, css))
         : sheet.data.includes(css) ||

@@ -5,9 +5,9 @@
  * @param {String} wrapper
  */
 export let parse = (obj, selector) => {
-    let outer = '';
-    let blocks = '';
     let current = '';
+    let blocks = '';
+    let outer = '';
 
     for (let key in obj) {
         let val = obj[key];

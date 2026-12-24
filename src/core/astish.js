@@ -9,7 +9,7 @@ export let astish = (val) => {
     let tree = [{}];
 
     val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
-        let text = selector || value;
+        let text = value || selector;
         if (text) {
             text = text.replace(/\n+/g, ' ').trim();
             if (prop) {

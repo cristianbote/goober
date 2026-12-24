@@ -1,27 +1,13 @@
 import { toHash } from './to-hash';
 import { update } from './update';
 import { astish } from './astish';
+import { stringify } from './stringify';
 import { parse } from './parse';
 
 /**
  * In-memory cache.
  */
 let cache = {};
-
-/**
- * Stringifies a object structure
- * @param {Object} data
- * @returns {String}
- */
-let stringify = (data) => {
-    if (typeof data == 'object') {
-        let out = '';
-        for (let p in data) out += p + stringify(data[p]);
-        return out;
-    } else {
-        return data;
-    }
-};
 
 /**
  * Generates the needed className
@@ -63,7 +49,7 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
     // to allow replacing styles in <style /> instead of appending them.
     // This is required for using `createGlobalStyles` with themes
     // add or update
-    update(parsed, sheet, append, global && cache.g);
+    update(append, sheet, global && cache.g, parsed);
     global && (cache.g = parsed);
 
     // return hash
