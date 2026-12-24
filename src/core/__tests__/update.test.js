@@ -5,22 +5,22 @@ describe('update', () => {
     it('regression', () => {
         const t = { data: '' };
 
-        update('css', t);
+        update(undefined, t, undefined, 'css');
         expect(t.data).toEqual('css');
     });
 
     it('regression: duplicate', () => {
         const t = { data: '' };
 
-        update('css', t);
-        update('foo', t);
-        update('css', t);
+        update(undefined, t, undefined, 'css');
+        update(undefined, t, undefined, 'foo');
+        update(undefined, t, undefined, 'css');
 
         expect(t.data).toEqual('cssfoo');
     });
 
     it('regression: extract and flush', () => {
-        update('filled', getSheet());
+        update(undefined, getSheet(), undefined, 'filled');
         expect(extractCss()).toEqual(' filled');
         expect(extractCss()).toEqual('');
     });
@@ -28,7 +28,7 @@ describe('update', () => {
     it('regression: extract and flush without DOM', () => {
         const bkp = global.self;
         delete global.self;
-        update('filled', getSheet());
+        update(undefined, getSheet(), undefined, 'filled');
         expect(extractCss()).toEqual('filled');
         expect(extractCss()).toEqual('');
         global.self = bkp;
@@ -36,16 +36,16 @@ describe('update', () => {
 
     it('regression: extract and flush from custom target', () => {
         const target = document.createElement('div');
-        update('filled', getSheet());
-        update('filledbody', getSheet(target));
+        update(undefined, getSheet(), undefined, 'filled');
+        update(undefined, getSheet(target), undefined, 'filledbody');
         expect(extractCss(target)).toEqual(' filledbody');
         expect(extractCss(target)).toEqual('');
     });
 
     it('regression: append or prepend', () => {
         extractCss();
-        update('end', getSheet());
-        update('start', getSheet(), true);
+        update(undefined, getSheet(), undefined, 'end');
+        update(true, getSheet(), undefined, 'start');
         expect(extractCss()).toEqual('startend');
     });
 
@@ -53,10 +53,10 @@ describe('update', () => {
         const t = { data: 'html, body { background-color: white; }' };
 
         update(
-            'html, body { background-color: black; }',
-            t,
             undefined,
-            'html, body { background-color: white; }'
+            t,
+            'html, body { background-color: white; }',
+            'html, body { background-color: black; }'
         );
 
         expect(t.data).toEqual('html, body { background-color: black; }');
@@ -65,7 +65,7 @@ describe('update', () => {
     it('regression: global style after the sheet was extracted', () => {
         const t = { data: '' };
 
-        update('body{background:black;}', t, undefined, 'body{background:black;}');
+        update(undefined, t, 'body{background:black;}', 'body{background:black;}');
 
         expect(t.data).toEqual('body{background:black;}');
     });
