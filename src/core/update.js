@@ -5,9 +5,10 @@ import { getSheet } from './get-sheet';
  */
 export let extractCss = (target) => {
     let sheet = getSheet(target);
-    let out = sheet.data;
+    // Reuse the parameter once the target has been resolved.
+    target = sheet.data;
     sheet.data = '';
-    return out;
+    return target;
 };
 
 /**
