@@ -22,6 +22,16 @@ describe('compile', () => {
         expect(template`prop: 1; ${() => 'go0ber'}`({})).toEqual('prop: 1; .go0ber');
     });
 
+    it('uses a vnode class without converting the vnode to a string', () => {
+        const vnode = {
+            props: { className: 'button' },
+            toString: jest.fn(() => 'go123')
+        };
+
+        expect(template`${() => vnode} ${() => 'go456'}`({})).toEqual('.button .go456');
+        expect(vnode.toString).not.toHaveBeenCalled();
+    });
+
     it('value interpolations', () => {
         // This interpolations are testing the ability to interpolate thruty and falsy values
         expect(template`prop: 1; ${() => 0},${() => undefined},${() => null},${2}`({})).toEqual(
