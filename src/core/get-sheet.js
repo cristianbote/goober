@@ -1,3 +1,15 @@
+/**
+ * Returns and clears the CSS for this sheet.
+ * @param {Object} [target]
+ * @returns {String}
+ */
+export let extractCss = (target) => {
+    let sheet = getSheet(target);
+    let out = sheet.data;
+    sheet.data = '';
+    return out;
+};
+
 let ssr = {
     data: ''
 };
