@@ -284,6 +284,27 @@ const Btn = styled('button')([
 <Btn isPrimary />; // This will render the `Button` with `background: cyan;`
 ```
 
+##### Using the theme in each style format
+
+After [setting up a theme](#with-theme), each style function receives the current theme alongside the component's props.
+These four buttons use the same theme color by default. A caller can override it with a `color` prop.
+
+```js
+import { styled } from 'goober';
+
+const textColor = ({ color, theme }) => color || theme.primary;
+
+const TemplateButton = styled('button')`
+    color: ${textColor};
+`;
+
+const StringButton = styled('button')((props) => `color: ${textColor(props)};`);
+
+const ObjectButton = styled('button')((props) => ({ color: textColor(props) }));
+
+const ArrayButton = styled('button')([{ padding: '4px' }, (props) => ({ color: textColor(props) })]);
+```
+
 ##### Forward ref function
 
 As goober is JSX library agnostic, you need to pass in the forward ref function for the library you are using. Here's how you do it for React.
