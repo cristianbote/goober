@@ -88,6 +88,15 @@ describe('styled', () => {
         expect(vnode).toMatchVNode('tag', { className: 'go' });
     });
 
+    it('keeps a frozen props object reusable across renders', () => {
+        const props = Object.freeze({ as: 'a', className: 'link' });
+        const Link = styled('button', (render) => render)({ color: 'blue' });
+
+        expect(Link(props, 'first')).toMatchVNode('a', { className: 'go link', ref: 'first' });
+        expect(Link(props, 'second')).toMatchVNode('a', { className: 'go link', ref: 'second' });
+        expect(pragma.mock.calls[0][1]).not.toBe(pragma.mock.calls[1][1]);
+    });
+
     it('support forwardRef', () => {
         const forwardRef = jest.fn((fn) => (props) => fn(props, 'ref'));
         const vnode = styled('tag', forwardRef)`
