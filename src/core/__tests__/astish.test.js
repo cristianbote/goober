@@ -231,4 +231,24 @@ describe('astish', () => {
             color: 'red'
         });
     });
+
+    it('collapses newlines across declarations and selectors', () => {
+        expect(
+            astish(`
+                .first,
+                .second {
+                    margin: 1px
+                        2px
+                        3px;
+                    color
+                    : red;
+                }
+            `)
+        ).toEqual({
+            '.first, .second': {
+                margin: '1px 2px 3px',
+                color: 'red'
+            }
+        });
+    });
 });
