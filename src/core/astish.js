@@ -1,5 +1,3 @@
-let newRule = /([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g;
-
 /**
  * Convert a css style string into a object
  * @param {String} val
@@ -8,20 +6,22 @@ let newRule = /([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g;
 export let astish = (val) => {
     let tree = [{}];
 
-    val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
-        let text = selector || value;
-        if (text) {
-            text = text.replace(/\n+/g, ' ').trim();
-            if (prop) {
-                tree[0][prop] = text;
+    val.replace(/\/\*[^]*?\*\/|  +/g, '')
+        .replace(/\n+/g, ' ')
+        .replace(/([^\s:;{}]+) ?:?([^;{]+);|([^;{}]*){|}/g, (match, prop, value, selector) => {
+            let text = selector || value;
+            if (text) {
+                text = text.trim();
+                if (prop) {
+                    tree[0][prop] = text;
+                } else {
+                    tree.unshift((tree[0][text] = tree[0][text] || {}));
+                }
             } else {
-                tree.unshift((tree[0][text] = tree[0][text] || {}));
+                // A closing brace returns to the parent block.
+                tree.shift();
             }
-        } else {
-            // A closing brace returns to the parent block.
-            tree.shift();
-        }
-    });
+        });
 
     return tree[0];
 };
