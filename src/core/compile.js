@@ -17,9 +17,8 @@ export let compile = (str, defs, data) =>
             // 2. Grab the className
             let className = res && res.props && res.props.className;
 
-            // 3. If there's none, see if this is basically a
-            // previously styled className by checking the prefix
-            let end = className || (/^go/.test(res) && res);
+            // Generated classes start with go and a digit. Keep values like gold literal.
+            let end = className || (/^go\d/.test(res) && res);
 
             if (end) {
                 // If the `end` is defined means it's a className
