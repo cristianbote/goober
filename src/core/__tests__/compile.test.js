@@ -22,6 +22,11 @@ describe('compile', () => {
         expect(template`prop: 1; ${() => 'go0ber'}`({})).toEqual('prop: 1; .go0ber');
     });
 
+    it.each(['gold', 'goldenrod'])('keeps %s as a color next to a generated class', (color) => {
+        const rule = template`${() => 'go42'} { color: ${(p) => p.color}; }`;
+        expect(rule({ color })).toEqual('.go42 { color: ' + color + '; }');
+    });
+
     it('value interpolations', () => {
         // This interpolations are testing the ability to interpolate thruty and falsy values
         expect(template`prop: 1; ${() => 0},${() => undefined},${() => null},${2}`({})).toEqual(
