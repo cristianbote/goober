@@ -41,9 +41,8 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
     let className =
         cache[stringifiedCompiled] || (cache[stringifiedCompiled] = toHash(stringifiedCompiled));
 
-    // If there's no entry for the current className
-    // Parse it
-    let parsed =
+    // Resolve the input to CSS, parsing only on a cache miss.
+    compiled =
         cache[className] ||
         (cache[className] = parse(
             // For keyframes
@@ -59,12 +58,9 @@ export let hash = (compiled, sheet, global, append, keyframes) => {
             global ? '' : '.' + className
         ));
 
-    // If the global flag is set, save the current stringified and compiled CSS to `cache.g`
-    // to allow replacing styles in <style /> instead of appending them.
-    // This is required for using `createGlobalStyles` with themes
-    // add or update
-    update(parsed, sheet, append, global && cache.g);
-    global && (cache.g = parsed);
+    // Keep the previous global CSS until createGlobalStyles has replaced it.
+    update(compiled, sheet, append, global && cache.g);
+    global && (cache.g = compiled);
 
     // return hash
     return className;
