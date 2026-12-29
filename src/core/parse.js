@@ -5,18 +5,19 @@
  * @param {String} wrapper
  */
 export let parse = (obj, selector) => {
-    let outer = '';
     let blocks = '';
     let current = '';
+    let outer = '';
 
-    for (let key in obj) {
-        let val = obj[key];
+    let key, val;
+    for (key in obj) {
+        val = obj[key];
 
         if (key[0] == '@') {
             // If these are the `@` rule
             if (key[1] == 'i') {
                 // Handling the `@import`
-                outer = key + ' ' + val + ';';
+                outer += key + ' ' + val + ';';
             } else if (key[1] == 'f') {
                 // Handling the `@font-face` where the
                 // block doesn't need the brackets wrapped
@@ -51,5 +52,5 @@ export let parse = (obj, selector) => {
     }
 
     // If we have properties apply standard rule composition
-    return outer + (selector && current ? selector + '{' + current + '}' : current) + blocks;
+    return outer + (current && selector ? selector + '{' + current + '}' : current) + blocks;
 };

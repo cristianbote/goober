@@ -121,6 +121,23 @@ describe('parse', () => {
         );
     });
 
+    it('keeps separate import rules in order before declarations and blocks', () => {
+        const out = parse(
+            {
+                color: 'red',
+                '@import url("base.css")': 'screen',
+                '&:hover': { color: 'blue' },
+                '@import url("print.css")': 'print'
+            },
+            '.card'
+        );
+
+        expect(out).toBe(
+            '@import url("base.css") screen;@import url("print.css") print;' +
+                '.card{color:red;}.card:hover{color:blue;}'
+        );
+    });
+
     it('@import', () => {
         const out = parse(
             {
