@@ -20,7 +20,7 @@ export let getSheet = (target) => {
 
         if (!element.firstChild) element.textContent = ' ';
         element.nonce = window.__nonce__;
-        if (!element.parentNode) (target || document.head).appendChild(element);
+        if (!element.parentNode) (target || document.head).append(element);
         return element.firstChild;
     }
 
