@@ -23,6 +23,16 @@ describe('getSheet', () => {
         expect(sheet === second).toBeTruthy();
     });
 
+    it('inserts one style into a document fragment and reuses its text node', () => {
+        const root = document.createDocumentFragment();
+        const sheet = getSheet(root);
+        sheet.data = '.example{color:red;}';
+
+        expect(getSheet(root)).toBe(sheet);
+        expect(root.querySelectorAll('style#_goober')).toHaveLength(1);
+        expect(root.firstChild.textContent).toBe('.example{color:red;}');
+    });
+
     it('applies nonce from window.__nonce__', () => {
         const sheet = getSheet();
         const style = sheet.parentElement;
