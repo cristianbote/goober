@@ -9,13 +9,13 @@ export let astish = (val) => {
     let tree = [{}];
 
     val.replace(/\/\*[^]*?\*\/|  +/g, '').replace(newRule, (match, prop, value, selector) => {
-        let text = selector || value;
+        let text = value || selector;
         if (text) {
             text = text.replace(/\n+/g, ' ').trim();
             if (prop) {
                 tree[0][prop] = text;
             } else {
-                tree.unshift((tree[0][text] = tree[0][text] || {}));
+                tree.unshift(tree[0][text] || (tree[0][text] = {}));
             }
         } else {
             // A closing brace returns to the parent block.
