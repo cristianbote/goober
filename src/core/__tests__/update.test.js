@@ -9,6 +9,25 @@ describe('update', () => {
         expect(t.data).toEqual('css');
     });
 
+    it('reads the sheet once when a missing global rule falls back to insertion', () => {
+        let text = 'body{color:red;}';
+        let reads = 0;
+        const sheet = {
+            get data() {
+                reads++;
+                return text;
+            },
+            set data(value) {
+                text = value;
+            }
+        };
+
+        update('a{color:blue;}', sheet, true, 'a{color:green;}');
+
+        expect(text).toBe('a{color:blue;}body{color:red;}');
+        expect(reads).toBe(1);
+    });
+
     it('regression: duplicate', () => {
         const t = { data: '' };
 
