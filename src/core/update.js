@@ -11,14 +11,14 @@ export let extractCss = (target) => {
 };
 
 /**
- * Updates the target and keeps a local cache
+ * Updates the target from a single read of its current CSS.
  * @param {String} css
  * @param {Object} sheet
  * @param {Boolean} append
  * @param {?String} cssToReplace
+ * @param {String} [data] Current text of the sheet
  */
-export let update = (css, sheet, append, cssToReplace) =>
-    cssToReplace && sheet.data.includes(cssToReplace)
-        ? (sheet.data = sheet.data.replace(cssToReplace, css))
-        : sheet.data.includes(css) ||
-          (sheet.data = append ? css + sheet.data : sheet.data + css);
+export let update = (css, sheet, append, cssToReplace, data = sheet.data) =>
+    cssToReplace && data.includes(cssToReplace)
+        ? (sheet.data = data.replace(cssToReplace, css))
+        : data.includes(css) || (sheet.data = append ? css + data : data + css);
