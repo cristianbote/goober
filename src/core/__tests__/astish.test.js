@@ -59,6 +59,17 @@ describe('astish', () => {
         });
     });
 
+    it('merges repeated children under the same parent and keeps siblings separate', () => {
+        const css =
+            '.a{span{color:red;top:2px;}}.b{span{color:blue;}}' +
+            '.a{span{color:teal;padding:1px;}margin:0;}';
+
+        expect(astish(css)).toEqual({
+            '.a': { span: { color: 'teal', top: '2px', padding: '1px' }, margin: '0' },
+            '.b': { span: { color: 'blue' } }
+        });
+    });
+
     it('merging', () => {
         expect(
             astish(`
